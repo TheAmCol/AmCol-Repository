@@ -28,6 +28,7 @@ window.CONTRIBUTORS = [
   { id: "madison",     name: "James Madison",           born: 1751, died: 1836, society: "Virginia and the early United States",    place: "Port Conway, Virginia",               lat: 38.180, lon: -77.180 },
   { id: "maistre",     name: "Joseph de Maistre",       born: 1753, died: 1821, society: "Savoy, Kingdom of Sardinia",              place: "Chambéry, Savoy",                     lat: 45.564, lon: 5.917, search: "Maistre" },
   { id: "peel",         name: "Robert Peel",             born: 1788, died: 1850, society: "Great Britain",                                  place: "Bury, Lancashire",               lat: 53.593, lon: -2.298 },
+  { id: "alaman",       name: "Lucas Alamán",            born: 1792, died: 1853, society: "New Spain and Mexico",                           place: "Guanajuato, New Spain",          lat: 21.019, lon: -101.257, search: "Alamán" },
   { id: "disraeli",    name: "Benjamin Disraeli",       born: 1804, died: 1881, society: "Great Britain",                           place: "Bloomsbury, London",                  lat: 51.522, lon: -0.122 },
   { id: "tocqueville", name: "Alexis de Tocqueville",   born: 1805, died: 1859, society: "France",                                  place: "Paris, France",                       lat: 48.857, lon: 2.352 },
   { id: "bismarck",     name: "Otto von Bismarck",       born: 1815, died: 1898, society: "Prussia and the German Empire",                  place: "Schönhausen, Prussia",           lat: 52.582, lon: 12.039 },
@@ -53,10 +54,12 @@ window.CONTRIBUTORS = [
   { id: "weaver",      name: "Richard M. Weaver",       born: 1910, died: 1963, society: "United States (the South)",               place: "Asheville, North Carolina",           lat: 35.595, lon: -82.551 },
   { id: "reagan",      name: "Ronald Reagan",           born: 1911, died: 2004, society: "United States",                           place: "Tampico, Illinois",                   lat: 41.630, lon: -89.786 },
   { id: "powell",       name: "Enoch Powell",            born: 1912, died: 1998, society: "Great Britain",                                  place: "Stechford, Birmingham",          lat: 52.484, lon: -1.808 },
+  { id: "gomez-davila", name: "Nicolás Gómez Dávila",    born: 1913, died: 1994, society: "Colombia",                                       place: "Bogotá, Colombia",               lat: 4.711, lon: -74.072, search: "Gómez Dávila" },
   { id: "nisbet",      name: "Robert Nisbet",           born: 1913, died: 1996, society: "United States",                           place: "Los Angeles, California",             lat: 34.052, lon: -118.244 },
   { id: "viereck",     name: "Peter Viereck",           born: 1916, died: 2006, society: "United States",                           place: "New York City",                       lat: 40.739, lon: -73.990 },
   { id: "kirk",        name: "Russell Kirk",            born: 1918, died: 1994, society: "United States (Michigan)",                place: "Plymouth, Michigan",                  lat: 42.371, lon: -83.470 },
   { id: "buckley",     name: "William F. Buckley Jr.",  born: 1925, died: 2008, society: "United States (New York and Connecticut)", place: "New York City",                     lat: 40.739, lon: -73.990, search: "Buckley" },
+  { id: "lee-kuan-yew", name: "Lee Kuan Yew",            born: 1923, died: 2015, society: "Singapore",                                      place: "Singapore, Straits Settlements", lat: 1.290, lon: 103.852, search: "Lee Kuan Yew" },
   { id: "mcdonald",    name: "Forrest McDonald",        born: 1927, died: 2016, society: "United States (Texas and Alabama)",       place: "Orange, Texas",                       lat: 30.093, lon: -93.736 },
   { id: "sowell",       name: "Thomas Sowell",           born: 1930,             society: "United States",                                  place: "Gastonia, North Carolina",       lat: 35.262, lon: -81.187, search: "Sowell" },
   { id: "bradford",    name: "M. E. Bradford",          born: 1934, died: 1993, society: "United States (Texas)",                   place: "Fort Worth, Texas",                   lat: 32.755, lon: -97.331 },
@@ -73,7 +76,7 @@ window.CONTRIBUTORS.sort(function (a, b) { return a.born - b.born; });
 
 // Every portrait lives at images/painted/<id>.webp. ASSET_VERSION is set by tools/stamp_versions.py
 // so browsers fetch new portraits after an update instead of reusing old copies.
-window.ASSET_VERSION = "bdad9123";
+window.ASSET_VERSION = "5eab939c";
 window.CONTRIBUTORS.forEach(function (p) { if (!p.image) p.image = "images/painted/" + p.id + ".webp?v=" + window.ASSET_VERSION; });
 
 // Life dates as shown on the site: "1729–1797", "1938–", "106–43 BC", "c. 470–399 BC"
