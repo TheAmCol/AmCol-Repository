@@ -206,11 +206,11 @@
   }
   function play() {
     if (!engine) { setStatus("Reading aloud isn't supported in this browser. Try the natural voice."); return; }
-    playing = true; ui.play.setAttribute("aria-pressed", "true"); ui.play.setAttribute("aria-label", "Pause"); ui.play.classList.add("is-playing");
+    playing = true; document.body.classList.add("is-reading-aloud"); ui.play.setAttribute("aria-pressed", "true"); ui.play.setAttribute("aria-label", "Pause"); ui.play.classList.add("is-playing");
     lastUserScroll = 0; mark(pos); speakFrom(pos);
   }
   function pause() {
-    playing = false; if (engine) engine.stop();
+    playing = false; document.body.classList.remove("is-reading-aloud"); if (engine) engine.stop();
     ui.play.setAttribute("aria-pressed", "false"); ui.play.setAttribute("aria-label", "Play"); ui.play.classList.remove("is-playing");
   }
   function jump(i) {
@@ -247,30 +247,41 @@
   function setStatus(msg) { ui.status.textContent = msg; ui.status.hidden = !msg; }
 
   // ---------- Voices ----------
-  function systemVoices() {
-    if (!("speechSynthesis" in window)) return [];
-    return window.speechSynthesis.getVoices().filter(function (v) { return /^en/i.test(v.lang); });
+  // One standard device voice: the system's default English voice, never a novelty voice.
+  var NOVELTY = /^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Deranged|Fred|Good News|Hysterical|Jester|Junior|Kathy|Organ|Pipe Organ|Ralph|Superstar|Trinoids|Whisper|Wobble|Zarvox|Grandma|Grandpa|Rocko|Sandy|Shelley|Eddy|Flo|Reed)\b/i;
+  function standardVoice() {
+    if (!("speechSynthesis" in window)) return null;
+    var en = window.speechSynthesis.getVoices().filter(function (v) { return /^en/i.test(v.lang) && !NOVELTY.test(v.name); });
+    var local = en.filter(function (v) { return v.localService; });
+    var pick = function (list) {
+      return list.filter(function (v) { return v.default; })[0]
+        || list.filter(function (v) { return /^en[-_]US/i.test(v.lang); })[0]
+        || list[0];
+    };
+    return pick(local) || pick(en) || null;
   }
   function fillVoices() {
     var sel = ui.voice, keep = sel.value;
     sel.innerHTML = "";
+    if ("speechSynthesis" in window) {
+      var g2 = el("optgroup"); g2.label = "Standard";
+      var o = el("option", null, "Standard voice"); o.value = "sys:standard"; g2.appendChild(o);
+      sel.appendChild(g2);
+    }
     var g1 = el("optgroup"); g1.label = "Natural AI voice (one-time download)";
     AI_VOICES.forEach(function (v) { var o = el("option", null, v.name); o.value = "ai:" + v.id; g1.appendChild(o); });
-    var g2 = el("optgroup"); g2.label = "This device's voices";
-    var sys = systemVoices();
-    sys.forEach(function (v, k) { var o = el("option", null, v.name.replace(/^(Microsoft|Google)\s+/, "") + (v.localService ? "" : " (online)")); o.value = "sys:" + v.name; g2.appendChild(o); });
-    if (!sys.length && "speechSynthesis" in window) { var o = el("option", null, "Default voice"); o.value = "sys:"; g2.appendChild(o); }
-    if (g2.children.length) sel.appendChild(g2);
     sel.appendChild(g1);
     var want = keep || store("reader:voice") || "";
     if (want && sel.querySelector('option[value="' + CSS.escape(want) + '"]')) sel.value = want;
-    if (!engine && sel.value.indexOf("sys:") === 0) useVoice(sel.value, true);
+    else if (sel.querySelector('option[value="sys:standard"]')) sel.value = "sys:standard";
+    if (sel.value === "sys:standard") useVoice("sys:standard", true);
   }
   function useVoice(value, quiet) {
     var wasPlaying = playing; if (playing) pause();
     if (value.indexOf("sys:") === 0) {
-      var name = value.slice(4), v = systemVoices().filter(function (x) { return x.name === name; })[0] || null;
-      engine = new SystemEngine(v); store("reader:voice", value);
+      var wasSystem = engine instanceof SystemEngine;
+      engine = new SystemEngine(standardVoice());
+      if (quiet && wasSystem && !wasPlaying) return; store("reader:voice", value);
       if (!quiet) setStatus("");
       if (wasPlaying) play();
       return;
@@ -339,7 +350,40 @@
     var right = el("div", "player-settings"); right.appendChild(time); right.appendChild(speed); right.appendChild(voice);
     row.appendChild(left); row.appendChild(where); row.appendChild(right);
     bar.appendChild(track); bar.appendChild(row); bar.appendChild(status);
-    document.body.appendChild(bar); document.body.classList.add("has-player");
+
+    // Engraved flourishes in the two bottom corners.
+    var SWIRL = '<svg viewBox="0 0 120 56" aria-hidden="true" focusable="false">' +
+      '<g fill="none" stroke="currentColor" stroke-linecap="round">' +
+      '<path stroke-width="1.3" d="M3 53 C3 33 14 19 33 16 C47 14 56 22 52 31 C49 38 39 38 38 31 C37 26 42 23 46 26"/>' +
+      '<path stroke-width=".6" d="M7 53 C8 36 18 24 34 21 C45 19 51 25 48 30"/>' +
+      '<path stroke-width="1.3" d="M3 53 C27 53 44 49 60 42 C73 36 88 35 93 43 C97 50 90 55 84 52 C79 49 82 44 86 45"/>' +
+      '<path stroke-width=".6" d="M9 49 C30 49 46 45 61 38 C71 33 83 32 89 38"/>' +
+      '<path stroke-width="1" d="M24 34 C26 29 31 27 33 30 C35 33 30 36 27 34 M66 46 C70 47 72 51 69 53 C66 55 63 51 66 48"/>' +
+      '<path stroke-width=".9" d="M102 47 C106 45 110 46 113 49 M106 51 L112 52"/>' +
+      '</g><circle cx="98" cy="48" r="1.4" fill="currentColor"/><circle cx="16" cy="44" r="1.2" fill="currentColor"/></svg>';
+    var cl = el("span", "player-flourish is-left"); cl.innerHTML = SWIRL;
+    var cr = el("span", "player-flourish is-right"); cr.innerHTML = SWIRL;
+    bar.appendChild(cl); bar.appendChild(cr);
+
+    // Hide the bar off the bottom of the screen; a small tab brings it back.
+    var hide = el("button", "player-btn player-hide"); hide.type = "button";
+    hide.setAttribute("aria-label", "Hide the reading controls");
+    hide.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    right.appendChild(hide);
+    var tab = el("button", "player-tab"); tab.type = "button";
+    tab.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Read aloud</span><i class="player-tab-dot" aria-hidden="true"></i>';
+    tab.setAttribute("aria-label", "Show the reading controls");
+    function setHidden(h) {
+      document.body.classList.toggle("player-hidden", h);
+      bar.setAttribute("aria-hidden", h ? "true" : "false");
+      bar.inert = h; tab.tabIndex = h ? 0 : -1;
+      store("reader:hidden", h ? "1" : "0");
+    }
+    hide.addEventListener("click", function () { setHidden(true); tab.focus({ preventScroll: true }); });
+    tab.addEventListener("click", function () { setHidden(false); playBtn.focus({ preventScroll: true }); });
+
+    document.body.appendChild(bar); document.body.appendChild(tab); document.body.classList.add("has-player");
+    setHidden(store("reader:hidden") === "1");
 
     ui = { bar: bar, track: track, fill: fill, knob: knob, play: playBtn, where: where, time: time, speed: speed, voice: voice, status: status };
 
