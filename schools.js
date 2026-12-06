@@ -1,0 +1,135 @@
+/*
+  Schools of thought, by continent. Shown on the Contributors page and on each
+  thinker's page.
+
+  To place a thinker in a school, add their id (from contributors.js) to that
+  school's "members". A thinker can be in as many schools as fit, on more than
+  one continent. A school with no members shows as "No thinkers added yet."
+*/
+window.SCHOOLS = [
+  {
+    continent: "Europe",
+    schools: [
+      { id: "proto-classical", name: "Proto-Conservative: Greece and Rome",
+        about: "Ancient philosophers and statesmen whose ideas of virtue, order and the mixed constitution later conservatives drew on.",
+        members: ["socrates", "plato", "aristotle", "cato-elder", "cicero", "cato-younger"] },
+      { id: "burkean-europe", name: "Burkean",
+        about: "Reform by continuity: prudence, prescription and the inherited constitution, after Edmund Burke.",
+        members: ["burke", "tocqueville", "stephen", "oakeshott", "scruton"] },
+      { id: "counter-enlightenment", name: "Counter-Enlightenment",
+        about: "Critics of the Enlightenment's faith in abstract reason, and of the revolution it inspired.",
+        members: ["maistre", "dostoevsky", "schmitt"] },
+      { id: "conservative-revolution", name: "Conservative Revolution",
+        about: "German thinkers between the wars who sought a new order beyond both liberalism and the old monarchy.",
+        members: ["schmitt", "junger"] },
+      { id: "one-nation", name: "One-Nation Toryism",
+        about: "British Toryism of national unity and of the duty the governing owe the governed, after Disraeli.",
+        members: ["disraeli", "powell"] },
+      { id: "christian-europe", name: "Christian",
+        about: "Thinkers for whom the defense of order rests on Christian faith.",
+        members: ["maistre", "dostoevsky", "chesterton", "eliot", "lewis"] },
+      { id: "statesmen-europe", name: "Prudent Statesmen",
+        about: "Statesmen who governed with practical wisdom and restraint.",
+        members: ["cato-elder", "cicero", "cato-younger", "peel", "disraeli", "bismarck", "powell"] },
+      { id: "literary-europe", name: "Literary",
+        about: "Novelists, poets and essayists who carried the conservative imagination.",
+        members: ["dostoevsky", "chesterton", "eliot", "lewis", "junger"] },
+      { id: "legal-europe", name: "Legal",
+        about: "Judges and legal thinkers.",
+        members: ["stephen", "schmitt"] }
+    ]
+  },
+  {
+    continent: "North America",
+    schools: [
+      { id: "burkean-america", name: "Burkean",
+        about: "American heirs of Burke's prudence and respect for inherited institutions.",
+        members: ["nisbet", "viereck", "kirk", "sowell"] },
+      { id: "traditionalist", name: "Traditionalist",
+        about: "The post-war revival of tradition, religion and community, given shape by Russell Kirk's The Conservative Mind (1953).",
+        members: ["eliot", "voegelin", "weaver", "nisbet", "viereck", "kirk"] },
+      { id: "fusionist", name: "Fusionist",
+        about: "Frank Meyer's joining of traditional virtue with individual liberty, the creed of National Review's conservatism.",
+        members: ["burnham", "goldwater", "meyer", "reagan", "buckley"] },
+      { id: "paleoconservative", name: "Paleoconservative",
+        about: "Defenders of nation, region and inherited culture, wary of foreign intervention and critical of neoconservatism.",
+        members: ["taft", "mcdonald", "bradford", "buchanan", "francis"] },
+      { id: "neoconservative", name: "Neoconservative",
+        about: "Former liberals and men of the left who turned to conservatism from the 1960s on.",
+        members: [] },
+      { id: "new-humanism", name: "New Humanism",
+        about: "Irving Babbitt's call for inner restraint and a humane standard against romanticism and naturalism.",
+        members: ["babbitt", "eliot"] },
+      { id: "christian-america", name: "Christian",
+        about: "Thinkers for whom the defense of order rests on Christian faith.",
+        members: ["kirk"] },
+      { id: "statesmen-america", name: "Prudent Statesmen",
+        about: "Statesmen who governed with practical wisdom and restraint.",
+        members: ["madison", "roosevelt", "taft", "goldwater", "reagan"] },
+      { id: "literary-america", name: "Literary",
+        about: "Poets, novelists and essayists who carried the conservative imagination.",
+        members: ["santayana", "frost"] },
+      { id: "legal-america", name: "Legal",
+        about: "Framers, judges and legal thinkers.",
+        members: ["madison", "scalia", "clarence-thomas"] }
+    ]
+  },
+  {
+    continent: "Latin America",
+    schools: [
+      { id: "burkean-latin-america", name: "Burkean",
+        about: "Conservatives who looked to Burke in building order after independence.",
+        members: ["alaman"] },
+      { id: "counter-enlightenment-latin-america", name: "Counter-Enlightenment",
+        about: "Critics of the Enlightenment's faith in abstract reason, and of the revolution it inspired.",
+        members: ["gomez-davila"] },
+      { id: "christian-latin-america", name: "Christian",
+        about: "Thinkers for whom the defense of order rests on Christian faith.",
+        members: ["alaman", "gomez-davila"] },
+      { id: "statesmen-latin-america", name: "Prudent Statesmen",
+        about: "Statesmen who governed with practical wisdom and restraint.",
+        members: ["alaman"] },
+      { id: "literary-latin-america", name: "Literary",
+        about: "Writers who carried the conservative imagination.",
+        members: ["gomez-davila"] }
+    ]
+  },
+  {
+    continent: "Asia",
+    schools: [
+      { id: "confucian", name: "Proto-Conservative: Confucian",
+        about: "The teaching of ritual, filial piety and government by virtue, the root of East Asian conservatism.",
+        members: ["confucius"] },
+      { id: "late-qing-reform", name: "Late-Qing Reform",
+        about: "Reformers who sought constitutional government for China while keeping its cultural inheritance.",
+        members: ["liang-qichao"] },
+      { id: "xueheng", name: "Xueheng School",
+        about: "The Critical Review circle of the 1920s and 1930s, which defended Chinese tradition against the New Culture Movement, drawing on Babbitt's New Humanism.",
+        members: ["chen-yinke"] },
+      { id: "tridemism", name: "Tridemism",
+        about: "The conservative reading of Sun Yat-sen's Three Principles of the People, by Dai Jitao and Chiang Kai-shek.",
+        members: [] },
+      { id: "new-confucianism", name: "New Confucianism",
+        about: "Twentieth-century philosophers who renewed Confucian thought in dialogue with the West.",
+        members: [] },
+      { id: "neo-authoritarianism", name: "Neo-authoritarianism",
+        about: "China's “new conservatism” after 1989: gradual, state-led reform against radicalism.",
+        members: ["xiao-gongqin"] },
+      { id: "asian-values", name: "Asian Values",
+        about: "Order, family and community before Western individualism, as argued from Singapore.",
+        members: ["lee-kuan-yew"] },
+      { id: "statesmen-asia", name: "Prudent Statesmen",
+        about: "Statesmen who governed with practical wisdom and restraint.",
+        members: ["lee-kuan-yew"] }
+    ]
+  }
+];
+
+// Every school a thinker belongs to: [{continent, school}]
+window.schoolsOf = function (id) {
+  var out = [];
+  (window.SCHOOLS || []).forEach(function (c) {
+    c.schools.forEach(function (s) { if (s.members.indexOf(id) >= 0) out.push({ continent: c.continent, school: s }); });
+  });
+  return out;
+};

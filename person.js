@@ -25,6 +25,22 @@
   $("p-life").textContent = window.lifeSpan(p);
   $("p-place").textContent = p.place;
   $("p-society").textContent = p.society;
+  // Schools of thought, grouped by continent, each linking to its place on the Contributors page
+  var mine = window.schoolsOf ? window.schoolsOf(p.id) : [];
+  if (mine.length) {
+    var dd = $("p-schools"), groups = {};
+    mine.forEach(function (m) { (groups[m.continent] = groups[m.continent] || []).push(m.school); });
+    Object.keys(groups).forEach(function (c, i) {
+      var line = document.createElement("span"); line.className = "p-school-line";
+      line.appendChild(document.createTextNode(c + ": "));
+      groups[c].forEach(function (s, k) {
+        if (k) line.appendChild(document.createTextNode(", "));
+        var a = document.createElement("a"); a.href = "contributors.html#" + s.id; a.textContent = s.name.replace(/^Proto-Conservative: .*/, "Proto-Conservative"); line.appendChild(a);
+      });
+      dd.appendChild(line);
+    });
+    $("p-schools-row").hidden = false;
+  }
   $("p-map").href = "map.html#" + p.id;
   Array.prototype.forEach.call(document.querySelectorAll(".p-short"), function (n) { n.textContent = last; });
 

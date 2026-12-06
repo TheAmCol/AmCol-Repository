@@ -76,3 +76,7 @@ The settings file (`tools/sources/reflections.json`) holds the title, header det
 `player.js` adds a read-aloud bar to every full text: play and pause, previous and next chapter, a progress bar with a mark at each chapter (taller marks at each book), estimated time, speeds from 0.75× to 2×, and a voice menu. The word being read is shown in bold; clicking any word reads from there; each visitor's place is remembered in their browser.
 
 Voices: the device's own voices (free, instant), or a natural AI voice (Kokoro-82M from Hugging Face) that downloads once to the visitor's device and runs there. With the AI voice the bold word is timed by estimate, because that model doesn't report word positions.
+
+## Schools of thought
+
+`schools.js` groups the thinkers by continent and then by school (Burkean, Fusionist, Xueheng School, and so on). To place a thinker, add their id from `contributors.js` to a school's `members`; a thinker can be in several schools, on more than one continent. To add a school, add an entry with an `id`, `name`, one-line `about` and `members` (which can be empty). The Contributors page shows the whole list (`schools-view.js`), and each thinker's page lists their schools with links back to it.

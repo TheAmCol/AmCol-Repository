@@ -895,3 +895,31 @@ body.is-reading-aloud .player-tab-dot { display: inline-block; animation: tabpul
 .reader-note:target { background: linear-gradient(var(--paper-deep), var(--paper-deep)) no-repeat 0 0 / 100% 100%; }
 .reader-fn:target { scroll-margin-top: 30vh; }
 .book-subtitle { margin: -.2rem 0 1rem; max-width: 38rem; font-style: italic; font-size: 1.1rem; line-height: 1.45; color: var(--muted); }
+
+/* ---------- Schools of thought (Contributors page) ---------- */
+
+.schools-section { border-top: 1px solid var(--ink); padding: 3.5rem 0 4.5rem; }
+.schools-section h2 { font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.1; margin: 0 0 .75rem; }
+.schools-section .section-lede { margin-bottom: 1.5rem; }
+.schools-nav { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; font-family: var(--sans); font-size: .95rem; margin-bottom: 2.5rem;
+  padding-bottom: 1rem; border-bottom: 1px solid var(--rule); }
+.schools-nav a { color: var(--drapery); text-underline-offset: .2em; }
+.continent { scroll-margin-top: 1.5rem; }
+.continent + .continent { margin-top: 3.25rem; }
+.continent-name { font-family: var(--display); font-weight: 400; font-size: clamp(1.6rem, 3vw, 2.1rem); margin: 0 0 1.25rem; }
+.school-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1.1rem; }
+.school { border-top: 2px solid var(--ink); padding: .9rem 0 .4rem; scroll-margin-top: 1.5rem; }
+.school.is-empty { border-top-color: var(--rule); }
+.school.is-target { background: var(--paper-deep); box-shadow: 0 0 0 .6rem var(--paper-deep); }
+.school h4 { font-size: 1.2rem; margin: 0 0 .35rem; }
+.school-about { font-size: .95rem; line-height: 1.5; color: var(--muted); margin: 0 0 .8rem; }
+.school-empty { font-family: var(--sans); font-size: .85rem; font-style: italic; color: var(--muted); margin: 0; }
+.school-members { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem .5rem; }
+.school-members a { display: inline-flex; align-items: center; gap: .45rem; padding: .2rem .7rem .2rem .2rem; border: 1px solid var(--rule);
+  border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; font-family: var(--sans); font-size: .85rem; }
+.school-members a:hover { border-color: var(--ink); }
+.school-members a:focus-visible { outline: 2px solid var(--drapery); outline-offset: 2px; }
+.school-members img { width: 1.9rem; height: 1.9rem; border-radius: 50%; object-fit: cover; object-position: 50% 18%; background: var(--paper-deep); }
+.p-school-line { display: block; }
+.p-school-line + .p-school-line { margin-top: .25rem; }
+.person-facts dd a { color: var(--drapery); text-underline-offset: .2em; }
