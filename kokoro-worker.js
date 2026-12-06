@@ -21,7 +21,7 @@ self.onmessage = async (e) => {
       // Use the graphics card when the browser offers it (WebGPU): many times faster.
       // Otherwise run the smaller compressed model on the processor.
       let gpu = false;
-      try { gpu = !!(self.navigator.gpu && await self.navigator.gpu.requestAdapter()); } catch (e) { gpu = false; }
+      try { gpu = !m.cpuOnly && !!(self.navigator.gpu && await self.navigator.gpu.requestAdapter()); } catch (e) { gpu = false; }
       if (gpu) {
         try {
           tts = await KokoroTTS.from_pretrained(m.model, { dtype: "fp32", device: "webgpu", progress_callback });

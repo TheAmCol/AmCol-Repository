@@ -139,6 +139,11 @@
         else if (m.type === "ready") {
           ready = true;
           kokoro = {
+            device: m.device,
+            shutdown: function () {
+              worker.terminate(); kokoro = null; kokoroLoading = null;
+              for (var k in pending) pending[k].rej(new Error("stopped")); pending = {};
+            },
             generate: function (text, opts) {
               return new Promise(function (res, rej) {
                 var id = nextId++; pending[id] = { res: res, rej: rej };
@@ -158,9 +163,34 @@
       worker.onerror = function (e) {
         if (!ready) { kokoroLoading = null; reject(new Error(e.message || "worker failed")); }
       };
-      worker.postMessage({ type: "load", url: KOKORO_URL, model: KOKORO_MODEL });
+      worker.postMessage({ type: "load", url: KOKORO_URL, model: KOKORO_MODEL, cpuOnly: store("reader:aiDevice") === "cpu" });
     });
     return kokoroLoading;
+  }
+  // While the graphics card makes speech, check the page keeps drawing smoothly. Some
+  // graphics chips get so busy the whole screen stalls; then the voice moves to the processor.
+  function watchScreen() {
+    var last = performance.now(), hitches = 0, ending = false;
+    (function frame(now) {
+      // Measure first: when a freeze ends, the finished piece often arrives just before this frame.
+      if (document.visibilityState === "visible") {
+        var gap = now - last;
+        if (gap > 1200 || (gap > 350 && ++hitches >= 2)) { setTimeout(moveVoiceToProcessor, 0); return; }
+      }
+      if (ending) return;
+      last = now; requestAnimationFrame(frame);
+    })(last);
+    return { stop: function () { ending = true; } };
+  }
+  function moveVoiceToProcessor() {
+    if (!kokoro || kokoro.device !== "gpu") return;
+    store("reader:aiDevice", "cpu");
+    var wasPlaying = playing; if (playing) pause();
+    kokoro.shutdown();
+    if (engine instanceof AIEngine) {
+      var value = ui.voice.value;
+      useVoice(value, false, "Your graphics card was struggling, so the natural voice now runs on the processor instead. Downloading that version once: ", wasPlaying);
+    }
   }
   function toWavBlob(a) {
     if (a && typeof a.toBlob === "function") return a.toBlob();
@@ -190,35 +220,50 @@
     return c.promise;
   };
   AIEngine.prototype.pump = function () {
-    if (this.busy != null) return;
+    if (this.busy != null || this.resting) return;
     var idx = this.wanted.shift(); if (idx == null) return;
     var c = this.cache[idx]; if (!c) return this.pump();
     var self = this, u = this.U.list[idx], text = unitText(u, u.start).text;
     if (!text) { c.url = ""; c.dur = 0; c.res(null); return this.pump(); }
+    if (!kokoro) return;
     this.busy = idx;
-    var t0 = performance.now();
+    var t0 = performance.now(), watch = kokoro.device === "gpu" ? watchScreen() : null;
     kokoro.generate(text, { voice: this.voiceId }).then(function (a) {
       c.dur = a.audio.length / a.sampling_rate;
       c.url = URL.createObjectURL(toWavBlob(a));
       var r = c.dur / ((performance.now() - t0) / 1000);
       self.rtf = self.rtf == null ? r : self.rtf * 0.6 + r * 0.4;
       c.res(c.url);
-    }, function (err) { c.rej(err); }).then(function () { self.busy = null; self.pump(); });
+    }, function (err) { c.rej(err); delete self.cache[idx]; }).then(function () {
+      var took = performance.now() - t0;
+      if (watch) watch.stop();
+      self.busy = null;
+      // Once a comfortable amount is ready, rest between pieces so the computer stays responsive.
+      if (self.secondsReady() > 15) {
+        self.resting = true;
+        setTimeout(function () { self.resting = false; self.pump(); }, Math.max(200, took * 0.75));
+      } else self.pump();
+    });
+  };
+  AIEngine.prototype.secondsReady = function () {
+    var secs = 0, idx = this.U.of[pos] || 0;
+    for (var k = idx; k < this.U.list.length; k++) { var c = this.cache[k]; if (!c || c.dur == null) break; secs += c.dur / rate; }
+    return secs;
   };
   // Keep about a minute of speech ready ahead of the listener.
   AIEngine.prototype.fillAhead = function (idx) {
     var secs = 0;
-    for (var k = idx + 1; k < this.U.list.length && k <= idx + 15; k++) {
+    for (var k = idx + 1; k < this.U.list.length && k <= idx + 10; k++) {
       this.want(k);
       var c = this.cache[k], u = this.U.list[k];
       secs += c.dur != null ? c.dur : (u.end - u.start) / WPS;
-      if (secs > 60) break;
+      if (secs > 40) break;
     }
   };
   // After a jump, drop pieces that were queued for the old place and not started yet.
   AIEngine.prototype.refocus = function (idx) {
     var self = this;
-    this.wanted = this.wanted.filter(function (k) { return k >= idx && k <= idx + 15; });
+    this.wanted = this.wanted.filter(function (k) { return k >= idx && k <= idx + 10; });
     Object.keys(this.cache).forEach(function (k) {
       k = +k; var c = self.cache[k];
       if (c.url == null && self.busy !== k && self.wanted.indexOf(k) < 0) { c.rej(new Error("dropped")); delete self.cache[k]; }
@@ -263,7 +308,12 @@
       console.error(err); onEnd();
     });
   };
-  AIEngine.prototype.stop = function () { this.token++; this.audio.pause(); cancelAnimationFrame(this.raf); };
+  AIEngine.prototype.stop = function () {
+    this.token++; this.audio.pause(); cancelAnimationFrame(this.raf);
+    var self = this;
+    this.wanted.forEach(function (k) { var c = self.cache[k]; if (c && c.url == null) { c.rej(new Error("paused")); delete self.cache[k]; } });
+    this.wanted = [];
+  };
   AIEngine.prototype.setRate = function (r) { this.audio.playbackRate = r; return true; };
 
   // ---------- Playback ----------
@@ -349,8 +399,8 @@
     else if (sel.querySelector('option[value="sys:standard"]')) sel.value = "sys:standard";
     if (sel.value === "sys:standard") useVoice("sys:standard", true);
   }
-  function useVoice(value, quiet) {
-    var wasPlaying = playing; if (playing) pause();
+  function useVoice(value, quiet, note, resume) {
+    var wasPlaying = playing || !!resume; if (playing) pause();
     if (value.indexOf("sys:") === 0) {
       var wasSystem = engine instanceof SystemEngine;
       engine = new SystemEngine(standardVoice());
@@ -362,10 +412,10 @@
     var id = value.slice(3);
     var go = function () { engine = new AIEngine(id); store("reader:voice", value); setStatus(""); if (wasPlaying) play(); };
     if (kokoro) return go();
-    setStatus("Downloading the natural voice… this happens once, then it's saved on your device.");
+    setStatus(note ? note + "starting…" : "Downloading the natural voice… this happens once, then it's saved on your device.");
     ui.voice.disabled = true;
     loadKokoro(function (frac, total) {
-      setStatus("Downloading the natural voice: " + Math.round(frac * 100) + "% of " + Math.round(total / 1048576) + " MB. This happens once.");
+      setStatus((note || "Downloading the natural voice: ") + Math.round(frac * 100) + "% of " + Math.round(total / 1048576) + " MB." + (note ? "" : " This happens once."));
     }).then(function () { ui.voice.disabled = false; go(); setStatus("Natural voice ready."); setTimeout(function () { if (ui.status.textContent === "Natural voice ready.") setStatus(""); }, 2500); })
       .catch(function (err) {
         console.error(err); ui.voice.disabled = false;
