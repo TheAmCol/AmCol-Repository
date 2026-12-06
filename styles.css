@@ -380,25 +380,20 @@ main:focus { outline: none; }
 .textlink { text-underline-offset: .25em; text-decoration-color: var(--rule); }
 .textlink:hover { text-decoration-color: var(--ink); }
 
-/* Frames: engraved ovals, as on a nineteenth-century certificate */
+/* Frames: each portrait is baked into its own loose sepia wash (tools/paint_portraits.py) */
 .frame {
   position: relative;
-  aspect-ratio: 4 / 5;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at 50% 42%, #FFFDF8 0%, #F4ECDD 62%, #E9DCC5 100%);
-  border: 1px solid var(--ink);
-  box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px var(--ink);
-  overflow: hidden;
+  aspect-ratio: 760 / 860;
 }
-.hall .frame { box-shadow: 0 0 0 4px var(--paper-deep), 0 0 0 5px var(--ink); }
 .frame .portrait {
   position: absolute;
-  left: 6%; right: 6%;
-  bottom: 0;
-  width: 88%;
-  height: 92%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
-  object-position: center bottom;
+}
+.frame-empty {
+  background: radial-gradient(ellipse 46% 42% at 50% 55%, rgba(196,128,84,.22), rgba(196,128,84,0) 100%);
 }
 .monogram {
   position: absolute;
@@ -408,12 +403,11 @@ main:focus { outline: none; }
   font-family: var(--display);
   font-size: clamp(1.8rem, 3vw, 2.6rem);
   letter-spacing: .06em;
-  color: rgba(42,30,22,.22);
+  color: rgba(42,30,22,.3);
   font-variant-numeric: lining-nums;
 }
 
-.hero-niche { margin: 0; justify-self: center; width: min(100%, 21rem); }
-.frame-large { box-shadow: 0 0 0 6px var(--paper), 0 0 0 7px var(--ink), 0 0 0 11px var(--paper), 0 0 0 12px var(--ink); }
+.hero-niche { margin: 0; justify-self: center; width: min(100%, 25rem); }
 .hero-niche figcaption {
   margin-top: 1.6rem;
   text-align: center;
@@ -488,7 +482,7 @@ main:focus { outline: none; }
 .home section.hall {
   width: 100%;
   max-width: none;
-  background: var(--paper-deep);
+  background: var(--paper);
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--ink);
   padding: 4.5rem 0 5.5rem;
@@ -497,8 +491,8 @@ main:focus { outline: none; }
 .hall-inner { width: calc(100% - 3rem); max-width: 69rem; margin: 0 auto; }
 .busts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3rem 2.25rem; }
 .bust-link { display: flex; flex-direction: column; text-decoration: none; text-align: center; color: var(--ink); }
-.bust-link .frame { margin: 6px 6px 1.25rem; }
-.bust-link:hover .frame { box-shadow: 0 0 0 4px var(--paper-deep), 0 0 0 6px var(--drapery); }
+.bust-link .frame { margin: 0 -6% .5rem; }
+.bust-link:hover .portrait { filter: saturate(1.15) contrast(1.04); }
 .bust-link:hover .bust-name { text-decoration: underline; text-underline-offset: .2em; }
 .bust-name { font-weight: 700; line-height: 1.25; }
 .bust-dates { font-family: var(--sans); font-size: .875rem; font-variant-numeric: lining-nums; margin-top: .2rem; }

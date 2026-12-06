@@ -1,0 +1,84 @@
+"""Set each sepia portrait into a loose, painterly wash and dissolve its edges into it,
+baking the result into one transparent image per person (like an oil sketch on canvas)."""
+import sys, glob, os, numpy as np, cv2
+from PIL import Image
+
+SRC, OUT = sys.argv[1], sys.argv[2]
+CW, CH = 760, 860            # canvas
+PH = 700                     # portrait height on canvas
+
+def fractal(h, w, rng, base=6, octaves=5):
+    out = np.zeros((h, w), np.float32); amp, tot = 1.0, 0.0
+    for o in range(octaves):
+        s = base * 2 ** o
+        small = rng.random((max(2, int(s * h / w)), s)).astype(np.float32)
+        out += amp * cv2.resize(small, (w, h), interpolation=cv2.INTER_CUBIC); tot += amp; amp *= .55
+    out /= tot
+    return (out - out.min()) / (np.ptp(out) + 1e-6)
+
+def wash(rng):
+    h, w = CH, CW
+    a = np.zeros((h, w), np.float32)
+    dark = np.zeros((h, w), np.float32)
+    yy, xx = np.mgrid[0:h, 0:w]
+    # a soft ground of colour behind the shoulders and to one side
+    side = rng.choice([-1, 1])
+    g = np.exp(-(((xx - w * (.5 + .12 * side)) / (w * .42)) ** 2 + ((yy - h * .62) / (h * .36)) ** 2))
+    a += g * .38
+    # broad, loose strokes, mostly diagonal, gathered around the figure
+    for _ in range(int(rng.integers(16, 24))):
+        x = w * (.5 + rng.normal(0, .26)); y = h * rng.uniform(.18, .95)
+        L = rng.uniform(180, 460); W_ = rng.uniform(50, 150)
+        t = np.deg2rad(rng.normal(-32 * side, 22))
+        dx, dy = np.cos(t) * L / 2, np.sin(t) * L / 2
+        lay = np.zeros((h, w), np.float32)
+        cv2.line(lay, (int(x - dx), int(y - dy)), (int(x + dx), int(y + dy)), 1.0, int(W_), cv2.LINE_AA)
+        # dry-brush: bristle streaks along the stroke direction
+        bristle = cv2.GaussianBlur(rng.random((h, w)).astype(np.float32), (0, 0), sigmaX=14, sigmaY=1.2)
+        bristle = (bristle - bristle.min()) / (np.ptp(bristle) + 1e-6)
+        lay = cv2.GaussianBlur(lay, (0, 0), rng.uniform(5, 11)) * (.55 + .7 * bristle)
+        s = rng.uniform(.10, .22)
+        a = a + lay * s * (1 - a)
+        if rng.random() < .3: dark = np.maximum(dark, lay * rng.uniform(.4, 1))
+    tex = fractal(h, w, rng)
+    a *= (.6 + .65 * tex)
+    # keep it inside the canvas: soft, ragged outer edge
+    d = np.sqrt(((xx - w / 2) / (w * .5)) ** 2 + ((yy - h * .55) / (h * .5)) ** 2)
+    edge = np.clip((1.0 - d + (fractal(h, w, rng, 4) - .5) * .35) / .35, 0, 1)
+    a = np.clip(a * edge * 1.45, 0, .72)
+    light = np.array([205, 140, 96], np.float32); deep = np.array([140, 74, 40], np.float32)
+    t = np.clip(dark * .7 + (tex - .5) * .4 + .2, 0, 1)[..., None]
+    rgb = light * (1 - t) + deep * t
+    return np.dstack([rgb, a * 255]).astype(np.float32)
+
+def haze_mask(h, w, rng):
+    yy, xx = np.mgrid[0:h, 0:w]
+    d = np.sqrt(((xx - w * .5) / (w * .58)) ** 2 + ((yy - h * .38) / (h * .70)) ** 2)
+    n = fractal(h, w, rng, 5)
+    m = np.clip((1.04 - d + (n - .5) * .28) / .32, 0, 1)
+    bottom = np.clip((h * .90 - yy + (n - .5) * 60) / (h * .30), 0, 1)
+    return cv2.GaussianBlur((m * bottom).astype(np.float32), (0, 0), 1.5)
+
+def over(dst, src_rgba, x, y):
+    h, w = src_rgba.shape[:2]
+    reg = dst[y:y + h, x:x + w]
+    sa = src_rgba[..., 3:4] / 255; da = reg[..., 3:4] / 255
+    oa = sa + da * (1 - sa)
+    rgb = (src_rgba[..., :3] * sa + reg[..., :3] * da * (1 - sa)) / np.maximum(oa, 1e-6)
+    dst[y:y + h, x:x + w] = np.dstack([rgb, oa * 255])
+
+os.makedirs(OUT, exist_ok=True)
+for i, f in enumerate(sorted(glob.glob(os.path.join(SRC, "*.webp")))):
+    name = os.path.splitext(os.path.basename(f))[0]
+    rng = np.random.default_rng(sum(map(ord, name)) * 7)
+    canvas = wash(rng)
+    p = Image.open(f).convert("RGBA")
+    p = p.resize((round(p.width * PH / p.height), PH), Image.LANCZOS)
+    pa = np.array(p).astype(np.float32)
+    if p.width > CW - 40:
+        s = (CW - 40) / p.width
+        p = p.resize((CW - 40, round(PH * s)), Image.LANCZOS); pa = np.array(p).astype(np.float32)
+    pa[..., 3] *= haze_mask(pa.shape[0], pa.shape[1], rng)
+    over(canvas, pa, (CW - pa.shape[1]) // 2, CH - pa.shape[0] - 30)
+    Image.fromarray(np.clip(canvas, 0, 255).astype(np.uint8), "RGBA").save(os.path.join(OUT, name + ".webp"), "WEBP", quality=86, method=6)
+    print(name)
