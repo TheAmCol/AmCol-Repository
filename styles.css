@@ -759,3 +759,60 @@ main:focus { outline: none; }
 .reader-chapter h3 { font-family: var(--sans); font-size: .8rem; font-weight: 600; color: var(--drapery); margin: 1.2rem 0 .4rem; }
 .reader-chapter p { margin: 0 0 .8rem; font-size: 1.125rem; line-height: 1.75; }
 .reader-source, .reader-missing { max-width: 38rem; margin: 3rem auto 0; font-family: var(--sans); font-size: .875rem; color: var(--muted); }
+
+/* ---------- Read-aloud player ---------- */
+.reader-text .w { cursor: pointer; border-radius: 2px; transition: background-color .15s; }
+.reader-text .w:hover { background: rgba(154,74,38,.08); }
+.reader-text .w-now { font-weight: 700; color: var(--ink); background: rgba(154,74,38,.12); }
+body.has-player { padding-bottom: 9rem; }
+body.has-player .colophon { padding-bottom: 2rem; }
+
+.player {
+  position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%);
+  width: min(66rem, calc(100% - 2rem)); z-index: 20;
+  background: #241A13; color: #F3EBDD;
+  border: 1px solid #4A3A2E; border-radius: 4px;
+  box-shadow: 0 14px 40px rgba(42,30,22,.35);
+  font-family: var(--sans);
+  padding: 0 1.25rem .9rem;
+}
+.player-track { position: relative; height: 22px; margin: 0 -.25rem; cursor: pointer; outline: none; }
+.player-track::before { content: ""; position: absolute; left: 0; right: 0; top: 10px; height: 2px; background: #4E3D30; }
+.player-fill { position: absolute; left: 0; top: 10px; height: 2px; background: #D8B48F; width: 0; }
+.player-tick { position: absolute; top: 7px; width: 1px; height: 8px; background: #8A6A52; pointer-events: none; }
+.player-tick.alt { background: #B58463; }
+.player-tick.is-book { top: 3px; height: 16px; width: 2px; background: #E9C9A8; }
+.player-knob { position: absolute; top: 4px; width: 14px; height: 14px; margin-left: -7px; background: #FBF6EC; transform: rotate(45deg); box-shadow: 0 0 0 2px #241A13; pointer-events: none; }
+.player-track:focus-visible .player-knob { box-shadow: 0 0 0 2px #241A13, 0 0 0 4px #E9C9C4; }
+.player-tip { position: absolute; bottom: 24px; transform: translateX(-50%); white-space: nowrap; background: #FBF6EC; color: var(--ink); font-size: .75rem; padding: .25rem .5rem; border-radius: 2px; pointer-events: none; }
+
+.player-row { display: flex; align-items: center; gap: 1.25rem; }
+.player-controls { display: flex; align-items: center; gap: .6rem; }
+.player-btn { background: none; border: 0; color: #F3EBDD; padding: .3rem; cursor: pointer; border-radius: 3px; }
+.player-btn svg { width: 1.35rem; height: 1.35rem; fill: currentColor; display: block; }
+.player-btn:hover { color: #fff; background: rgba(255,255,255,.08); }
+.player-play { width: 3.1rem; height: 3.1rem; border-radius: 50%; border: 0; background: var(--drapery); color: #fff; cursor: pointer; display: grid; place-items: center; }
+.player-play:hover { background: #B0582E; }
+.player-play svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
+.player-play .i-pause, .player-play.is-playing .i-play { display: none; }
+.player-play.is-playing .i-pause { display: block; }
+.player :focus-visible { outline: 2px solid #E9C9C4; outline-offset: 2px; }
+.player-where { flex: 1; min-width: 0; font-size: .875rem; letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #F3EBDD; }
+.player-settings { display: flex; align-items: center; gap: .6rem; }
+.player-time { font-size: .875rem; font-variant-numeric: tabular-nums; color: #CDBBA6; white-space: nowrap; }
+.player-select {
+  font: 500 .8125rem/1 var(--sans); color: #F3EBDD; background: #33261C;
+  border: 1px solid #5A4636; border-radius: 3px; padding: .45rem .5rem; cursor: pointer; max-width: 12rem;
+}
+.player-select:disabled { opacity: .6; cursor: progress; }
+.player-status { margin: .55rem 0 0; font-size: .8125rem; color: #E1CDB6; }
+
+@media (max-width: 760px) {
+  .player { padding: 0 .75rem .7rem; bottom: .5rem; width: calc(100% - 1rem); }
+  .player-row { flex-wrap: wrap; gap: .5rem .75rem; }
+  .player-where { order: 3; flex-basis: 100%; font-size: .8rem; }
+  .player-settings { margin-left: auto; gap: .4rem; }
+  .player-time { display: none; }
+  .player-voice { max-width: 7.5rem; }
+  body.has-player { padding-bottom: 11rem; }
+}

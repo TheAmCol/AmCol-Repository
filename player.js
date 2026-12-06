@@ -1,0 +1,386 @@
+/*
+  READ-ALOUD PLAYER for full texts (reader.html)
+  ----------------------------------------------
+  Two voices:
+  - The browser's built-in voices (Web Speech). Instant, free, nothing to download.
+    The bold word follows the voice exactly where the browser reports word positions.
+  - A natural AI voice (Kokoro-82M from Hugging Face), downloaded once to the visitor's
+    device and run there. It does not report word positions, so the bold word is timed
+    by estimate.
+*/
+(function () {
+  "use strict";
+
+  var SPEEDS = [0.75, 1, 1.25, 1.5, 1.75, 2];
+  var WPS = 2.6;                 // words per second at 1x, for time estimates
+  var CPS = 15;                  // characters per second at 1x, for estimated highlighting
+  var MAX_UNIT = 32;             // longest stretch of words spoken at once
+  var KOKORO_URL = "https://cdn.jsdelivr.net/npm/kokoro-js@1.2.0/dist/kokoro.web.js";
+  var KOKORO_MODEL = "onnx-community/Kokoro-82M-v1.0-ONNX";
+  var AI_VOICES = [
+    { id: "af_heart", name: "Heart (American)" },
+    { id: "am_michael", name: "Michael (American)" },
+    { id: "bm_george", name: "George (British)" },
+    { id: "bf_emma", name: "Emma (British)" }
+  ];
+
+  var W, CH, UNITS, unitOf, prefix, textId;
+  var pos = 0, playing = false, rate = 1, engine = null, current = null;
+  var ui = {}, lastUserScroll = 0, autoScrolling = false;
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function fmt(sec) {
+    sec = Math.max(0, Math.round(sec));
+    var h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
+    return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(s).padStart(2, "0");
+  }
+
+  // ---------- Split the text into short stretches to speak ----------
+  function buildUnits() {
+    UNITS = []; unitOf = new Array(W.length);
+    var chStarts = {}; CH.forEach(function (c) { chStarts[c.start] = true; });
+    var start = 0;
+    for (var i = 0; i < W.length; i++) {
+      var len = i - start + 1;
+      var endsSentence = /[.?!;:]['"’”)\]]*$/.test(W[i].text);
+      var nextBreaks = i + 1 >= W.length || W[i + 1].para !== W[i].para || chStarts[i + 1];
+      if (nextBreaks || (endsSentence && len >= 6) || len >= MAX_UNIT) {
+        UNITS.push({ start: start, end: i + 1 });
+        for (var k = start; k <= i; k++) unitOf[k] = UNITS.length - 1;
+        start = i + 1;
+      }
+    }
+  }
+  function unitText(u, from) {
+    var parts = [], offsets = [], n = 0;
+    for (var i = from; i < u.end; i++) {
+      offsets.push(n);
+      // Spoken text drops the section numbers ("1.", "2.") at the start of a paragraph.
+      var t = W[i].text;
+      if (i === u.start && /^\d{1,2}\.$/.test(t) && W[i].para !== (W[i - 1] || {}).para) t = "";
+      parts.push(t); n += t.length + 1;
+    }
+    return { text: parts.join(" ").trim(), offsets: offsets };
+  }
+  function wordAt(offsets, charIndex) {
+    var lo = 0, hi = offsets.length - 1;
+    while (lo < hi) { var mid = (lo + hi + 1) >> 1; if (offsets[mid] <= charIndex) lo = mid; else hi = mid - 1; }
+    return lo;
+  }
+
+  // ---------- Engine 1: the browser's own voices ----------
+  function SystemEngine(voice) {
+    this.voice = voice; this.token = 0; this.timer = null;
+  }
+  SystemEngine.prototype.speak = function (u, from, onWord, onEnd) {
+    var self = this, token = ++this.token, t = unitText(u, from);
+    window.speechSynthesis.cancel();
+    clearInterval(this.timer);
+    if (!t.text) { setTimeout(function () { if (token === self.token) onEnd(); }, 0); return; }
+    var utt = new SpeechSynthesisUtterance(t.text);
+    if (this.voice) { utt.voice = this.voice; utt.lang = this.voice.lang; }
+    utt.rate = rate;
+    var gotBoundary = false, started = 0;
+    utt.onstart = function () {
+      started = performance.now();
+      // Some voices never report word positions; estimate from elapsed time instead.
+      self.timer = setInterval(function () {
+        if (token !== self.token || gotBoundary) return;
+        var chars = (performance.now() - started) / 1000 * CPS * rate;
+        onWord(from + wordAt(t.offsets, chars));
+      }, 120);
+    };
+    utt.onboundary = function (e) {
+      if (token !== self.token) return;
+      if (e.name && e.name !== "word") return;
+      gotBoundary = true;
+      onWord(from + wordAt(t.offsets, e.charIndex));
+    };
+    utt.onend = function () { if (token !== self.token) return; clearInterval(self.timer); onEnd(); };
+    utt.onerror = function (e) {
+      if (token !== self.token) return;
+      clearInterval(self.timer);
+      if (e.error === "interrupted" || e.error === "canceled") return;
+      onEnd();
+    };
+    window.speechSynthesis.speak(utt);
+  };
+  SystemEngine.prototype.stop = function () { this.token++; clearInterval(this.timer); window.speechSynthesis.cancel(); };
+  SystemEngine.prototype.setRate = function () { return false; };   // needs a restart
+
+  // ---------- Engine 2: natural AI voice (Kokoro, runs on the device) ----------
+  var kokoro = null, kokoroLoading = null;
+  function loadKokoro(onProgress) {
+    if (kokoro) return Promise.resolve(kokoro);
+    if (kokoroLoading) return kokoroLoading;
+    var files = {};
+    kokoroLoading = import(KOKORO_URL).then(function (mod) {
+      // The compressed (q8) model keeps the one-time download small and runs on any device.
+      return mod.KokoroTTS.from_pretrained(KOKORO_MODEL, {
+        dtype: "q8",
+        device: "wasm",
+        progress_callback: function (p) {
+          if (!p || !p.file) return;
+          if (p.total) files[p.file] = { loaded: p.loaded || 0, total: p.total };
+          if (p.status === "done" && files[p.file]) files[p.file].loaded = files[p.file].total;
+          var L = 0, T = 0; for (var f in files) { L += files[f].loaded; T += files[f].total; }
+          if (T) onProgress(L / T, T);
+        }
+      });
+    }).then(function (tts) { kokoro = tts; return tts; })
+      .catch(function (err) { kokoroLoading = null; throw err; });
+    return kokoroLoading;
+  }
+  function toWavBlob(a) {
+    if (a && typeof a.toBlob === "function") return a.toBlob();
+    var data = a.audio, sr = a.sampling_rate, buf = new ArrayBuffer(44 + data.length * 2), v = new DataView(buf);
+    function s(o, str) { for (var i = 0; i < str.length; i++) v.setUint8(o + i, str.charCodeAt(i)); }
+    s(0, "RIFF"); v.setUint32(4, 36 + data.length * 2, true); s(8, "WAVE"); s(12, "fmt ");
+    v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, sr, true);
+    v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); s(36, "data"); v.setUint32(40, data.length * 2, true);
+    for (var i = 0; i < data.length; i++) { var x = Math.max(-1, Math.min(1, data[i])); v.setInt16(44 + i * 2, x < 0 ? x * 0x8000 : x * 0x7FFF, true); }
+    return new Blob([buf], { type: "audio/wav" });
+  }
+  function AIEngine(voiceId) {
+    this.voiceId = voiceId; this.cache = {}; this.queue = Promise.resolve(); this.token = 0;
+    this.audio = new Audio(); this.audio.preservesPitch = true; this.raf = 0;
+  }
+  AIEngine.prototype.render = function (ui_) {
+    var self = this;
+    if (ui_ < 0 || ui_ >= UNITS.length) return null;
+    if (!this.cache[ui_]) {
+      var text = unitText(UNITS[ui_], UNITS[ui_].start).text;
+      // Generate one stretch at a time so the device isn't overloaded.
+      this.cache[ui_] = this.queue = this.queue.then(function () {
+        if (!text) return null;
+        return kokoro.generate(text, { voice: self.voiceId }).then(function (a) { return URL.createObjectURL(toWavBlob(a)); });
+      });
+      this.cache[ui_].catch(function () {});
+    }
+    return this.cache[ui_];
+  };
+  AIEngine.prototype.speak = function (u, from, onWord, onEnd) {
+    var self = this, token = ++this.token, idx = unitOf[u.start];
+    var full = unitText(u, u.start);
+    this.audio.pause(); cancelAnimationFrame(this.raf);
+    setStatus("Preparing the voice…");
+    this.render(idx).then(function (url) {
+      if (token !== self.token) return;
+      setStatus("");
+      self.render(idx + 1); self.render(idx + 2);   // get ahead while this one plays
+      if (!url) { onEnd(); return; }
+      var a = self.audio;
+      a.src = url; a.playbackRate = rate;
+      a.onloadedmetadata = function () {
+        var startChars = full.offsets[from - u.start] || 0, total = full.text.length || 1;
+        a.currentTime = a.duration * (startChars / total);
+        a.play().catch(function () {});
+      };
+      a.onended = function () { if (token === self.token) { cancelAnimationFrame(self.raf); onEnd(); } };
+      (function tick() {
+        if (token !== self.token) return;
+        if (a.duration) onWord(u.start + wordAt(full.offsets, a.currentTime / a.duration * full.text.length));
+        self.raf = requestAnimationFrame(tick);
+      })();
+    }).catch(function (err) {
+      if (token !== self.token) return;
+      setStatus("The natural voice couldn't read this passage.");
+      console.error(err); onEnd();
+    });
+  };
+  AIEngine.prototype.stop = function () { this.token++; this.audio.pause(); cancelAnimationFrame(this.raf); };
+  AIEngine.prototype.setRate = function (r) { this.audio.playbackRate = r; return true; };
+
+  // ---------- Playback ----------
+  function speakFrom(i) {
+    if (!engine) return;
+    var u = UNITS[unitOf[i]];
+    engine.speak(u, i, function (w) { if (playing && w !== pos) mark(w); }, function () {
+      if (!playing) return;
+      var next = unitOf[u.start] + 1;
+      if (next >= UNITS.length) { pause(); mark(0); return; }
+      mark(UNITS[next].start); speakFrom(UNITS[next].start);
+    });
+  }
+  function play() {
+    if (!engine) { setStatus("Reading aloud isn't supported in this browser. Try the natural voice."); return; }
+    playing = true; ui.play.setAttribute("aria-pressed", "true"); ui.play.setAttribute("aria-label", "Pause"); ui.play.classList.add("is-playing");
+    lastUserScroll = 0; mark(pos); speakFrom(pos);
+  }
+  function pause() {
+    playing = false; if (engine) engine.stop();
+    ui.play.setAttribute("aria-pressed", "false"); ui.play.setAttribute("aria-label", "Play"); ui.play.classList.remove("is-playing");
+  }
+  function jump(i) {
+    i = Math.max(0, Math.min(W.length - 1, i));
+    if (playing) { engine.stop(); mark(i); speakFrom(i); } else mark(i);
+  }
+  function chapterIndex(i) { var lo = 0; for (var k = 0; k < CH.length; k++) if (CH[k].start <= i) lo = k; return lo; }
+
+  // ---------- Highlight, scroll, time ----------
+  function mark(i) {
+    if (current) current.classList.remove("w-now");
+    pos = i; current = W[i] && W[i].el;
+    if (current) {
+      current.classList.add("w-now");
+      if (playing && performance.now() - lastUserScroll > 4000) {
+        var r = current.getBoundingClientRect(), barTop = ui.bar.getBoundingClientRect().top;
+        if (r.top < 80 || r.bottom > barTop - 40) {
+          autoScrolling = true;
+          window.scrollBy({ top: r.top - window.innerHeight * 0.35, behavior: "smooth" });
+          setTimeout(function () { autoScrolling = false; }, 800);
+        }
+      }
+    }
+    var c = CH[chapterIndex(i)];
+    ui.where.textContent = c.heading + (c.sub ? " · " + c.sub : "") + (c.label ? " · Chapter " + c.label : "");
+    var total = W.length / (WPS * rate), done = i / (WPS * rate);
+    ui.time.textContent = fmt(done) + " / " + fmt(total);
+    ui.knob.style.left = (i / (W.length - 1) * 100) + "%";
+    ui.fill.style.width = (i / (W.length - 1) * 100) + "%";
+    ui.track.setAttribute("aria-valuenow", Math.round(i / (W.length - 1) * 100));
+    ui.track.setAttribute("aria-valuetext", ui.where.textContent + ", " + fmt(done) + " of " + fmt(total));
+    if (i % 25 === 0 || !playing) store(prefix + "pos", i);
+  }
+  function setStatus(msg) { ui.status.textContent = msg; ui.status.hidden = !msg; }
+
+  // ---------- Voices ----------
+  function systemVoices() {
+    if (!("speechSynthesis" in window)) return [];
+    return window.speechSynthesis.getVoices().filter(function (v) { return /^en/i.test(v.lang); });
+  }
+  function fillVoices() {
+    var sel = ui.voice, keep = sel.value;
+    sel.innerHTML = "";
+    var g1 = el("optgroup"); g1.label = "Natural AI voice (one-time download)";
+    AI_VOICES.forEach(function (v) { var o = el("option", null, v.name); o.value = "ai:" + v.id; g1.appendChild(o); });
+    var g2 = el("optgroup"); g2.label = "This device's voices";
+    var sys = systemVoices();
+    sys.forEach(function (v, k) { var o = el("option", null, v.name.replace(/^(Microsoft|Google)\s+/, "") + (v.localService ? "" : " (online)")); o.value = "sys:" + v.name; g2.appendChild(o); });
+    if (!sys.length && "speechSynthesis" in window) { var o = el("option", null, "Default voice"); o.value = "sys:"; g2.appendChild(o); }
+    if (g2.children.length) sel.appendChild(g2);
+    sel.appendChild(g1);
+    var want = keep || store("reader:voice") || "";
+    if (want && sel.querySelector('option[value="' + CSS.escape(want) + '"]')) sel.value = want;
+    if (!engine && sel.value.indexOf("sys:") === 0) useVoice(sel.value, true);
+  }
+  function useVoice(value, quiet) {
+    var wasPlaying = playing; if (playing) pause();
+    if (value.indexOf("sys:") === 0) {
+      var name = value.slice(4), v = systemVoices().filter(function (x) { return x.name === name; })[0] || null;
+      engine = new SystemEngine(v); store("reader:voice", value);
+      if (!quiet) setStatus("");
+      if (wasPlaying) play();
+      return;
+    }
+    var id = value.slice(3);
+    var go = function () { engine = new AIEngine(id); store("reader:voice", value); setStatus(""); if (wasPlaying) play(); };
+    if (kokoro) return go();
+    setStatus("Downloading the natural voice… this happens once, then it's saved on your device.");
+    ui.voice.disabled = true;
+    loadKokoro(function (frac, total) {
+      setStatus("Downloading the natural voice: " + Math.round(frac * 100) + "% of " + Math.round(total / 1048576) + " MB. This happens once.");
+    }).then(function () { ui.voice.disabled = false; go(); setStatus("Natural voice ready."); setTimeout(function () { if (ui.status.textContent === "Natural voice ready.") setStatus(""); }, 2500); })
+      .catch(function (err) {
+        console.error(err); ui.voice.disabled = false;
+        setStatus("Couldn't download the natural voice. Check your connection, or use one of this device's voices.");
+        var fallback = ui.voice.querySelector('option[value^="sys:"]');
+        if (fallback) { ui.voice.value = fallback.value; useVoice(fallback.value, true); }
+      });
+  }
+
+  // ---------- Build the bar ----------
+  function buildBar(title) {
+    var bar = el("section", "player"); bar.setAttribute("aria-label", "Read aloud");
+    var track = el("div", "player-track");
+    track.setAttribute("role", "slider"); track.setAttribute("tabindex", "0");
+    track.setAttribute("aria-label", "Position in " + title); track.setAttribute("aria-valuemin", "0"); track.setAttribute("aria-valuemax", "100");
+    var fill = el("div", "player-fill"), knob = el("div", "player-knob");
+    track.appendChild(fill);
+    CH.forEach(function (c, k) {
+      var t = el("span", "player-tick" + (k === 0 || CH[k - 1].part !== c.part ? " is-book" : "") + (c.part % 2 ? " alt" : ""));
+      t.style.left = (c.start / (W.length - 1) * 100) + "%";
+      t.title = c.heading + (c.label ? ", Chapter " + c.label : "");
+      track.appendChild(t);
+    });
+    track.appendChild(knob);
+    var hoverTip = el("span", "player-tip"); hoverTip.hidden = true; track.appendChild(hoverTip);
+    function idxAt(e) { var r = track.getBoundingClientRect(); return Math.round(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * (W.length - 1)); }
+    track.addEventListener("click", function (e) { var i = idxAt(e); jump(CH[chapterIndex(i)].start <= i && i - CH[chapterIndex(i)].start < 12 ? CH[chapterIndex(i)].start : i); });
+    track.addEventListener("mousemove", function (e) {
+      var c = CH[chapterIndex(idxAt(e))], r = track.getBoundingClientRect();
+      hoverTip.textContent = c.heading + (c.label ? ", Ch. " + c.label : ""); hoverTip.hidden = false;
+      hoverTip.style.left = Math.max(40, Math.min(r.width - 40, e.clientX - r.left)) + "px";
+    });
+    track.addEventListener("mouseleave", function () { hoverTip.hidden = true; });
+    track.addEventListener("keydown", function (e) {
+      var k = chapterIndex(pos);
+      if (e.key === "ArrowRight") { e.preventDefault(); jump(CH[Math.min(CH.length - 1, k + 1)].start); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); jump(pos - CH[k].start > 12 ? CH[k].start : CH[Math.max(0, k - 1)].start); }
+    });
+
+    var row = el("div", "player-row");
+    var prev = el("button", "player-btn player-skip"); prev.type = "button"; prev.setAttribute("aria-label", "Previous chapter");
+    prev.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h2v14H7zM20 5v14L10 12z"/></svg>';
+    var playBtn = el("button", "player-play"); playBtn.type = "button"; playBtn.setAttribute("aria-label", "Play"); playBtn.setAttribute("aria-pressed", "false");
+    playBtn.innerHTML = '<svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+    var next = el("button", "player-btn player-skip"); next.type = "button"; next.setAttribute("aria-label", "Next chapter");
+    next.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5h2v14h-2zM4 5v14l10-7z"/></svg>';
+    var where = el("span", "player-where");
+    var time = el("span", "player-time"); time.title = "Estimated from the length of the text at this speed";
+    var speed = el("select", "player-select"); speed.setAttribute("aria-label", "Reading speed");
+    SPEEDS.forEach(function (s) { var o = el("option", null, s + "×"); o.value = s; speed.appendChild(o); });
+    var voice = el("select", "player-select player-voice"); voice.setAttribute("aria-label", "Voice");
+    var status = el("p", "player-status"); status.setAttribute("aria-live", "polite"); status.hidden = true;
+
+    var left = el("div", "player-controls"); left.appendChild(prev); left.appendChild(playBtn); left.appendChild(next);
+    var right = el("div", "player-settings"); right.appendChild(time); right.appendChild(speed); right.appendChild(voice);
+    row.appendChild(left); row.appendChild(where); row.appendChild(right);
+    bar.appendChild(track); bar.appendChild(row); bar.appendChild(status);
+    document.body.appendChild(bar); document.body.classList.add("has-player");
+
+    ui = { bar: bar, track: track, fill: fill, knob: knob, play: playBtn, where: where, time: time, speed: speed, voice: voice, status: status };
+
+    playBtn.addEventListener("click", function () { playing ? pause() : play(); });
+    prev.addEventListener("click", function () { var k = chapterIndex(pos); jump(pos - CH[k].start > 12 ? CH[k].start : CH[Math.max(0, k - 1)].start); });
+    next.addEventListener("click", function () { var k = chapterIndex(pos); if (k + 1 < CH.length) jump(CH[k + 1].start); });
+    speed.addEventListener("change", function () {
+      rate = parseFloat(speed.value); store("reader:rate", rate);
+      if (playing && !engine.setRate(rate)) { engine.stop(); speakFrom(pos); }
+      mark(pos);
+    });
+    voice.addEventListener("change", function () { useVoice(voice.value); });
+  }
+
+  // ---------- Start ----------
+  window.ReaderPlayer = {
+    init: function (data) {
+      W = data.words; CH = data.chapters; textId = data.id; prefix = "reader:" + textId + ":";
+      if (!W.length) return;
+      buildUnits(); buildBar(data.title);
+      rate = parseFloat(store("reader:rate")) || 1; if (SPEEDS.indexOf(rate) < 0) rate = 1; ui.speed.value = String(rate);
+      fillVoices();
+      if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = fillVoices;
+      var saved = parseInt(store(prefix + "pos"), 10);
+      mark(saved > 0 && saved < W.length ? saved : 0);
+      if (saved > 0) setStatus("Picking up where you left off. Press play to continue, or click any word to start there.");
+
+      // Click a word to read from there.
+      document.getElementById("text").addEventListener("click", function (e) {
+        var w = e.target.closest && e.target.closest(".w");
+        if (!w || window.getSelection().toString()) return;
+        jump(parseInt(w.dataset.i, 10));
+        if (!playing) play();
+      });
+      window.addEventListener("wheel", function () { lastUserScroll = performance.now(); }, { passive: true });
+      window.addEventListener("touchmove", function () { lastUserScroll = performance.now(); }, { passive: true });
+      document.addEventListener("keydown", function (e) {
+        if (e.key !== " " || /input|select|textarea|button/i.test(e.target.tagName) || e.target.getAttribute("role") === "slider") return;
+        e.preventDefault(); playing ? pause() : play();
+      });
+      window.addEventListener("pagehide", function () { store(prefix + "pos", pos); if (engine) engine.stop(); });
+    }
+  };
+})();

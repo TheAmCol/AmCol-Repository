@@ -23,6 +23,7 @@
     if (t.translator) by.appendChild(document.createTextNode(", translated by " + t.translator));
 
     var toc = el("ol"), text = $("text");
+    var words = [], chapters = [];   // for the read-aloud player
     t.parts.forEach(function (part, i) {
       var anchor = "part-" + (i + 1);
       var li = el("li"), a = el("a", null, part.heading + (part.sub ? ": " + part.sub : ""));
@@ -35,7 +36,18 @@
       part.chapters.forEach(function (ch, j) {
         var c = el("div", "reader-chapter"); c.id = anchor + "-" + (j + 1);
         if (ch.label) c.appendChild(el("h3", null, "Chapter " + ch.label));
-        ch.paras.forEach(function (p) { c.appendChild(el("p", null, p)); });
+        chapters.push({ start: words.length, part: i, heading: part.heading, sub: part.sub, label: ch.label, id: c.id });
+        ch.paras.forEach(function (p) {
+          var para = el("p");
+          p.split(/\s+/).forEach(function (w, k) {
+            if (!w) return;
+            if (k) para.appendChild(document.createTextNode(" "));
+            var sp = el("span", "w", w); sp.dataset.i = words.length;
+            words.push({ text: w, el: sp, para: para });
+            para.appendChild(sp);
+          });
+          c.appendChild(para);
+        });
         sec.appendChild(c);
       });
       text.appendChild(sec);
@@ -48,6 +60,7 @@
       src.href = t.source; src.rel = "noopener";
       $("r-source").appendChild(document.createTextNode(", from the ")); $("r-source").appendChild(src); $("r-source").appendChild(document.createTextNode("."));
     }
+    if (window.ReaderPlayer) window.ReaderPlayer.init({ id: id, title: t.title, words: words, chapters: chapters });
     if (location.hash) { var target = document.getElementById(location.hash.slice(1)); if (target) target.scrollIntoView(); }
   }
 })();

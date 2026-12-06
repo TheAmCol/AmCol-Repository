@@ -56,3 +56,9 @@ Public-domain texts can be reprinted in full and read on the site (`reader.html?
     python3 tools/import_gutenberg.py pg3330.txt texts/analects.js --title "The Analects" --author "Confucius" --translator "James Legge" --source "https://www.gutenberg.org/ebooks/3330"
 
 Then add `onsite: "analects"` to the reading-list entry in `entries.js` (instead of a `url`). Only reprint texts that are in the public domain.
+
+## Reading aloud
+
+`player.js` adds a read-aloud bar to every full text: play and pause, previous and next chapter, a progress bar with a mark at each chapter (taller marks at each book), estimated time, speeds from 0.75× to 2×, and a voice menu. The word being read is shown in bold; clicking any word reads from there; each visitor's place is remembered in their browser.
+
+Voices: the device's own voices (free, instant), or a natural AI voice (Kokoro-82M from Hugging Face) that downloads once to the visitor's device and runs there. With the AI voice the bold word is timed by estimate, because that model doesn't report word positions.
