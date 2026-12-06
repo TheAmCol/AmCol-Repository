@@ -13,6 +13,17 @@
 */
 
 window.ARTWORKS = [
+  { file: "titian-bacchus-ariadne.webp",          title: "Bacchus and Ariadne",                       artist: "Titian",                        year: 1522, date: "1520–23" },
+  { file: "jones-bard.webp",                      title: "The Bard",                                  artist: "Thomas Jones",                  year: 1774, date: "1774" },
+  { file: "cole-expulsion.webp",                  title: "Expulsion from the Garden of Eden",         artist: "Thomas Cole",                   year: 1828, date: "1828" },
+  { file: "cole-niagara.webp",                    title: "Distant View of Niagara Falls",             artist: "Thomas Cole",                   year: 1830, date: "1830" },
+  { file: "cole-wild-scene.webp",                 title: "A Wild Scene",                              artist: "Thomas Cole",                   year: 1832, date: "1831–32" },
+  { file: "cole-consummation.webp",               title: "The Course of Empire: The Consummation of Empire", artist: "Thomas Cole",            year: 1836, date: "1835–36" },
+  { file: "cole-destruction.webp",                title: "The Course of Empire: Destruction",         artist: "Thomas Cole",                   year: 1836, date: "1836" },
+  { file: "cole-oxbow.webp",                      title: "The Oxbow",                                 artist: "Thomas Cole",                   year: 1836, date: "1836" },
+  { file: "cole-florence.webp",                   title: "View of Florence from San Miniato",         artist: "Thomas Cole",                   year: 1837, date: "1837" },
+  { file: "cole-architects-dream.webp",           title: "The Architect's Dream",                     artist: "Thomas Cole",                   year: 1840, date: "1840" },
+  { file: "wollen-last-stand.webp",               title: "The Last Stand of the 44th Foot at Gandamak", artist: "William Barnes Wollen",       year: 1898, date: "1898" },
   { file: "caravaggio-calling-matthew.webp",      title: "The Calling of Saint Matthew",              artist: "Caravaggio",                    year: 1600, date: "1599–1600" },
   { file: "rubens-phaeton.webp",                  title: "The Fall of Phaeton",                       artist: "Peter Paul Rubens",             year: 1605, date: "c. 1604–05" },
   { file: "rubens-decius.webp",                   title: "The Death of Decius Mus",                   artist: "Peter Paul Rubens",             year: 1617, date: "1616–17" },

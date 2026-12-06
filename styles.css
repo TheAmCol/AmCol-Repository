@@ -684,9 +684,7 @@ main:focus { outline: none; }
 .artband-viewport { overflow: hidden; }
 .artband-static .artband-viewport { overflow-x: auto; }
 .artband-track { display: flex; gap: 1.75rem; width: max-content; padding: 0 1.75rem; }
-.artband-track.is-moving { animation: artband-scroll linear infinite; }
-.artband:hover .artband-track, .artband:focus-within .artband-track, .artband-track.is-paused { animation-play-state: paused; }
-@keyframes artband-scroll { from { transform: translateX(0); } to { transform: translateX(var(--artband-shift, -50%)); } }
+.artband-track { will-change: transform; }
 
 .art { margin: 0; display: flex; flex-direction: column; gap: .55rem; }
 .art img {
@@ -731,3 +729,11 @@ main:focus { outline: none; }
   line-height: 1.65;
   color: var(--ink);
 }
+
+/* Rotating home portrait */
+.hero-link { display: block; text-decoration: none; color: inherit; }
+.hero-link:hover .frame-name { text-decoration: underline; text-underline-offset: .2em; }
+.frame .hero-img { transition: opacity 1.2s ease-in-out; opacity: 1; }
+.frame .hero-img.hero-in, .frame .hero-img.hero-out { opacity: 0; }
+.hero-niche figcaption { transition: opacity .6s ease-in-out; }
+.hero-niche figcaption.hero-fade { opacity: 0; }
