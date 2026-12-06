@@ -1,0 +1,442 @@
+/*
+  THE READING LIST
+  ----------------
+  Every entry on the site comes from this file. To add one, copy an entry,
+  paste it where it belongs in time, and change the details.
+
+  Fields:
+    title    the title of the work
+    book     true if the title should be italic (books and long works)
+    author   who wrote, said or recorded it
+    date     the date as it should be shown on the site
+    year     the year used to place it on the timeline
+    kind     Book, Essay, Speech, Document, Story or Video
+    note     optional subtitle or short description
+    source   the name of the site the link goes to
+    url      the link
+*/
+
+window.SECTIONS = [
+  { id: "realizing", name: "Realizing Conservatism" }
+];
+
+window.ENTRIES = [
+  {
+    section: "realizing",
+    title: "The Federalist Papers No. 37: Concerning the Difficulties of the Convention in Devising a Proper Form of Government",
+    author: "James Madison",
+    date: "January 11, 1788",
+    year: 1788,
+    kind: "Essay",
+    source: "Avalon Project",
+    url: "https://avalon.law.yale.edu/18th_century/fed37.asp"
+  },
+  {
+    section: "realizing",
+    title: "The Federalist Papers No. 51: The Structure of the Government Must Furnish the Proper Checks and Balances Between the Different Departments",
+    author: "James Madison",
+    date: "February 8, 1788",
+    year: 1788,
+    kind: "Essay",
+    source: "Avalon Project",
+    url: "https://avalon.law.yale.edu/18th_century/fed51.asp"
+  },
+  {
+    section: "realizing",
+    title: "Reflections on the Revolution in France",
+    book: true,
+    author: "Edmund Burke",
+    date: "November 1, 1790",
+    year: 1790,
+    kind: "Book",
+    source: "McMaster University",
+    url: "https://socserv2.mcmaster.ca/~econ/ugcm/3ll3/burke/revfrance.pdf"
+  },
+  {
+    section: "realizing",
+    title: "Against Rousseau: On the State of Nature and On the Sovereignty of the People",
+    book: true,
+    author: "Joseph de Maistre",
+    date: "1795",
+    year: 1795,
+    kind: "Book",
+    source: "Dokumen PUB",
+    url: "https://dokumen.pub/against-rousseau-on-the-state-of-nature-and-on-the-sovereignty-of-the-people-9780773566040.html"
+  },
+  {
+    section: "realizing",
+    title: "Democracy in America",
+    book: true,
+    author: "Alexis de Tocqueville",
+    date: "April 15, 1840",
+    year: 1840,
+    kind: "Book",
+    source: "University of Michigan",
+    url: "https://quod.lib.umich.edu/m/moa/AHM4083.0001.001?view=toc"
+  },
+  {
+    section: "realizing",
+    title: "Liberty, Equality, Fraternity",
+    book: true,
+    author: "James Fitzjames Stephen",
+    date: "1873",
+    year: 1873,
+    kind: "Book",
+    source: "Online Library of Liberty",
+    url: "https://oll.libertyfund.org/titles/stephen-liberty-equality-fraternity-lf-ed"
+  },
+  {
+    section: "realizing",
+    title: "Citizenship in a Republic (The Man in the Arena)",
+    author: "Theodore Roosevelt",
+    date: "April 23, 1910",
+    year: 1910,
+    kind: "Speech",
+    source: "The American Presidency Project",
+    url: "https://www.presidency.ucsb.edu/documents/address-the-sorbonne-paris-france-citizenship-republic"
+  },
+  {
+    section: "realizing",
+    title: "The Yellow Bird",
+    author: "G. K. Chesterton",
+    date: "1921",
+    year: 1921,
+    kind: "Story",
+    source: "Project Gutenberg Australia",
+    url: "https://gutenberg.net.au/ebooks09/0900711h.html#ch2"
+  },
+  {
+    section: "realizing",
+    title: "I'll Take My Stand: The South and the Agrarian Tradition",
+    book: true,
+    author: "Twelve Southerners (the Southern Agrarians)",
+    date: "November 1930",
+    year: 1930,
+    kind: "Book",
+    source: "Internet Archive",
+    url: "https://archive.org/details/illtakemystandso0000twel/page/n3/mode/2up"
+  },
+  {
+    section: "realizing",
+    title: "But—I'm a Conservative!",
+    author: "Peter Viereck",
+    date: "April 1940",
+    year: 1940,
+    kind: "Essay",
+    note: "“Our job is to prove right here in America that democracy means, not destructive wrangling, but effective cooperation in solving our spiritual and economic problems. Can this be too much to hope from American youth?”",
+    source: "The Atlantic",
+    url: "https://www.theatlantic.com/magazine/archive/1940/04/but-im-a-conservative/304434/"
+  },
+  {
+    section: "realizing",
+    title: "The Conservative Mind",
+    book: true,
+    author: "Russell Kirk",
+    date: "May 1953",
+    year: 1953,
+    kind: "Book",
+    source: "Internet Archive",
+    url: "https://archive.org/details/conservativemind00kirk_0"
+  },
+  {
+    section: "realizing",
+    title: "On Being Conservative",
+    author: "Michael Oakeshott",
+    date: "1956",
+    year: 1956,
+    kind: "Essay",
+    source: "Aleteia",
+    url: "https://wp.aleteia.org/wp-content/uploads/sites/2/2014/02/on_being_conservative.pdf"
+  },
+  {
+    section: "realizing",
+    title: "On Debate and Existence",
+    book: true,
+    author: "Eric Voegelin",
+    date: "Spring 1959 (republished September 21, 2026)",
+    year: 1959,
+    kind: "Essay",
+    source: "Modern Age",
+    url: "https://modernagejournal.com/on-debate-and-existence/246195/"
+  },
+  {
+    section: "realizing",
+    title: "The Conscience of a Conservative",
+    book: true,
+    author: "Barry Goldwater",
+    date: "1960",
+    year: 1960,
+    kind: "Book",
+    source: "Project MUSE",
+    url: "https://muse.jhu.edu/book/84089"
+  },
+  {
+    section: "realizing",
+    title: "The Sharon Statement",
+    author: "Young Americans for Freedom (about 100 young conservatives)",
+    date: "September 11, 1960",
+    year: 1960,
+    kind: "Document",
+    source: "Young America's Foundation",
+    url: "https://yaf.org/news/the-sharon-statement-a-timeless-declaration-of-conservative-principles/"
+  },
+  {
+    section: "realizing",
+    title: "Peter Viereck lecturing at UCLA",
+    author: "Peter Viereck",
+    date: "March 15, 1964",
+    year: 1964,
+    kind: "Video",
+    source: "Irv and Xiaoyan Drasnin Communication Archive (YouTube)",
+    url: "https://www.youtube.com/watch?v=FuAyybx1jYg"
+  },
+  {
+    section: "realizing",
+    title: "A Time for Choosing",
+    author: "Ronald Reagan",
+    date: "October 27, 1964",
+    year: 1964,
+    kind: "Speech",
+    source: "Reagan Library",
+    url: "https://www.reaganlibrary.gov/reagans/ronald-reagan/time-choosing-speech-october-27-1964"
+  },
+  {
+    section: "realizing",
+    title: "Richard M. Weaver: An Appreciation",
+    author: "Frank S. Meyer",
+    date: "Summer–Fall 1970 (republished September 18, 2026)",
+    year: 1970,
+    kind: "Essay",
+    note: "From 1970: He proved that conservatism is authentically American.",
+    source: "Modern Age",
+    url: "https://modernagejournal.com/richard-m-weaver/227985/"
+  },
+  {
+    section: "realizing",
+    title: "Conservatives and Libertarians: Uneasy Cousins",
+    author: "Robert Nisbet",
+    date: "Winter 1980 (republished September 30, 2026)",
+    year: 1980,
+    kind: "Essay",
+    note: "Their family resemblance can be traced to their love of freedom.",
+    source: "Modern Age",
+    url: "https://modernagejournal.com/conservatives-and-libertarians/228753/"
+  },
+  {
+    section: "realizing",
+    title: "Libertarians: The Chirping Sectaries",
+    author: "Russell Kirk",
+    date: "Fall 1981",
+    year: 1981,
+    kind: "Essay",
+    source: "Modern Age (via ProQuest)",
+    url: "https://www.proquest.com/docview/1301773853"
+  },
+  {
+    section: "realizing",
+    title: "The Neoconservatives: An Endangered Species",
+    author: "Russell Kirk",
+    date: "December 15, 1988",
+    year: 1988,
+    kind: "Speech",
+    source: "Policy Archive",
+    url: "https://www.policyarchive.org/handle/10207/13324"
+  },
+  {
+    section: "realizing",
+    title: "Beautiful Losers: Essays on the Failure of American Conservatism",
+    book: true,
+    author: "Samuel T. Francis",
+    date: "1993 (paperback August 1994)",
+    year: 1993,
+    kind: "Book",
+    source: "Internet Archive",
+    url: "https://archive.org/details/beautifullosers00samu"
+  },
+  {
+    section: "realizing",
+    title: "“The Speech”: Maintaining Sanity in an Insane World",
+    author: "Forrest McDonald",
+    date: "2002 (republished January 6, 2026)",
+    year: 2002,
+    kind: "Speech",
+    source: "The Imaginative Conservative",
+    url: "https://theimaginativeconservative.org/2026/01/speech-forrest-mcdonald.html"
+  },
+  {
+    section: "realizing",
+    title: "In Depth with Forrest McDonald",
+    author: "C-SPAN",
+    date: "July 4, 2004",
+    year: 2004,
+    kind: "Video",
+    note: "Forrest McDonald, Distinguished University Research Professor emeritus at the University of Alabama, spoke about his career and his writings.",
+    source: "C-SPAN",
+    url: "https://www.c-span.org/program/in-depth/forrest-mcdonald/171765"
+  },
+  {
+    section: "realizing",
+    title: "Remembering Alexis de Tocqueville",
+    author: "Patrick J. Deneen",
+    date: "March 2011 (republished March 15, 2025)",
+    year: 2011,
+    kind: "Essay",
+    source: "The Imaginative Conservative",
+    url: "https://theimaginativeconservative.org/2015/03/alexis-de-tocqueville-equality-tyranny-despotism-democracy-patrick-deneen.html"
+  },
+  {
+    section: "realizing",
+    title: "In Defense of Elitism",
+    author: "Sir Roger Scruton",
+    date: "September 2014",
+    year: 2014,
+    kind: "Essay",
+    note: "Do you want to live in a world where everyone gets an “A”?",
+    source: "Comment",
+    url: "https://comment.org/in-defense-of-elitism/"
+  },
+  {
+    section: "realizing",
+    title: "Russell Kirk the Conservative, Russell Kirk the Man",
+    author: "Glenn Moots",
+    date: "April 28, 2017",
+    year: 2017,
+    kind: "Essay",
+    source: "The Imaginative Conservative",
+    url: "https://theimaginativeconservative.org/2017/04/kirk-conservative-kirk-man-glenn-moots.html"
+  },
+  {
+    section: "realizing",
+    title: "Tocqueville and a New Science of Politics",
+    author: "Bradley J. Birzer",
+    date: "September 2020 (republished July 28, 2024)",
+    year: 2020,
+    kind: "Essay",
+    source: "The Imaginative Conservative",
+    url: "https://theimaginativeconservative.org/2024/07/tocqueville-new-science-politics-bradley-birzer.html"
+  },
+  {
+    section: "realizing",
+    title: "Reflections on Conservatism",
+    author: "Bradley J. Birzer",
+    date: "December 20, 2020",
+    year: 2020,
+    kind: "Essay",
+    source: "The Imaginative Conservative",
+    url: "https://theimaginativeconservative.org/2020/12/reflections-conservatism-bradley-birzer.html"
+  },
+  {
+    section: "realizing",
+    title: "Remembering Michael Oakeshott",
+    author: "Daniel McCarthy",
+    date: "November 2022",
+    year: 2022,
+    kind: "Essay",
+    source: "Chronicles",
+    url: "https://chroniclesmagazine.org/remembering-the-right/remembering-michael-oakeshott/"
+  },
+  {
+    section: "realizing",
+    title: "Society: A Community of Souls",
+    author: "Frank Filocomo",
+    date: "November 27, 2022",
+    year: 2022,
+    kind: "Essay",
+    source: "Russell Kirk Center",
+    url: "https://kirkcenter.org/essays/society-a-community-of-souls/"
+  },
+  {
+    section: "realizing",
+    title: "Eric Voegelin and Hannah Arendt",
+    author: "Dr. Peter Baehr",
+    date: "April 28, 2023",
+    year: 2023,
+    kind: "Video",
+    source: "Eric Voegelin Institute (YouTube)",
+    url: "https://www.youtube.com/watch?v=58XcGMuqY_U"
+  },
+  {
+    section: "realizing",
+    title: "Edmund Burke: Old Whig",
+    author: "Linda C. Raeder",
+    date: "January 11, 2024",
+    year: 2024,
+    kind: "Essay",
+    source: "The Imaginative Conservative",
+    url: "https://theimaginativeconservative.org/2024/01/edmund-burke-old-whig-linda-c-raeder.html"
+  },
+  {
+    section: "realizing",
+    title: "Robert A. Taft",
+    author: "Tom Woods",
+    date: "October 1, 2024",
+    year: 2024,
+    kind: "Essay",
+    note: "“Mr. Republican” was the last of his kind: interventionist at home but not abroad.",
+    source: "Modern Age",
+    url: "https://modernagejournal.com/robert-a-taft/245080/"
+  },
+  {
+    section: "realizing",
+    title: "Irving Babbitt",
+    author: "J. David Hoeveler, Jr.",
+    date: "December 10, 2024",
+    year: 2024,
+    kind: "Essay",
+    note: "A major voice of classic conservatism in the Burkean tradition.",
+    source: "Modern Age",
+    url: "https://modernagejournal.com/irving-babbitt/244741/"
+  },
+  {
+    section: "realizing",
+    title: "Zora Neale Hurston and the Fate of the Black Conservative",
+    author: "Christopher J. Scalia",
+    date: "May 15, 2025",
+    year: 2025,
+    kind: "Essay",
+    source: "AEI",
+    url: "https://www.aei.org/commentary/zora-neale-hurston-and-the-fate-of-the-black-conservative/"
+  },
+  {
+    section: "realizing",
+    title: "The Conservative Thinker Who Saw What We Were Losing: Russell Kirk",
+    author: "Dr. Luke Torrisi",
+    date: "April 14, 2026",
+    year: 2026,
+    kind: "Video",
+    source: "Generation Australia (YouTube)",
+    url: "https://www.youtube.com/watch?v=Frw8fhdDKd4"
+  },
+  {
+    section: "realizing",
+    title: "Gorsuch’s Counterfeit Creed",
+    author: "Nicholas Mosvick",
+    date: "June 2, 2026",
+    year: 2026,
+    kind: "Essay",
+    note: "What the justice gets wrong about the founding.",
+    source: "Modern Age",
+    url: "https://modernagejournal.com/neil-gorsuch-counterfeit-creed/255678/"
+  },
+  {
+    section: "realizing",
+    title: "Hegseth’s Love of War Isn’t Conservative",
+    author: "Jack Hunter",
+    date: "October 5, 2026",
+    year: 2026,
+    kind: "Essay",
+    note: "The secretary of defense has too much enthusiasm for something most humans would rather avoid—especially on the historical right.",
+    source: "The American Conservative",
+    url: "https://www.theamericanconservative.com/conservatives-dont-relish-war/"
+  },
+  {
+    section: "realizing",
+    title: "Why Conservatism Failed",
+    author: "Jon Askonas",
+    date: "October 6, 2026",
+    year: 2026,
+    kind: "Essay",
+    source: "Compact",
+    url: "https://www.compactmag.com/article/why-conservatism-failed/"
+  }
+];
