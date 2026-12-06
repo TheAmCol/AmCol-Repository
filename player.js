@@ -111,26 +111,44 @@
   SystemEngine.prototype.setRate = function () { return false; };   // needs a restart
 
   // ---------- Engine 2: natural AI voice (Kokoro, runs on the device) ----------
+  // The model runs in a background worker (kokoro-worker.js) so the page never freezes.
   var kokoro = null, kokoroLoading = null;
   function loadKokoro(onProgress) {
     if (kokoro) return Promise.resolve(kokoro);
     if (kokoroLoading) return kokoroLoading;
-    var files = {};
-    kokoroLoading = import(KOKORO_URL).then(function (mod) {
-      // The compressed (q8) model keeps the one-time download small and runs on any device.
-      return mod.KokoroTTS.from_pretrained(KOKORO_MODEL, {
-        dtype: "q8",
-        device: "wasm",
-        progress_callback: function (p) {
-          if (!p || !p.file) return;
-          if (p.total) files[p.file] = { loaded: p.loaded || 0, total: p.total };
-          if (p.status === "done" && files[p.file]) files[p.file].loaded = files[p.file].total;
-          var L = 0, T = 0; for (var f in files) { L += files[f].loaded; T += files[f].total; }
-          if (T) onProgress(L / T, T);
+    kokoroLoading = new Promise(function (resolve, reject) {
+      var worker;
+      try { worker = new Worker("kokoro-worker.js?v=" + (window.ASSET_VERSION || ""), { type: "module" }); }
+      catch (err) { reject(err); return; }
+      var pending = {}, nextId = 1, ready = false;
+      worker.onmessage = function (e) {
+        var m = e.data;
+        if (m.type === "progress") onProgress(m.frac, m.total);
+        else if (m.type === "ready") {
+          ready = true;
+          kokoro = {
+            generate: function (text, opts) {
+              return new Promise(function (res, rej) {
+                var id = nextId++; pending[id] = { res: res, rej: rej };
+                worker.postMessage({ type: "generate", id: id, text: text, voice: opts.voice });
+              });
+            }
+          };
+          resolve(kokoro);
+        } else if (m.type === "audio") {
+          var p = pending[m.id]; delete pending[m.id];
+          if (p) p.res({ audio: m.audio, sampling_rate: m.sr });
+        } else if (m.type === "error") {
+          if (m.id && pending[m.id]) { pending[m.id].rej(new Error(m.message)); delete pending[m.id]; }
+          else if (!ready) { kokoroLoading = null; worker.terminate(); reject(new Error(m.message)); }
         }
-      });
-    }).then(function (tts) { kokoro = tts; return tts; })
-      .catch(function (err) { kokoroLoading = null; throw err; });
+      };
+      worker.onerror = function (e) {
+        if (!ready) { kokoroLoading = null; reject(new Error(e.message || "worker failed")); }
+      };
+      // The compressed (q8) model keeps the one-time download small and runs on any device.
+      worker.postMessage({ type: "load", url: KOKORO_URL, model: KOKORO_MODEL, dtype: "q8", device: "wasm" });
+    });
     return kokoroLoading;
   }
   function toWavBlob(a) {
@@ -169,7 +187,7 @@
     this.render(idx).then(function (url) {
       if (token !== self.token) return;
       setStatus("");
-      self.render(idx + 1); self.render(idx + 2);   // get ahead while this one plays
+      self.render(idx + 1); self.render(idx + 2);   // get ahead while this one plays (in the background)
       if (!url) { onEnd(); return; }
       var a = self.audio;
       a.src = url; a.playbackRate = rate;
