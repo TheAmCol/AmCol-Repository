@@ -5,7 +5,7 @@ from PIL import Image
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 CW, CH = 760, 860            # canvas
-PH = 700                     # portrait height on canvas
+PH = 780                     # portrait height on canvas
 
 def fractal(h, w, rng, base=6, octaves=5):
     out = np.zeros((h, w), np.float32); amp, tot = 1.0, 0.0
@@ -45,19 +45,22 @@ def wash(rng):
     # keep it inside the canvas: soft, ragged outer edge
     d = np.sqrt(((xx - w / 2) / (w * .5)) ** 2 + ((yy - h * .55) / (h * .5)) ** 2)
     edge = np.clip((1.0 - d + (fractal(h, w, rng, 4) - .5) * .35) / .35, 0, 1)
-    a = np.clip(a * edge * 1.45, 0, .72)
+    a = np.clip(a * edge * 1.7, 0, .78)
     light = np.array([205, 140, 96], np.float32); deep = np.array([140, 74, 40], np.float32)
     t = np.clip(dark * .7 + (tex - .5) * .4 + .2, 0, 1)[..., None]
     rgb = light * (1 - t) + deep * t
     return np.dstack([rgb, a * 255]).astype(np.float32)
 
-def haze_mask(h, w, rng):
-    yy, xx = np.mgrid[0:h, 0:w]
-    d = np.sqrt(((xx - w * .5) / (w * .58)) ** 2 + ((yy - h * .38) / (h * .70)) ** 2)
-    n = fractal(h, w, rng, 5)
-    m = np.clip((1.04 - d + (n - .5) * .28) / .32, 0, 1)
-    bottom = np.clip((h * .90 - yy + (n - .5) * 60) / (h * .30), 0, 1)
-    return cv2.GaussianBlur((m * bottom).astype(np.float32), (0, 0), 1.5)
+def edge_feather(alpha, rng):
+    """Keep the whole bust; soften only a narrow, brushy outer edge and the last bit of the bottom."""
+    h, w = alpha.shape
+    sil = (alpha > 100).astype(np.uint8)
+    din = cv2.distanceTransform(sil, cv2.DIST_L2, 5)
+    n = fractal(h, w, rng, 8)
+    edge = np.clip((din + (n - .5) * 22) / 26, 0, 1)
+    yy = np.mgrid[0:h, 0:w][0]
+    bottom = np.clip((h * .965 - yy + (n - .5) * 50) / (h * .11), 0, 1)
+    return edge * bottom
 
 def over(dst, src_rgba, x, y):
     h, w = src_rgba.shape[:2]
@@ -75,10 +78,17 @@ for i, f in enumerate(sorted(glob.glob(os.path.join(SRC, "*.webp")))):
     p = Image.open(f).convert("RGBA")
     p = p.resize((round(p.width * PH / p.height), PH), Image.LANCZOS)
     pa = np.array(p).astype(np.float32)
-    if p.width > CW - 40:
-        s = (CW - 40) / p.width
-        p = p.resize((CW - 40, round(PH * s)), Image.LANCZOS); pa = np.array(p).astype(np.float32)
-    pa[..., 3] *= haze_mask(pa.shape[0], pa.shape[1], rng)
-    over(canvas, pa, (CW - pa.shape[1]) // 2, CH - pa.shape[0] - 30)
+    if p.width > CW - 90:
+        s = (CW - 90) / p.width
+        p = p.resize((CW - 90, round(PH * s)), Image.LANCZOS); pa = np.array(p).astype(np.float32)
+    pa[..., 3] *= edge_feather(pa[..., 3], rng)
+    px, py = (CW - pa.shape[1]) // 2, CH - pa.shape[0] - 8
+    # hold the wash to a halo around the figure's outline, not across it
+    sil = np.zeros((CH, CW), np.uint8)
+    sil[py:py + pa.shape[0], px:px + pa.shape[1]] = (pa[..., 3] > 60)
+    dout = cv2.distanceTransform(1 - sil, cv2.DIST_L2, 5)
+    halo = np.exp(-(dout / 85) ** 1.4)
+    canvas[..., 3] *= (.12 + .88 * halo)
+    over(canvas, pa, px, py)
     Image.fromarray(np.clip(canvas, 0, 255).astype(np.uint8), "RGBA").save(os.path.join(OUT, name + ".webp"), "WEBP", quality=86, method=6)
     print(name)

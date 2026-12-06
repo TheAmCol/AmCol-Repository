@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Map: The American Collar Conservative Compendium</title>
+  <meta name="description" content="Where the builders and contributors of the conservative tradition were born.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="map-page">
+  <a class="skip" href="#map">Skip to the map</a>
+
+  <header class="sitebar">
+    <a class="wordmark" href="./">AmCol Compendium</a>
+    <nav aria-label="Site">
+      <a href="./">Home</a>
+      <a href="reading.html">Reading list</a>
+      <a href="map.html" aria-current="page">Map</a>
+    </nav>
+  </header>
+
+  <main>
+    <header class="map-head">
+      <h1>Where they were born</h1>
+      <p>Each pin marks the birthplace of a contributor. Hover over a pin, or tap it, to see who was born there.</p>
+    </header>
+
+    <div class="map-wrap" id="map-wrap">
+      <svg id="map" class="map" role="group" aria-label="World map with birthplace pins"></svg>
+      <div class="map-zoom" role="group" aria-label="Zoom">
+        <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+        <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+        <button type="button" id="zoom-reset">Whole world</button>
+      </div>
+      <div class="map-card" id="card" role="dialog" aria-live="polite" hidden></div>
+    </div>
+
+    <section class="map-index" aria-labelledby="index-h">
+      <h2 id="index-h">By birthplace</h2>
+      <ul id="place-list"></ul>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <p>Map outlines from Natural Earth. Pins mark birthplaces; borders are today's.</p>
+  </footer>
+
+  <script src="contributors.js"></script>
+  <script src="map-data.js"></script>
+  <script src="map.js"></script>
+</body>
+</html>

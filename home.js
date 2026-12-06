@@ -89,8 +89,7 @@
   people.forEach(function (p) {
     var li = el("li", "bust-item");
     var a = el("a", "bust-link");
-    var term = p.search || p.name.split(" ").slice(-1)[0];
-    a.href = "reading.html?q=" + encodeURIComponent(term);
+    a.href = "person.html?id=" + encodeURIComponent(p.id);
     var frame = el("div", "frame" + (p.image ? "" : " frame-empty"));
     if (p.image) {
       var img = el("img", "portrait");

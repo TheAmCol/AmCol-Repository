@@ -1,35 +1,44 @@
 /*
   THE CONTRIBUTORS
   ----------------
-  The portraits at the bottom of the home page come from this list, in this order.
+  The portraits on the home page, the pins on the map and each person's page
+  all come from this list, in this order.
 
+    id       short name used in links, e.g. person.html?id=burke
     name     full name as shown
     born     year of birth
     died     year of death (leave out for the living)
     society  where they lived and worked
+    place    birthplace as shown on their page and the map
+    lat/lon  birthplace coordinates for the map pin
     search   optional: the word used to find their readings (defaults to last name)
-    image    optional: the sepia portrait, a transparent image in images/painted/.
-             Leave it out and the frame shows the person's initials until a portrait is added.
+    image    the painted portrait in images/painted/ (see the README)
 */
 
 window.CONTRIBUTORS = [
-  { name: "Edmund Burke",            born: 1729, died: 1797, society: "Ireland and Great Britain", image: "images/painted/burke.webp" },
-  { name: "James Madison",           born: 1751, died: 1836, society: "Virginia and the early United States", image: "images/painted/madison.webp" },
-  { name: "Joseph de Maistre",       born: 1753, died: 1821, society: "Savoy, Kingdom of Sardinia", search: "Maistre", image: "images/painted/maistre.webp" },
-  { name: "Alexis de Tocqueville",   born: 1805, died: 1859, society: "France", image: "images/painted/tocqueville.webp" },
-  { name: "James Fitzjames Stephen", born: 1829, died: 1894, society: "Victorian England", image: "images/painted/stephen.webp" },
-  { name: "Theodore Roosevelt",      born: 1858, died: 1919, society: "United States", image: "images/painted/roosevelt.webp" },
-  { name: "Irving Babbitt",          born: 1865, died: 1933, society: "United States", image: "images/painted/babbitt.webp" },
-  { name: "G. K. Chesterton",        born: 1874, died: 1936, society: "England", image: "images/painted/chesterton.webp" },
-  { name: "Robert A. Taft",          born: 1889, died: 1953, society: "United States (Ohio)", image: "images/painted/taft.webp" },
-  { name: "Eric Voegelin",           born: 1901, died: 1985, society: "Germany, Austria and the United States", image: "images/painted/voegelin.webp" },
-  { name: "Michael Oakeshott",       born: 1901, died: 1990, society: "England", image: "images/painted/oakeshott.webp" },
-  { name: "Barry Goldwater",         born: 1909, died: 1998, society: "United States (Arizona)", image: "images/painted/goldwater.webp" },
-  { name: "Frank S. Meyer",          born: 1909, died: 1972, society: "United States", image: "images/painted/meyer.webp" },
-  { name: "Richard M. Weaver",       born: 1910, died: 1963, society: "United States (the South)", image: "images/painted/weaver.webp" },
-  { name: "Ronald Reagan",           born: 1911, died: 2004, society: "United States", image: "images/painted/reagan.webp" },
-  { name: "Robert Nisbet",           born: 1913, died: 1996, society: "United States", image: "images/painted/nisbet.webp" },
-  { name: "Peter Viereck",           born: 1916, died: 2006, society: "United States", image: "images/painted/viereck.webp" },
-  { name: "Russell Kirk",            born: 1918, died: 1994, society: "United States (Michigan)", image: "images/painted/kirk.webp" },
-  { name: "Roger Scruton",           born: 1944, died: 2020, society: "England", image: "images/painted/scruton.webp" }
+  { id: "burke",       name: "Edmund Burke",            born: 1729, died: 1797, society: "Ireland and Great Britain",               place: "Dublin, Ireland",                     lat: 53.347, lon: -6.260 },
+  { id: "madison",     name: "James Madison",           born: 1751, died: 1836, society: "Virginia and the early United States",    place: "Port Conway, Virginia",               lat: 38.180, lon: -77.180 },
+  { id: "maistre",     name: "Joseph de Maistre",       born: 1753, died: 1821, society: "Savoy, Kingdom of Sardinia",              place: "Chambéry, Savoy",                     lat: 45.564, lon: 5.917, search: "Maistre" },
+  { id: "tocqueville", name: "Alexis de Tocqueville",   born: 1805, died: 1859, society: "France",                                  place: "Paris, France",                       lat: 48.857, lon: 2.352 },
+  { id: "stephen",     name: "James Fitzjames Stephen", born: 1829, died: 1894, society: "Victorian England",                       place: "Kensington, London",                  lat: 51.499, lon: -0.193 },
+  { id: "roosevelt",   name: "Theodore Roosevelt",      born: 1858, died: 1919, society: "United States",                           place: "New York City",                       lat: 40.739, lon: -73.990 },
+  { id: "babbitt",     name: "Irving Babbitt",          born: 1865, died: 1933, society: "United States",                           place: "Dayton, Ohio",                        lat: 39.759, lon: -84.192 },
+  { id: "chesterton",  name: "G. K. Chesterton",        born: 1874, died: 1936, society: "England",                                 place: "Kensington, London",                  lat: 51.499, lon: -0.193 },
+  { id: "taft",        name: "Robert A. Taft",          born: 1889, died: 1953, society: "United States (Ohio)",                    place: "Cincinnati, Ohio",                    lat: 39.103, lon: -84.512 },
+  { id: "voegelin",    name: "Eric Voegelin",           born: 1901, died: 1985, society: "Germany, Austria and the United States",  place: "Cologne, Germany",                    lat: 50.938, lon: 6.960 },
+  { id: "oakeshott",   name: "Michael Oakeshott",       born: 1901, died: 1990, society: "England",                                 place: "Chelsfield, Kent",                    lat: 51.357, lon: 0.131 },
+  { id: "goldwater",   name: "Barry Goldwater",         born: 1909, died: 1998, society: "United States (Arizona)",                 place: "Phoenix, Arizona Territory",          lat: 33.448, lon: -112.074 },
+  { id: "meyer",       name: "Frank S. Meyer",          born: 1909, died: 1972, society: "United States",                           place: "Newark, New Jersey",                  lat: 40.736, lon: -74.172 },
+  { id: "weaver",      name: "Richard M. Weaver",       born: 1910, died: 1963, society: "United States (the South)",               place: "Asheville, North Carolina",           lat: 35.595, lon: -82.551 },
+  { id: "reagan",      name: "Ronald Reagan",           born: 1911, died: 2004, society: "United States",                           place: "Tampico, Illinois",                   lat: 41.630, lon: -89.786 },
+  { id: "nisbet",      name: "Robert Nisbet",           born: 1913, died: 1996, society: "United States",                           place: "Los Angeles, California",             lat: 34.052, lon: -118.244 },
+  { id: "viereck",     name: "Peter Viereck",           born: 1916, died: 2006, society: "United States",                           place: "New York City",                       lat: 40.739, lon: -73.990 },
+  { id: "kirk",        name: "Russell Kirk",            born: 1918, died: 1994, society: "United States (Michigan)",                place: "Plymouth, Michigan",                  lat: 42.371, lon: -83.470 },
+  { id: "buckley",     name: "William F. Buckley Jr.",  born: 1925, died: 2008, society: "United States (New York and Connecticut)", place: "New York City",                     lat: 40.739, lon: -73.990, search: "Buckley" },
+  { id: "mcdonald",    name: "Forrest McDonald",        born: 1927, died: 2016, society: "United States (Texas and Alabama)",       place: "Orange, Texas",                       lat: 30.093, lon: -93.736 },
+  { id: "bradford",    name: "M. E. Bradford",          born: 1934, died: 1993, society: "United States (Texas)",                   place: "Fort Worth, Texas",                   lat: 32.755, lon: -97.331 },
+  { id: "scruton",     name: "Roger Scruton",           born: 1944, died: 2020, society: "England",                                 place: "Buslingthorpe, Lincolnshire",         lat: 53.357, lon: -0.398 }
 ];
+
+// Every portrait lives at images/painted/<id>.webp
+window.CONTRIBUTORS.forEach(function (p) { if (!p.image) p.image = "images/painted/" + p.id + ".webp"; });

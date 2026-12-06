@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The American Collar Conservative Compendium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="person-page">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="sitebar">
+    <a class="wordmark" href="./">AmCol Compendium</a>
+    <nav aria-label="Site">
+      <a href="./">Home</a>
+      <a href="reading.html">Reading list</a>
+      <a href="map.html">Map</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article class="person" id="person">
+      <figure class="person-portrait"><img id="p-img" alt=""></figure>
+      <div class="person-text">
+        <h1 id="p-name"></h1>
+        <dl class="person-facts">
+          <div><dt>Life</dt><dd id="p-life"></dd></div>
+          <div><dt>Born</dt><dd id="p-place"></dd></div>
+          <div><dt>Lived and worked</dt><dd id="p-society"></dd></div>
+        </dl>
+        <p class="person-links">
+          <a class="textlink" id="p-map" href="map.html">See on the map</a>
+        </p>
+      </div>
+    </article>
+
+    <section class="person-readings" id="by-section" hidden>
+      <h2>Readings by <span class="p-short"></span></h2>
+      <ol class="person-list" id="by-list"></ol>
+    </section>
+
+    <section class="person-readings" id="about-section" hidden>
+      <h2>Readings about <span class="p-short"></span></h2>
+      <ol class="person-list" id="about-list"></ol>
+    </section>
+
+    <p class="person-none" id="none" hidden>No readings by or about <span class="p-short"></span> are on the list yet.</p>
+
+    <nav class="person-nav" aria-label="Other contributors">
+      <a id="prev" class="textlink"></a>
+      <a id="next" class="textlink"></a>
+    </nav>
+
+    <p class="person-missing" id="missing" hidden>That person isn't in the compendium. <a href="./#hall-h">See all contributors</a>.</p>
+  </main>
+
+  <footer class="colophon">
+    <p>The American Collar Conservative Compendium. The portraits are digitally painted likenesses.</p>
+  </footer>
+
+  <script src="entries.js"></script>
+  <script src="contributors.js"></script>
+  <script src="person.js"></script>
+</body>
+</html>
