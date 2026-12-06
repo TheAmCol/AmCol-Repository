@@ -30,6 +30,8 @@ window.CONTRIBUTORS = [
   { id: "peel",         name: "Robert Peel",             born: 1788, died: 1850, society: "Great Britain",                                  place: "Bury, Lancashire",               lat: 53.593, lon: -2.298 },
   { id: "disraeli",    name: "Benjamin Disraeli",       born: 1804, died: 1881, society: "Great Britain",                           place: "Bloomsbury, London",                  lat: 51.522, lon: -0.122 },
   { id: "tocqueville", name: "Alexis de Tocqueville",   born: 1805, died: 1859, society: "France",                                  place: "Paris, France",                       lat: 48.857, lon: 2.352 },
+  { id: "bismarck",     name: "Otto von Bismarck",       born: 1815, died: 1898, society: "Prussia and the German Empire",                  place: "Schönhausen, Prussia",           lat: 52.582, lon: 12.039 },
+  { id: "dostoevsky",   name: "Fyodor Dostoevsky",       born: 1821, died: 1881, society: "Russian Empire",                                 place: "Moscow, Russia",                 lat: 55.756, lon: 37.617 },
   { id: "stephen",     name: "James Fitzjames Stephen", born: 1829, died: 1894, society: "Victorian England",                       place: "Kensington, London",                  lat: 51.499, lon: -0.193 },
   { id: "roosevelt",   name: "Theodore Roosevelt",      born: 1858, died: 1919, society: "United States",                           place: "New York City",                       lat: 40.739, lon: -73.990 },
   { id: "santayana",   name: "George Santayana",        born: 1863, died: 1952, society: "Spain, the United States and Italy",      place: "Madrid, Spain",                       lat: 40.417, lon: -3.704 },
@@ -37,9 +39,11 @@ window.CONTRIBUTORS = [
   { id: "liang-qichao", name: "Liang Qichao",            born: 1873, died: 1929, society: "Qing China, Japan and the Republic of China",    place: "Xinhui, Guangdong",              lat: 22.459, lon: 113.032 },
   { id: "frost",       name: "Robert Frost",            born: 1874, died: 1963, society: "United States (New England)",             place: "San Francisco, California",           lat: 37.775, lon: -122.419 },
   { id: "chesterton",  name: "G. K. Chesterton",        born: 1874, died: 1936, society: "England",                                 place: "Kensington, London",                  lat: 51.499, lon: -0.193 },
+  { id: "schmitt",      name: "Carl Schmitt",            born: 1888, died: 1985, society: "Germany",                                        place: "Plettenberg, Westphalia",        lat: 51.210, lon: 7.872 },
   { id: "eliot",       name: "T. S. Eliot",             born: 1888, died: 1965, society: "United States and England",              place: "St. Louis, Missouri",                 lat: 38.627, lon: -90.199 },
   { id: "taft",        name: "Robert A. Taft",          born: 1889, died: 1953, society: "United States (Ohio)",                    place: "Cincinnati, Ohio",                    lat: 39.103, lon: -84.512 },
   { id: "chen-yinke",   name: "Chen Yinke",              born: 1890, died: 1969, society: "China",                                          place: "Changsha, Hunan",                lat: 28.228, lon: 112.939 },
+  { id: "junger",       name: "Ernst Jünger",            born: 1895, died: 1998, society: "Germany",                                        place: "Heidelberg, Baden",              lat: 49.398, lon: 8.672, search: "Jünger" },
   { id: "lewis",       name: "C. S. Lewis",             born: 1898, died: 1963, society: "Ireland and England",                     place: "Belfast, Ireland (now Northern Ireland)", lat: 54.597, lon: -5.930 },
   { id: "voegelin",    name: "Eric Voegelin",           born: 1901, died: 1985, society: "Germany, Austria and the United States",  place: "Cologne, Germany",                    lat: 50.938, lon: 6.960 },
   { id: "oakeshott",   name: "Michael Oakeshott",       born: 1901, died: 1990, society: "England",                                 place: "Chelsfield, Kent",                    lat: 51.357, lon: 0.131 },
@@ -64,9 +68,12 @@ window.CONTRIBUTORS = [
   { id: "clarence-thomas", name: "Clarence Thomas",      born: 1948,             society: "United States",                                  place: "Pin Point, Georgia",             lat: 31.987, lon: -81.071, search: "Clarence Thomas" },
 ];
 
+// Keep everyone in order of birth (people born the same year keep the order above).
+window.CONTRIBUTORS.sort(function (a, b) { return a.born - b.born; });
+
 // Every portrait lives at images/painted/<id>.webp. ASSET_VERSION is set by tools/stamp_versions.py
 // so browsers fetch new portraits after an update instead of reusing old copies.
-window.ASSET_VERSION = "be95b600";
+window.ASSET_VERSION = "bdad9123";
 window.CONTRIBUTORS.forEach(function (p) { if (!p.image) p.image = "images/painted/" + p.id + ".webp?v=" + window.ASSET_VERSION; });
 
 // Life dates as shown on the site: "1729–1797", "1938–", "106–43 BC", "c. 470–399 BC"
