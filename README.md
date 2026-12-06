@@ -21,6 +21,12 @@ Open `entries.js`, copy an existing entry, paste it near others from the same ye
 
 Add a line to `SECTIONS` at the top of `entries.js`, for example `{ id: "religion", name: "Religion" }`, then give each entry for it `section: "religion"`. A section only appears as a tab once it's listed there.
 
-## Adding a contributor or a portrait
+## Adding a contributor or a bust
 
-Add a line to `contributors.js`. To show a real portrait instead of the marble bust, put the image in the `images` folder and add `image: "images/filename.jpg"` to that person's line. A portrait given for Edmund Burke also replaces the bust in the home page header. Use only images you have the right to publish, such as public-domain paintings.
+Add a line to `contributors.js`. Until someone has a bust, their niche shows their initials.
+
+Busts are marble likenesses made with an image generator, on a plain white background. `tools/cutout.py` removes the background, trims and resizes them:
+
+    python3 tools/cutout.py input.jpg images/busts/name.webp
+
+Then add `image: "images/busts/name.webp"` to that person's line. A consistent instruction keeps the set matching: "a classical white Carrara marble bust, head and shoulders, soft museum lighting from the upper left, plain white background, exact likeness."

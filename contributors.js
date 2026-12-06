@@ -8,12 +8,12 @@
     died     year of death (leave out for the living)
     society  where they lived and worked
     search   optional: the word used to find their readings (defaults to last name)
-    image    optional: a portrait file in the images folder, e.g. "images/burke.jpg".
-             Leave it out to show the marble bust.
+    image    optional: the marble bust, a cut-out image in images/busts/.
+             Leave it out and the niche shows the person's initials until a bust is added.
 */
 
 window.CONTRIBUTORS = [
-  { name: "Edmund Burke",            born: 1729, died: 1797, society: "Ireland and Great Britain" },
+  { name: "Edmund Burke",            born: 1729, died: 1797, society: "Ireland and Great Britain", image: "images/busts/burke.webp" },
   { name: "James Madison",           born: 1751, died: 1836, society: "Virginia and the early United States" },
   { name: "Joseph de Maistre",       born: 1753, died: 1821, society: "Savoy, Kingdom of Sardinia", search: "Maistre" },
   { name: "Alexis de Tocqueville",   born: 1805, died: 1859, society: "France" },
@@ -21,6 +21,7 @@ window.CONTRIBUTORS = [
   { name: "Theodore Roosevelt",      born: 1858, died: 1919, society: "United States" },
   { name: "Irving Babbitt",          born: 1865, died: 1933, society: "United States" },
   { name: "G. K. Chesterton",        born: 1874, died: 1936, society: "England" },
+  { name: "Robert A. Taft",          born: 1889, died: 1953, society: "United States (Ohio)", image: "images/busts/taft.webp" },
   { name: "Eric Voegelin",           born: 1901, died: 1985, society: "Germany, Austria and the United States" },
   { name: "Michael Oakeshott",       born: 1901, died: 1990, society: "England" },
   { name: "Barry Goldwater",         born: 1909, died: 1998, society: "United States (Arizona)" },

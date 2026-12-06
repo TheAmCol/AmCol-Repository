@@ -85,28 +85,25 @@
   });
 
   // Busts
-  function variant(born) { return born < 1790 ? "bust-wig" : born < 1880 ? "bust-stock" : "bust-suit"; }
-  var NS = "http://www.w3.org/2000/svg";
   var busts = document.getElementById("busts");
   people.forEach(function (p) {
     var li = el("li", "bust-item");
     var a = el("a", "bust-link");
     var term = p.search || p.name.split(" ").slice(-1)[0];
     a.href = "reading.html?q=" + encodeURIComponent(term);
-    var niche = el("div", "niche");
+    var niche = el("div", "niche" + (p.image ? "" : " niche-empty"));
     if (p.image) {
-      var img = el("img", "portrait");
-      img.src = p.image; img.alt = "Portrait of " + p.name; img.loading = "lazy";
+      var img = el("img", "bust-img");
+      img.src = p.image;
+      img.alt = "Marble bust of " + p.name;
+      img.loading = "lazy";
+      img.decoding = "async";
       niche.appendChild(img);
     } else {
-      var svg = document.createElementNS(NS, "svg");
-      svg.setAttribute("viewBox", "0 0 200 260");
-      svg.setAttribute("class", "bust");
-      svg.setAttribute("aria-hidden", "true");
-      var use = document.createElementNS(NS, "use");
-      use.setAttribute("href", "#" + variant(p.born));
-      svg.appendChild(use);
-      niche.appendChild(svg);
+      var initials = p.name.replace(/\b(de|du|von|van)\b/g, "").split(/[\s.]+/).filter(function (w) { return /^[A-Z]/.test(w); });
+      var mono = el("span", "monogram", initials[0].charAt(0) + initials[initials.length - 1].charAt(0));
+      mono.setAttribute("aria-hidden", "true");
+      niche.appendChild(mono);
     }
     a.appendChild(niche);
     a.appendChild(el("span", "bust-name", p.name));
@@ -114,14 +111,5 @@
     a.appendChild(el("span", "bust-society", p.society));
     li.appendChild(a);
     busts.appendChild(li);
-
-    // A portrait given for Burke also replaces the header bust.
-    if (p.image && p.name === "Edmund Burke") {
-      var hero = document.querySelector("#burke .niche");
-      hero.innerHTML = "";
-      var big = el("img", "portrait");
-      big.src = p.image; big.alt = "Portrait of Edmund Burke";
-      hero.appendChild(big);
-    }
   });
 })();
