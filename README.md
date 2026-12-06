@@ -5,6 +5,7 @@ Essential readings in the American conservative tradition, from the founding to 
 ## How the site works
 
 - `index.html` and `home.js` are the home page: overview, starting path, eras and the portrait gallery.
+- `contributors.html` is the Contributors tab: the statement on what conservatism is, then every portrait. `gallery.js` draws the portraits there and on the home page.
 - `reading.html` and `app.js` are the full reading list with search, filters and "mark as read".
 - `person.html` and `person.js` are each contributor's page, e.g. `person.html?id=burke`.
 - `map.html` and `map.js` are the birthplace map. `map-data.js` holds the country outlines.

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contributors: The American Collar Conservative Compendium</title>
+  <meta name="description" content="The builders and contributors of the conservative tradition, from antiquity to today.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=dd152881">
+</head>
+<body class="home contributors-page">
+  <a class="skip" href="#busts">Skip to the contributors</a>
+
+  <header class="sitebar">
+    <a class="wordmark" href="./">AmCol Compendium</a>
+    <nav aria-label="Site">
+      <a href="./">Home</a>
+      <a href="reading.html">Reading list</a>
+      <a href="contributors.html" aria-current="page">Contributors</a>
+      <a href="map.html">Map</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="contrib-intro" aria-labelledby="contrib-h">
+      <h1 id="contrib-h">Contributors</h1>
+      <p class="contrib-lede">Conservatism is not a total, all-encompassing system. It is a disposition, a way of life grounded in transcendent principles. Its expression therefore differs from one society and age to the next.</p>
+      <p>The thinkers gathered here often disagree with one another, and some would not have called themselves conservatives. What they share is a conservative mind: skeptical, prudent, and guided by enlightened common sense.</p>
+      <p class="contrib-note">Inclusion is not an endorsement of a thinker's views by the compilers of this site. It recognizes their contribution to the tradition, whether positive or negative.</p>
+    </section>
+
+    <section class="hall" aria-labelledby="hall-h">
+      <div class="hall-inner">
+        <h2 id="hall-h">A History: Realizing Conservatism</h2>
+        <p class="section-lede" id="contrib-count">The builders and contributors of the conservative tradition. Choose one to see their page and readings.</p>
+        <ul class="busts" id="busts"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <p>The American Collar Conservative Compendium. The portraits are digitally painted likenesses.</p>
+  </footer>
+
+  <script src="contributors.js?v=97c9a47a"></script>
+  <script src="gallery.js?v=1eb45a58"></script>
+  <script>
+    (function () {
+      var people = window.CONTRIBUTORS || [];
+      if (!people.length) return;
+      var first = people[0], last = people[people.length - 1];
+      document.getElementById("contrib-count").textContent =
+        people.length + " builders and contributors of the conservative tradition, from " + first.name + " to " + last.name +
+        ", in order of birth. Choose one to see their page and readings.";
+    })();
+  </script>
+</body>
+</html>

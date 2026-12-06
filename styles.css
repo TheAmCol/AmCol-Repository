@@ -658,3 +658,12 @@ main:focus { outline: none; }
   .sitebar nav { gap: 1rem; font-size: .875rem; }
   .sitebar nav a { white-space: nowrap; }
 }
+
+/* ---------- Contributors page ---------- */
+
+.contrib-intro { padding: 3.5rem 0 3.5rem; }
+.contrib-intro h1 { font-size: clamp(2.8rem, 6vw, 4.6rem); line-height: 1; margin: 0 0 1.75rem; }
+.contrib-intro p { max-width: 40rem; margin: 0 0 1.1rem; font-size: 1.125rem; line-height: 1.65; }
+.contrib-intro .contrib-lede { font-family: var(--display); font-size: clamp(1.4rem, 2.4vw, 1.85rem); line-height: 1.35; margin-bottom: 1.5rem; }
+.contrib-intro .contrib-note { font-family: var(--sans); font-size: .9375rem; color: var(--muted); border-left: 2px solid var(--drapery); padding-left: 1rem; margin-top: 1.75rem; }
+.contributors-page section.hall { margin-top: 0; }
