@@ -273,8 +273,11 @@
   fitPins();
 
   // map.html#burke opens that person's pin
-  if (window.location.hash) {
+  function openFromHash() {
     var id = window.location.hash.slice(1);
+    if (!id) return;
     places.forEach(function (pl) { pl.people.forEach(function (p) { if (p.id === id) focusPlace(pl); }); });
   }
+  window.addEventListener("hashchange", openFromHash);
+  openFromHash();
 })();

@@ -24,9 +24,12 @@ window.CONTRIBUTORS = [
   { id: "roosevelt",   name: "Theodore Roosevelt",      born: 1858, died: 1919, society: "United States",                           place: "New York City",                       lat: 40.739, lon: -73.990 },
   { id: "babbitt",     name: "Irving Babbitt",          born: 1865, died: 1933, society: "United States",                           place: "Dayton, Ohio",                        lat: 39.759, lon: -84.192 },
   { id: "chesterton",  name: "G. K. Chesterton",        born: 1874, died: 1936, society: "England",                                 place: "Kensington, London",                  lat: 51.499, lon: -0.193 },
+  { id: "eliot",       name: "T. S. Eliot",             born: 1888, died: 1965, society: "United States and England",              place: "St. Louis, Missouri",                 lat: 38.627, lon: -90.199 },
   { id: "taft",        name: "Robert A. Taft",          born: 1889, died: 1953, society: "United States (Ohio)",                    place: "Cincinnati, Ohio",                    lat: 39.103, lon: -84.512 },
+  { id: "lewis",       name: "C. S. Lewis",             born: 1898, died: 1963, society: "Ireland and England",                     place: "Belfast, Ireland (now Northern Ireland)", lat: 54.597, lon: -5.930 },
   { id: "voegelin",    name: "Eric Voegelin",           born: 1901, died: 1985, society: "Germany, Austria and the United States",  place: "Cologne, Germany",                    lat: 50.938, lon: 6.960 },
   { id: "oakeshott",   name: "Michael Oakeshott",       born: 1901, died: 1990, society: "England",                                 place: "Chelsfield, Kent",                    lat: 51.357, lon: 0.131 },
+  { id: "burnham",     name: "James Burnham",           born: 1905, died: 1987, society: "United States",                           place: "Chicago, Illinois",                   lat: 41.878, lon: -87.630 },
   { id: "goldwater",   name: "Barry Goldwater",         born: 1909, died: 1998, society: "United States (Arizona)",                 place: "Phoenix, Arizona Territory",          lat: 33.448, lon: -112.074 },
   { id: "meyer",       name: "Frank S. Meyer",          born: 1909, died: 1972, society: "United States",                           place: "Newark, New Jersey",                  lat: 40.736, lon: -74.172 },
   { id: "weaver",      name: "Richard M. Weaver",       born: 1910, died: 1963, society: "United States (the South)",               place: "Asheville, North Carolina",           lat: 35.595, lon: -82.551 },
@@ -37,7 +40,9 @@ window.CONTRIBUTORS = [
   { id: "buckley",     name: "William F. Buckley Jr.",  born: 1925, died: 2008, society: "United States (New York and Connecticut)", place: "New York City",                     lat: 40.739, lon: -73.990, search: "Buckley" },
   { id: "mcdonald",    name: "Forrest McDonald",        born: 1927, died: 2016, society: "United States (Texas and Alabama)",       place: "Orange, Texas",                       lat: 30.093, lon: -93.736 },
   { id: "bradford",    name: "M. E. Bradford",          born: 1934, died: 1993, society: "United States (Texas)",                   place: "Fort Worth, Texas",                   lat: 32.755, lon: -97.331 },
-  { id: "scruton",     name: "Roger Scruton",           born: 1944, died: 2020, society: "England",                                 place: "Buslingthorpe, Lincolnshire",         lat: 53.357, lon: -0.398 }
+  { id: "buchanan",    name: "Pat Buchanan",            born: 1938,             society: "United States",                           place: "Washington, D.C.",                    lat: 38.907, lon: -77.037 },
+  { id: "scruton",     name: "Roger Scruton",           born: 1944, died: 2020, society: "England",                                 place: "Buslingthorpe, Lincolnshire",         lat: 53.357, lon: -0.398 },
+  { id: "francis",     name: "Samuel T. Francis",       born: 1947, died: 2005, society: "United States",                           place: "Chattanooga, Tennessee",              lat: 35.046, lon: -85.309 }
 ];
 
 // Every portrait lives at images/painted/<id>.webp
