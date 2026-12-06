@@ -9,6 +9,7 @@ Essential readings in the American conservative tradition, from the founding to 
 - `reading.html` and `app.js` are the full reading list with search, filters and "mark as read".
 - `person.html` and `person.js` are each contributor's page, e.g. `person.html?id=burke`.
 - `map.html` and `map.js` are the birthplace map. `map-data.js` holds the country outlines.
+- `artworks.js` lists the paintings in the scrolling band on the Reading list page (images in `images/art/`). `artband.js` runs the band.
 - `entries.js` holds the reading list.
 - `contributors.js` holds the contributors: names, dates, birthplaces and map coordinates.
 - `styles.css` is the look of every page.

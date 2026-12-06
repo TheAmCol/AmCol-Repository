@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=dd152881">
+  <link rel="stylesheet" href="styles.css?v=a3ad0b4c">
 </head>
 <body>
   <a class="skip" href="#list">Skip to the reading list</a>
@@ -23,17 +23,19 @@
     </nav>
   </header>
 
-  <header class="masthead">
+  <header class="masthead masthead-solo">
     <div class="masthead-text">
       <h1>Realizing Conservatism</h1>
       <p class="lede">Essential readings in the American conservative tradition, from the founding to this year. Books, essays, speeches and talks, in the order they appeared, each linked to where you can read or watch it.</p>
     </div>
-    <figure class="plate">
-      <img src="images/chamber.jpg?v=10e0018e" width="800" height="525"
-           alt="Painting of the House of Representatives in session in 1822: a domed chamber with marble columns, crimson drapery and a great chandelier being lit.">
-      <figcaption>Samuel F. B. Morse, <i>The House of Representatives</i>, 1822</figcaption>
-    </figure>
   </header>
+
+  <section class="artband" aria-label="Paintings">
+    <div class="artband-viewport">
+      <div class="artband-track" id="artband-track"></div>
+    </div>
+    <button type="button" class="artband-toggle" id="artband-toggle" aria-pressed="false">Pause</button>
+  </section>
 
   <nav class="sections" aria-label="Sections" id="sections"></nav>
 
@@ -58,6 +60,8 @@
     <p>Links go to the original publishers and archives. What you've marked as read is saved in this browser only.</p>
   </footer>
 
+  <script src="artworks.js?v=2b56382c"></script>
+  <script src="artband.js?v=c2b0c94b"></script>
   <script src="entries.js?v=51e52f03"></script>
   <script src="app.js?v=e670cdbf"></script>
 </body>

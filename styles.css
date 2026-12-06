@@ -667,3 +667,67 @@ main:focus { outline: none; }
 .contrib-intro .contrib-lede { font-family: var(--display); font-size: clamp(1.4rem, 2.4vw, 1.85rem); line-height: 1.35; margin-bottom: 1.5rem; }
 .contrib-intro .contrib-note { font-family: var(--sans); font-size: .9375rem; color: var(--muted); border-left: 2px solid var(--drapery); padding-left: 1rem; margin-top: 1.75rem; }
 .contributors-page section.hall { margin-top: 0; }
+
+/* ---------- Painting band (Reading list) ---------- */
+
+.masthead-solo { grid-template-columns: 1fr; padding-bottom: 2.5rem; }
+.masthead-solo .lede { max-width: 38rem; }
+
+.artband {
+  position: relative;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  background: var(--paper-deep);
+  padding: 1.5rem 0 3.4rem;
+  margin-bottom: 1rem;
+}
+.artband-viewport { overflow: hidden; }
+.artband-static .artband-viewport { overflow-x: auto; }
+.artband-track { display: flex; gap: 1.75rem; width: max-content; padding: 0 1.75rem; }
+.artband-track.is-moving { animation: artband-scroll linear infinite; }
+.artband:hover .artband-track, .artband:focus-within .artband-track, .artband-track.is-paused { animation-play-state: paused; }
+@keyframes artband-scroll { from { transform: translateX(0); } to { transform: translateX(var(--artband-shift, -50%)); } }
+
+.art { margin: 0; display: flex; flex-direction: column; gap: .55rem; }
+.art img {
+  display: block;
+  height: 15rem;
+  width: auto;
+  border: 1px solid var(--ink);
+  box-shadow: 0 0 0 4px var(--paper-deep), 0 0 0 5px var(--rule);
+  margin: 5px;
+  background: #E3D7C3;
+}
+.art figcaption {
+  font-family: var(--sans);
+  font-size: .8125rem;
+  color: var(--muted);
+  max-width: 24rem;
+  line-height: 1.35;
+  display: flex;
+  flex-direction: column;
+  padding-left: 5px;
+}
+.art figcaption i { font-family: var(--serif); font-size: .95rem; color: var(--ink); }
+
+.artband-toggle {
+  position: absolute; right: 1.5rem; bottom: .8rem;
+  font: 500 .8125rem/1 var(--sans);
+  padding: .45rem .8rem;
+  border: 1px solid var(--ink); border-radius: 2px;
+  background: var(--paper); color: var(--ink); cursor: pointer;
+}
+.artband-toggle:hover { background: #FFFCF6; }
+
+@media (max-width: 760px) {
+  .art img { height: 10.5rem; }
+  .art figcaption { max-width: 16rem; }
+}
+
+/* Contributors intro: every paragraph the same size */
+.contrib-intro p, .contrib-intro .contrib-lede, .contrib-intro .contrib-note {
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--ink);
+}
