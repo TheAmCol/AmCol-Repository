@@ -112,19 +112,18 @@
 
     shown.forEach(function (e) {
       var li = text("li", "entry");
-      if (e.year !== lastYear) { li.classList.add("new-year"); li.id = "y" + e.year; }
+      if (e.year !== lastYear) { li.classList.add("new-year"); li.id = "y" + (e.year < 0 ? "bc" + (-e.year) : e.year); }
       if (state.read[e.id]) li.classList.add("is-read");
       lastYear = e.year;
 
-      var year = text("p", "year", String(e.year));
+      var year = text("p", "year", window.yearLabel(e.year));
       year.setAttribute("aria-hidden", li.classList.contains("new-year") ? "false" : "true");
 
       var body = text("div", "body");
       var h = text("h2", "title" + (e.book ? " book" : ""));
       var a = text("a", null, e.title);
       a.href = e.url;
-      a.target = "_blank";
-      a.rel = "noopener";
+      if (!e.onsite) { a.target = "_blank"; a.rel = "noopener"; }
       h.appendChild(a);
       body.appendChild(h);
 
@@ -137,10 +136,9 @@
 
       var meta = text("p", "meta");
       meta.appendChild(text("span", null, e.kind));
-      var src = text("a", null, (e.kind === "Video" ? "Watch on " : "Read at ") + e.source);
+      var src = text("a", null, e.onsite ? "Read the full text here" : (e.kind === "Video" ? "Watch on " : "Read at ") + e.source);
       src.href = e.url;
-      src.target = "_blank";
-      src.rel = "noopener";
+      if (!e.onsite) { src.target = "_blank"; src.rel = "noopener"; }
       meta.appendChild(src);
       body.appendChild(meta);
 

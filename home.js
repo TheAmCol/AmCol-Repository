@@ -14,6 +14,7 @@
   ];
 
   var ERAS = [
+    { name: "The ancients", from: -1000, to: 1699 },
     { name: "The founding and its critics", from: 1700, to: 1899 },
     { name: "Progressives, poets and agrarians", from: 1900, to: 1945 },
     { name: "The postwar revival", from: 1946, to: 1969 },
@@ -39,7 +40,7 @@
   var first = Math.min.apply(null, years), last = Math.max.apply(null, years);
   document.getElementById("collection-summary").textContent =
     entries.length + " books, essays, speeches and talks by " + Object.keys(authors).length +
-    " writers and speakers, from " + first + " to " + last + ", set in the order they appeared.";
+    " writers and speakers, from " + window.yearLabel(first) + " to " + window.yearLabel(last) + ", set in the order they appeared.";
   document.getElementById("count-inline").textContent = entries.length;
 
   // Sample titles on the section card
@@ -60,7 +61,7 @@
     if (!e) return;
     var li = el("li");
     var a = el("a", "path-title" + (e.book ? " book" : ""), e.title.replace(/^The Federalist Papers No\. 51:.*/, "The Federalist No. 51"));
-    a.href = e.url; a.target = "_blank"; a.rel = "noopener";
+    a.href = e.url; if (!e.onsite) { a.target = "_blank"; a.rel = "noopener"; }
     li.appendChild(a);
     li.appendChild(el("span", "path-by", e.author + ", " + e.year));
     li.appendChild(el("span", "path-why", p.why));
@@ -75,8 +76,9 @@
     if (!inEra.length) return;
     var li = el("li");
     var a = el("a", "era");
-    a.href = "reading.html#y" + inEra[0].year;
-    var span = inEra[0].year === inEra[inEra.length - 1].year ? String(inEra[0].year) : inEra[0].year + "–" + inEra[inEra.length - 1].year;
+    a.href = "reading.html#y" + (inEra[0].year < 0 ? "bc" + (-inEra[0].year) : inEra[0].year);
+    var Y = window.yearLabel, y0 = inEra[0].year, y1 = inEra[inEra.length - 1].year;
+    var span = y0 === y1 ? Y(y0) : Y(y0) + "–" + Y(y1);
     a.appendChild(el("span", "era-years", span));
     a.appendChild(el("span", "era-name", era.name));
     a.appendChild(el("span", "era-count", inEra.length + (inEra.length === 1 ? " reading" : " readings")));

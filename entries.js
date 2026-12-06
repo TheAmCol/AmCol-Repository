@@ -14,6 +14,8 @@
     note     optional subtitle or short description
     source   the name of the site the link goes to
     url      the link
+    onsite   optional: the id of a full text in texts/ (e.g. "analects"); the
+             entry then opens on this site instead of an outside link
 */
 
 window.SECTIONS = [
@@ -21,6 +23,17 @@ window.SECTIONS = [
 ];
 
 window.ENTRIES = [
+  {
+    section: "realizing",
+    title: "The Analects",
+    book: true,
+    author: "Confucius",
+    date: "c. 5th century BC (translated by James Legge, 1861)",
+    year: -479,
+    kind: "Book",
+    note: "The sayings of Confucius as gathered by his disciples, in twenty books. Full text on this site.",
+    onsite: "analects"
+  },
   {
     section: "realizing",
     title: "The Federalist Papers No. 37: Concerning the Difficulties of the Convention in Devising a Proper Form of Government",
@@ -440,3 +453,10 @@ window.ENTRIES = [
     url: "https://www.compactmag.com/article/why-conservatism-failed/"
   }
 ];
+
+// An entry with  onsite: "analects"  is reprinted on this site and opens in the reader.
+window.ENTRIES.forEach(function (e) {
+  if (e.onsite) { e.url = "reader.html?text=" + e.onsite; e.source = e.source || "this site"; }
+});
+window.isOnsite = function (e) { return !!e.onsite; };
+window.yearLabel = function (y) { return y < 0 ? (-y) + " BC" : String(y); };

@@ -43,12 +43,12 @@
     items.sort(function (a, b) { return a.year - b.year; }).forEach(function (e) {
       var li = document.createElement("li");
       var a = document.createElement("a");
-      a.href = e.url; a.target = "_blank"; a.rel = "noopener";
+      a.href = e.url; if (!e.onsite) { a.target = "_blank"; a.rel = "noopener"; }
       a.className = "person-reading" + (e.book ? " book" : "");
       a.textContent = e.title;
       var meta = document.createElement("span");
       meta.className = "person-reading-meta";
-      meta.textContent = e.author + ", " + e.date + ". " + e.kind + ", " + e.source;
+      meta.textContent = e.author + ", " + e.date + ". " + e.kind + (e.onsite ? ", full text on this site" : ", " + e.source);
       li.appendChild(a);
       li.appendChild(meta);
       ol.appendChild(li);

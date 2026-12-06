@@ -12,8 +12,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 def digest(path):
     return hashlib.sha1(path.read_bytes()).hexdigest()[:8]
 
-# 1. Portraits referenced from contributors.js
-painted = sorted((ROOT / "images" / "painted").glob("*.webp"))
+# 1. Portraits referenced from contributors.js, and the full texts in texts/
+painted = sorted((ROOT / "images" / "painted").glob("*.webp")) + sorted((ROOT / "texts").glob("*.js"))
 h = hashlib.sha1()
 for f in painted:
     h.update(f.name.encode()); h.update(f.read_bytes())

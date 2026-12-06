@@ -48,3 +48,11 @@ Only needed to change the map's detail or projection. From a folder with `npm in
 Run this so visitors' browsers fetch the new files instead of reusing old copies:
 
     python3 tools/stamp_versions.py
+
+## Full texts on the site
+
+Public-domain texts can be reprinted in full and read on the site (`reader.html?text=<id>`). From a Project Gutenberg plain-text file:
+
+    python3 tools/import_gutenberg.py pg3330.txt texts/analects.js --title "The Analects" --author "Confucius" --translator "James Legge" --source "https://www.gutenberg.org/ebooks/3330"
+
+Then add `onsite: "analects"` to the reading-list entry in `entries.js` (instead of a `url`). Only reprint texts that are in the public domain.
