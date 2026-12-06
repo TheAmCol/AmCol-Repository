@@ -17,6 +17,7 @@
 */
 
 window.CONTRIBUTORS = [
+  { id: "confucius",    name: "Confucius",               born: -551, died: -479, approx: true, society: "State of Lu, Zhou China",        place: "Zou, State of Lu (near Qufu)",        lat: 35.597, lon: 116.991 },
   { id: "socrates",     name: "Socrates",                born: -470, died: -399, approx: true, society: "Athens",                         place: "Athens, Greece",                      lat: 37.984, lon: 23.728 },
   { id: "plato",        name: "Plato",                   born: -428, died: -348, approx: true, society: "Athens",                         place: "Athens, Greece",                      lat: 37.984, lon: 23.728 },
   { id: "aristotle",    name: "Aristotle",               born: -384, died: -322, society: "Macedonia and Athens",                         place: "Stagira, Chalcidice",                 lat: 40.531, lon: 23.752 },
@@ -32,10 +33,12 @@ window.CONTRIBUTORS = [
   { id: "roosevelt",   name: "Theodore Roosevelt",      born: 1858, died: 1919, society: "United States",                           place: "New York City",                       lat: 40.739, lon: -73.990 },
   { id: "santayana",   name: "George Santayana",        born: 1863, died: 1952, society: "Spain, the United States and Italy",      place: "Madrid, Spain",                       lat: 40.417, lon: -3.704 },
   { id: "babbitt",     name: "Irving Babbitt",          born: 1865, died: 1933, society: "United States",                           place: "Dayton, Ohio",                        lat: 39.759, lon: -84.192 },
+  { id: "liang-qichao", name: "Liang Qichao",            born: 1873, died: 1929, society: "Qing China, Japan and the Republic of China",    place: "Xinhui, Guangdong",              lat: 22.459, lon: 113.032 },
   { id: "frost",       name: "Robert Frost",            born: 1874, died: 1963, society: "United States (New England)",             place: "San Francisco, California",           lat: 37.775, lon: -122.419 },
   { id: "chesterton",  name: "G. K. Chesterton",        born: 1874, died: 1936, society: "England",                                 place: "Kensington, London",                  lat: 51.499, lon: -0.193 },
   { id: "eliot",       name: "T. S. Eliot",             born: 1888, died: 1965, society: "United States and England",              place: "St. Louis, Missouri",                 lat: 38.627, lon: -90.199 },
   { id: "taft",        name: "Robert A. Taft",          born: 1889, died: 1953, society: "United States (Ohio)",                    place: "Cincinnati, Ohio",                    lat: 39.103, lon: -84.512 },
+  { id: "chen-yinke",   name: "Chen Yinke",              born: 1890, died: 1969, society: "China",                                          place: "Changsha, Hunan",                lat: 28.228, lon: 112.939 },
   { id: "lewis",       name: "C. S. Lewis",             born: 1898, died: 1963, society: "Ireland and England",                     place: "Belfast, Ireland (now Northern Ireland)", lat: 54.597, lon: -5.930 },
   { id: "voegelin",    name: "Eric Voegelin",           born: 1901, died: 1985, society: "Germany, Austria and the United States",  place: "Cologne, Germany",                    lat: 50.938, lon: 6.960 },
   { id: "oakeshott",   name: "Michael Oakeshott",       born: 1901, died: 1990, society: "England",                                 place: "Chelsfield, Kent",                    lat: 51.357, lon: 0.131 },
@@ -52,12 +55,13 @@ window.CONTRIBUTORS = [
   { id: "bradford",    name: "M. E. Bradford",          born: 1934, died: 1993, society: "United States (Texas)",                   place: "Fort Worth, Texas",                   lat: 32.755, lon: -97.331 },
   { id: "buchanan",    name: "Pat Buchanan",            born: 1938,             society: "United States",                           place: "Washington, D.C.",                    lat: 38.907, lon: -77.037 },
   { id: "scruton",     name: "Roger Scruton",           born: 1944, died: 2020, society: "England",                                 place: "Buslingthorpe, Lincolnshire",         lat: 53.357, lon: -0.398 },
+  { id: "xiao-gongqin", name: "Xiao Gongqin",            born: 1945,             society: "China (Shanghai)",                               place: "Xi'an, Shaanxi",                 lat: 34.341, lon: 108.940 },
   { id: "francis",     name: "Samuel T. Francis",       born: 1947, died: 2005, society: "United States",                           place: "Chattanooga, Tennessee",              lat: 35.046, lon: -85.309 }
 ];
 
 // Every portrait lives at images/painted/<id>.webp. ASSET_VERSION is set by tools/stamp_versions.py
 // so browsers fetch new portraits after an update instead of reusing old copies.
-window.ASSET_VERSION = "bf757d5d";
+window.ASSET_VERSION = "50cb3225";
 window.CONTRIBUTORS.forEach(function (p) { if (!p.image) p.image = "images/painted/" + p.id + ".webp?v=" + window.ASSET_VERSION; });
 
 // Life dates as shown on the site: "1729–1797", "1938–", "106–43 BC", "c. 470–399 BC"
