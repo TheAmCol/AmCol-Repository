@@ -35,7 +35,7 @@
       line.appendChild(document.createTextNode(c + ": "));
       groups[c].forEach(function (s, k) {
         if (k) line.appendChild(document.createTextNode(", "));
-        var a = document.createElement("a"); a.href = "contributors.html#" + s.id; a.textContent = s.name.replace(/^Proto-Conservative: .*/, "Proto-Conservative"); line.appendChild(a);
+        var a = document.createElement("a"); a.href = "schools.html#" + s.id; a.textContent = s.name.replace(/^Proto-Conservative: .*/, "Proto-Conservative"); line.appendChild(a);
       });
       dd.appendChild(line);
     });

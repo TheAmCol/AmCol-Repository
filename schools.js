@@ -1,5 +1,5 @@
 /*
-  Schools of thought, by continent. Shown on the Contributors page and on each
+  Schools of thought, by continent. Shown on the Schools page and on each
   thinker's page.
 
   To place a thinker in a school, add their id (from contributors.js) to that
@@ -98,7 +98,7 @@ window.SCHOOLS = [
     continent: "Asia",
     schools: [
       { id: "confucian", name: "Proto-Conservative: Confucian",
-        about: "The teaching of ritual, filial piety and government by virtue, the root of East Asian conservatism.",
+        about: "The teaching of ritual, filial piety and government by virtue, the root of the Chinese conservative tradition.",
         members: ["confucius"] },
       { id: "late-qing-reform", name: "Late-Qing Reform",
         about: "Reformers who sought constitutional government for China while keeping its cultural inheritance.",
@@ -115,8 +115,8 @@ window.SCHOOLS = [
       { id: "neo-authoritarianism", name: "Neo-authoritarianism",
         about: "China's “new conservatism” after 1989: gradual, state-led reform against radicalism.",
         members: ["xiao-gongqin"] },
-      { id: "asian-values", name: "Asian Values",
-        about: "Order, family and community before Western individualism, as argued from Singapore.",
+      { id: "shared-values", name: "Shared Values (Singapore)",
+        about: "Singapore's communitarian creed, adopted by Parliament in 1991: nation before community and society above self, the family as the basic unit of society, consensus over conflict.",
         members: ["lee-kuan-yew"] },
       { id: "statesmen-asia", name: "Prudent Statesmen",
         about: "Statesmen who governed with practical wisdom and restraint.",

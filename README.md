@@ -79,4 +79,4 @@ Voices: the device's own voices (free, instant), or a natural AI voice (Kokoro-8
 
 ## Schools of thought
 
-`schools.js` groups the thinkers by continent and then by school (Burkean, Fusionist, Xueheng School, and so on). To place a thinker, add their id from `contributors.js` to a school's `members`; a thinker can be in several schools, on more than one continent. To add a school, add an entry with an `id`, `name`, one-line `about` and `members` (which can be empty). The Contributors page shows the whole list (`schools-view.js`), and each thinker's page lists their schools with links back to it.
+`schools.js` groups the thinkers by continent and then by school (Burkean, Fusionist, Xueheng School, and so on). To place a thinker, add their id from `contributors.js` to a school's `members`; a thinker can be in several schools, on more than one continent. To add a school, add an entry with an `id`, `name`, one-line `about` and `members` (which can be empty). The Schools tab (`schools.html`, drawn by `schools-view.js`) shows the whole list, and each thinker's page lists their schools with links back to it.
