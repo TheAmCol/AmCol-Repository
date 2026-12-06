@@ -19,10 +19,13 @@ window.CONTRIBUTORS = [
   { id: "burke",       name: "Edmund Burke",            born: 1729, died: 1797, society: "Ireland and Great Britain",               place: "Dublin, Ireland",                     lat: 53.347, lon: -6.260 },
   { id: "madison",     name: "James Madison",           born: 1751, died: 1836, society: "Virginia and the early United States",    place: "Port Conway, Virginia",               lat: 38.180, lon: -77.180 },
   { id: "maistre",     name: "Joseph de Maistre",       born: 1753, died: 1821, society: "Savoy, Kingdom of Sardinia",              place: "Chambéry, Savoy",                     lat: 45.564, lon: 5.917, search: "Maistre" },
+  { id: "disraeli",    name: "Benjamin Disraeli",       born: 1804, died: 1881, society: "Great Britain",                           place: "Bloomsbury, London",                  lat: 51.522, lon: -0.122 },
   { id: "tocqueville", name: "Alexis de Tocqueville",   born: 1805, died: 1859, society: "France",                                  place: "Paris, France",                       lat: 48.857, lon: 2.352 },
   { id: "stephen",     name: "James Fitzjames Stephen", born: 1829, died: 1894, society: "Victorian England",                       place: "Kensington, London",                  lat: 51.499, lon: -0.193 },
   { id: "roosevelt",   name: "Theodore Roosevelt",      born: 1858, died: 1919, society: "United States",                           place: "New York City",                       lat: 40.739, lon: -73.990 },
+  { id: "santayana",   name: "George Santayana",        born: 1863, died: 1952, society: "Spain, the United States and Italy",      place: "Madrid, Spain",                       lat: 40.417, lon: -3.704 },
   { id: "babbitt",     name: "Irving Babbitt",          born: 1865, died: 1933, society: "United States",                           place: "Dayton, Ohio",                        lat: 39.759, lon: -84.192 },
+  { id: "frost",       name: "Robert Frost",            born: 1874, died: 1963, society: "United States (New England)",             place: "San Francisco, California",           lat: 37.775, lon: -122.419 },
   { id: "chesterton",  name: "G. K. Chesterton",        born: 1874, died: 1936, society: "England",                                 place: "Kensington, London",                  lat: 51.499, lon: -0.193 },
   { id: "eliot",       name: "T. S. Eliot",             born: 1888, died: 1965, society: "United States and England",              place: "St. Louis, Missouri",                 lat: 38.627, lon: -90.199 },
   { id: "taft",        name: "Robert A. Taft",          born: 1889, died: 1953, society: "United States (Ohio)",                    place: "Cincinnati, Ohio",                    lat: 39.103, lon: -84.512 },
@@ -45,5 +48,7 @@ window.CONTRIBUTORS = [
   { id: "francis",     name: "Samuel T. Francis",       born: 1947, died: 2005, society: "United States",                           place: "Chattanooga, Tennessee",              lat: 35.046, lon: -85.309 }
 ];
 
-// Every portrait lives at images/painted/<id>.webp
-window.CONTRIBUTORS.forEach(function (p) { if (!p.image) p.image = "images/painted/" + p.id + ".webp"; });
+// Every portrait lives at images/painted/<id>.webp. ASSET_VERSION is set by tools/stamp_versions.py
+// so browsers fetch new portraits after an update instead of reusing old copies.
+window.ASSET_VERSION = "960c7b59";
+window.CONTRIBUTORS.forEach(function (p) { if (!p.image) p.image = "images/painted/" + p.id + ".webp?v=" + window.ASSET_VERSION; });

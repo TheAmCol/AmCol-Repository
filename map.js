@@ -51,7 +51,7 @@
 
   // ---------- Zoom and pan (by moving the viewBox) ----------
   var view = { k: 1, x: 0, y: 0 };
-  var MAXK = 24;
+  var MAXK = 80;
   function clampView() {
     view.k = Math.max(1, Math.min(MAXK, view.k));
     var w = W / view.k, h = H / view.k;
@@ -248,11 +248,16 @@
   });
 
   function focusPlace(pl) {
-    zoomTo(pl.xy[0], pl.xy[1], 10);
-    var pins = pinLayer.querySelectorAll(".pin");
-    for (var i = 0; i < pins.length; i++) {
-      if (pins[i]._cluster.places.indexOf(pl) >= 0) { showCard(pins[i]); break; }
+    // zoom in until this birthplace has a pin of its own (or as far as the map goes)
+    var levels = [10, 20, 40, MAXK], pin = null;
+    for (var l = 0; l < levels.length; l++) {
+      zoomTo(pl.xy[0], pl.xy[1], levels[l]);
+      pin = null;
+      var pins = pinLayer.querySelectorAll(".pin");
+      for (var i = 0; i < pins.length; i++) if (pins[i]._cluster.places.indexOf(pl) >= 0) pin = pins[i];
+      if (pin && pin._cluster.places.length === 1) break;
     }
+    if (pin) showCard(pin);
   }
 
   // Open framed on the pins (all in North America and Europe), with a little room around them

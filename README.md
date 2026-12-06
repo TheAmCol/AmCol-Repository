@@ -39,3 +39,9 @@ The site shows a finished version of each, set into a loose sepia wash, in `imag
 Only needed to change the map's detail or projection. From a folder with `npm install world-atlas@2 topojson-client@3 d3-geo@3`:
 
     node tools/build_map.mjs map-data.js 50m
+
+## Before every update
+
+Run this so visitors' browsers fetch the new files instead of reusing old copies:
+
+    python3 tools/stamp_versions.py
