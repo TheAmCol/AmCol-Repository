@@ -1,12 +1,12 @@
-/* Palette drawn from Morse's 1822 chamber: cool marble paper, federal ink,
-   and the crimson of the drapery, used only for state (read, focus, active). */
+/* Palette drawn from the sepia portraits: engraving paper, sepia-black ink,
+   and the portraits' own red-brown, used only for state (read, focus, active). */
 :root {
-  --paper: #ECEEE9;
-  --paper-deep: #DFE3DC;
-  --ink: #1C2230;
-  --muted: #565D6B;
-  --rule: #C3C9C1;
-  --drapery: #962A22;
+  --paper: #F6F1E7;
+  --paper-deep: #EDE3D1;
+  --ink: #2A1E16;
+  --muted: #6F5D4E;
+  --rule: #D9CBB4;
+  --drapery: #9A4A26;
 
   --serif: "Libre Caslon Text", "Iowan Old Style", Georgia, serif;
   --display: "Libre Caslon Display", "Libre Caslon Text", Georgia, serif;
@@ -147,7 +147,7 @@ h1 {
   padding: .55rem .75rem;
   border: 1px solid var(--ink);
   border-radius: 2px;
-  background: #F6F7F4;
+  background: #FBF8F2;
   color: var(--ink);
 }
 .search input::placeholder { color: var(--muted); }
@@ -376,56 +376,44 @@ main:focus { outline: none; }
   border-radius: 2px;
   font-weight: 500;
 }
-.button:hover { background: #2C3446; }
+.button:hover { background: #45322A; }
 .textlink { text-underline-offset: .25em; text-decoration-color: var(--rule); }
 .textlink:hover { text-decoration-color: var(--ink); }
 
-/* Niches: dark, spotlit alcoves with a stone ledge, after the colonnade of the old chamber */
-.niche {
+/* Frames: engraved ovals, as on a nineteenth-century certificate */
+.frame {
   position: relative;
-  aspect-ratio: 3 / 4;
-  border-radius: 999px 999px 2px 2px;
-  background: radial-gradient(ellipse 75% 55% at 50% 40%, #4A546C 0%, #2B3244 48%, #181C27 100%);
-  box-shadow: inset 0 18px 30px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.06);
+  aspect-ratio: 4 / 5;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 42%, #FFFDF8 0%, #F4ECDD 62%, #E9DCC5 100%);
+  border: 1px solid var(--ink);
+  box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px var(--ink);
   overflow: hidden;
 }
-.niche::after {
-  content: "";
+.hall .frame { box-shadow: 0 0 0 4px var(--paper-deep), 0 0 0 5px var(--ink); }
+.frame .portrait {
   position: absolute;
-  left: 0; right: 0; bottom: 0;
-  height: 7%;
-  background: linear-gradient(180deg, #F1F1EC 0%, #D3D4CD 30%, #B9BBB3 100%);
-  box-shadow: 0 -1px 0 rgba(255,255,255,.5), 0 -10px 18px rgba(0,0,0,.35);
-}
-.bust-img {
-  position: absolute;
-  left: 4%; right: 4%;
-  bottom: 7%;
-  width: 92%;
-  height: 80%;
+  left: 6%; right: 6%;
+  bottom: 0;
+  width: 88%;
+  height: 92%;
   object-fit: contain;
   object-position: center bottom;
-  z-index: 1;
-  filter: drop-shadow(0 14px 16px rgba(0,0,0,.5));
 }
 .monogram {
   position: absolute;
-  inset: 0 0 7% 0;
+  inset: 0;
   display: grid;
   place-items: center;
   font-family: var(--display);
   font-size: clamp(1.8rem, 3vw, 2.6rem);
   letter-spacing: .06em;
-  color: rgba(236,238,233,.22);
+  color: rgba(42,30,22,.22);
   font-variant-numeric: lining-nums;
 }
 
-.hero-niche { margin: 0; justify-self: center; width: min(100%, 22rem); }
-.niche-large {
-  outline: 1px solid var(--ink);
-  outline-offset: 10px;
-}
-.niche-large .bust-img { height: 84%; width: 94%; left: 3%; right: 3%; }
+.hero-niche { margin: 0; justify-self: center; width: min(100%, 21rem); }
+.frame-large { box-shadow: 0 0 0 6px var(--paper), 0 0 0 7px var(--ink), 0 0 0 11px var(--paper), 0 0 0 12px var(--ink); }
 .hero-niche figcaption {
   margin-top: 1.6rem;
   text-align: center;
@@ -433,8 +421,8 @@ main:focus { outline: none; }
   flex-direction: column;
   gap: .1rem;
 }
-.niche-name { font-family: var(--display); font-size: 1.6rem; line-height: 1.1; }
-.niche-dates { font-family: var(--sans); font-size: .9rem; color: var(--muted); font-variant-numeric: lining-nums; }
+.frame-name { font-family: var(--display); font-size: 1.6rem; line-height: 1.1; }
+.frame-dates { font-family: var(--sans); font-size: .9rem; color: var(--muted); font-variant-numeric: lining-nums; }
 
 /* Quote */
 .quote-band {
@@ -465,9 +453,9 @@ main:focus { outline: none; }
   text-decoration: none;
   border: 1px solid var(--ink);
   padding: 2rem 2.25rem 1.75rem;
-  background: #F3F4F0;
+  background: #FBF8F2;
 }
-.section-card:hover { background: #F7F8F5; }
+.section-card:hover { background: #FFFDF8; }
 .section-card:hover .section-card-cta { text-decoration: underline; text-underline-offset: .25em; }
 .section-card h3 { font-family: var(--display); font-weight: 400; font-size: 1.9rem; line-height: 1.1; margin: 0 0 .6rem; }
 .section-card-desc { margin: 0 0 1.25rem; color: var(--muted); }
@@ -491,31 +479,30 @@ main:focus { outline: none; }
 .era-list { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
 .era-list li + li { border-left: 1px solid var(--rule); }
 .era { display: flex; flex-direction: column; gap: .3rem; padding: 1.25rem 1.1rem 1.4rem; text-decoration: none; height: 100%; }
-.era:hover { background: #F3F4F0; }
+.era:hover { background: #FBF8F2; }
 .era-years { font-family: var(--display); font-size: 1.45rem; font-variant-numeric: lining-nums; }
 .era-name { line-height: 1.3; }
 .era-count { font-family: var(--sans); font-size: .85rem; color: var(--muted); margin-top: auto; padding-top: .5rem; }
 
-/* The contributors: a dark gallery band */
+/* The contributors: a deeper paper band */
 .home section.hall {
   width: 100%;
   max-width: none;
-  background: #1C2230;
-  color: var(--paper);
+  background: var(--paper-deep);
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
   padding: 4.5rem 0 5.5rem;
   margin-top: 1rem;
 }
 .hall-inner { width: calc(100% - 3rem); max-width: 69rem; margin: 0 auto; }
-.hall .section-lede { color: #AEB4BF; }
-.hall a:focus-visible { outline-color: #E9C9C4; }
-.busts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3rem 2rem; }
-.bust-link { display: flex; flex-direction: column; text-decoration: none; text-align: center; color: var(--paper); }
-.bust-link .niche { margin-bottom: 1rem; }
-.bust-link:hover .niche { box-shadow: inset 0 18px 30px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.22); }
+.busts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3rem 2.25rem; }
+.bust-link { display: flex; flex-direction: column; text-decoration: none; text-align: center; color: var(--ink); }
+.bust-link .frame { margin: 6px 6px 1.25rem; }
+.bust-link:hover .frame { box-shadow: 0 0 0 4px var(--paper-deep), 0 0 0 6px var(--drapery); }
 .bust-link:hover .bust-name { text-decoration: underline; text-underline-offset: .2em; }
 .bust-name { font-weight: 700; line-height: 1.25; }
-.bust-dates { font-family: var(--sans); font-size: .875rem; font-variant-numeric: lining-nums; margin-top: .2rem; color: #D5D9DE; }
-.bust-society { font-family: var(--sans); font-size: .8125rem; color: #9AA1AD; line-height: 1.4; margin-top: .2rem; }
+.bust-dates { font-family: var(--sans); font-size: .875rem; font-variant-numeric: lining-nums; margin-top: .2rem; }
+.bust-society { font-family: var(--sans); font-size: .8125rem; color: var(--muted); line-height: 1.4; margin-top: .2rem; }
 
 .home .colophon { border-top: 0; }
 .home .colophon { width: calc(100% - 3rem); max-width: 69rem; padding-left: 0; padding-right: 0; }

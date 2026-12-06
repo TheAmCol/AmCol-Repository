@@ -4,10 +4,10 @@ Essential readings in the American conservative tradition, from the founding to 
 
 ## How the site works
 
-- `index.html` and `home.js` are the home page: overview, starting path, eras and the contributor busts.
+- `index.html` and `home.js` are the home page: overview, starting path, eras and the contributor portraits.
 - `reading.html` and `app.js` are the full reading list with search, filters and "mark as read".
 - `entries.js` holds the reading list. Every entry on the site comes from this file.
-- `contributors.js` holds the busts on the home page: names, life dates and where each lived.
+- `contributors.js` holds the portraits on the home page: names, life dates and where each lived.
 - `styles.css` is the look of every page.
 - `images/chamber.jpg` is Samuel F. B. Morse's *The House of Representatives* (1822), a public-domain painting.
 
@@ -21,12 +21,12 @@ Open `entries.js`, copy an existing entry, paste it near others from the same ye
 
 Add a line to `SECTIONS` at the top of `entries.js`, for example `{ id: "religion", name: "Religion" }`, then give each entry for it `section: "religion"`. A section only appears as a tab once it's listed there.
 
-## Adding a contributor or a bust
+## Adding a contributor or a portrait
 
-Add a line to `contributors.js`. Until someone has a bust, their niche shows their initials.
+Add a line to `contributors.js`. Until someone has a portrait, their oval frame shows their initials.
 
-Busts are marble likenesses made with an image generator, on a plain white background. `tools/cutout.py` removes the background, trims and resizes them:
+Portraits are sepia painted likenesses on a transparent background. If several come on one sheet, `tools/split_portraits.py` separates them, in reading order:
 
-    python3 tools/cutout.py input.jpg images/busts/name.webp
+    python3 tools/split_portraits.py sheet.png portrait-
 
-Then add `image: "images/busts/name.webp"` to that person's line. A consistent instruction keeps the set matching: "a classical white Carrara marble bust, head and shoulders, soft museum lighting from the upper left, plain white background, exact likeness."
+Save each one to `images/portraits/` and add `image: "images/portraits/name.webp"` to that person's line.

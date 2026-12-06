@@ -84,28 +84,28 @@
     eraList.appendChild(li);
   });
 
-  // Busts
+  // Portraits
   var busts = document.getElementById("busts");
   people.forEach(function (p) {
     var li = el("li", "bust-item");
     var a = el("a", "bust-link");
     var term = p.search || p.name.split(" ").slice(-1)[0];
     a.href = "reading.html?q=" + encodeURIComponent(term);
-    var niche = el("div", "niche" + (p.image ? "" : " niche-empty"));
+    var frame = el("div", "frame" + (p.image ? "" : " frame-empty"));
     if (p.image) {
-      var img = el("img", "bust-img");
+      var img = el("img", "portrait");
       img.src = p.image;
-      img.alt = "Marble bust of " + p.name;
+      img.alt = "Portrait of " + p.name;
       img.loading = "lazy";
       img.decoding = "async";
-      niche.appendChild(img);
+      frame.appendChild(img);
     } else {
       var initials = p.name.replace(/\b(de|du|von|van)\b/g, "").split(/[\s.]+/).filter(function (w) { return /^[A-Z]/.test(w); });
       var mono = el("span", "monogram", initials[0].charAt(0) + initials[initials.length - 1].charAt(0));
       mono.setAttribute("aria-hidden", "true");
-      niche.appendChild(mono);
+      frame.appendChild(mono);
     }
-    a.appendChild(niche);
+    a.appendChild(frame);
     a.appendChild(el("span", "bust-name", p.name));
     a.appendChild(el("span", "bust-dates", p.born + (p.died ? "–" + p.died : "–")));
     a.appendChild(el("span", "bust-society", p.society));
