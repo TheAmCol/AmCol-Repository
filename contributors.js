@@ -6,8 +6,9 @@
 
     id       short name used in links, e.g. person.html?id=burke
     name     full name as shown
-    born     year of birth
+    born     year of birth (negative for BC, e.g. -106 for 106 BC)
     died     year of death (leave out for the living)
+    approx   true when the dates are approximate (shown as "c.")
     society  where they lived and worked
     place    birthplace as shown on their page and the map
     lat/lon  birthplace coordinates for the map pin
@@ -16,6 +17,12 @@
 */
 
 window.CONTRIBUTORS = [
+  { id: "socrates",     name: "Socrates",                born: -470, died: -399, approx: true, society: "Athens",                         place: "Athens, Greece",                      lat: 37.984, lon: 23.728 },
+  { id: "plato",        name: "Plato",                   born: -428, died: -348, approx: true, society: "Athens",                         place: "Athens, Greece",                      lat: 37.984, lon: 23.728 },
+  { id: "aristotle",    name: "Aristotle",               born: -384, died: -322, society: "Macedonia and Athens",                         place: "Stagira, Chalcidice",                 lat: 40.531, lon: 23.752 },
+  { id: "cato-elder",   name: "Cato the Elder",          born: -234, died: -149, society: "Roman Republic",                               place: "Tusculum, Latium",                    lat: 41.797, lon: 12.709, search: "Cato the Elder" },
+  { id: "cicero",       name: "Cicero",                  born: -106, died: -43,  society: "Roman Republic",                               place: "Arpinum, Latium",                     lat: 41.648, lon: 13.611 },
+  { id: "cato-younger", name: "Cato the Younger",        born: -95,  died: -46,  society: "Roman Republic",                               place: "Rome",                                lat: 41.893, lon: 12.483, search: "Cato the Younger" },
   { id: "burke",       name: "Edmund Burke",            born: 1729, died: 1797, society: "Ireland and Great Britain",               place: "Dublin, Ireland",                     lat: 53.347, lon: -6.260 },
   { id: "madison",     name: "James Madison",           born: 1751, died: 1836, society: "Virginia and the early United States",    place: "Port Conway, Virginia",               lat: 38.180, lon: -77.180 },
   { id: "maistre",     name: "Joseph de Maistre",       born: 1753, died: 1821, society: "Savoy, Kingdom of Sardinia",              place: "Chambéry, Savoy",                     lat: 45.564, lon: 5.917, search: "Maistre" },
@@ -50,5 +57,13 @@ window.CONTRIBUTORS = [
 
 // Every portrait lives at images/painted/<id>.webp. ASSET_VERSION is set by tools/stamp_versions.py
 // so browsers fetch new portraits after an update instead of reusing old copies.
-window.ASSET_VERSION = "960c7b59";
+window.ASSET_VERSION = "bf757d5d";
 window.CONTRIBUTORS.forEach(function (p) { if (!p.image) p.image = "images/painted/" + p.id + ".webp?v=" + window.ASSET_VERSION; });
+
+// Life dates as shown on the site: "1729–1797", "1938–", "106–43 BC", "c. 470–399 BC"
+window.lifeSpan = function (p) {
+  var c = p.approx ? "c. " : "";
+  if (p.born < 0 && p.died != null && p.died < 0) return c + (-p.born) + "–" + (-p.died) + " BC";
+  if (p.born < 0) return c + (-p.born) + " BC–" + (p.died != null ? "AD " + p.died : "");
+  return c + p.born + "–" + (p.died != null ? p.died : "");
+};

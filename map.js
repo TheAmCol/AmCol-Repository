@@ -177,7 +177,7 @@
     var img = html("img", "card-img"); img.src = p.image; img.alt = ""; img.loading = "lazy";
     var text = html("span", "card-text");
     text.appendChild(html("span", "card-name", p.name));
-    text.appendChild(html("span", "card-meta", p.born + "–" + (p.died || "") + (showPlace ? ", " + p.place : "")));
+    text.appendChild(html("span", "card-meta", window.lifeSpan(p) + (showPlace ? ", " + p.place : "")));
     text.appendChild(html("span", "card-go", "View page"));
     a.appendChild(img); a.appendChild(text);
     return a;

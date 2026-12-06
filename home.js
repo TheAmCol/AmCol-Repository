@@ -106,7 +106,7 @@
     }
     a.appendChild(frame);
     a.appendChild(el("span", "bust-name", p.name));
-    a.appendChild(el("span", "bust-dates", p.born + (p.died ? "–" + p.died : "–")));
+    a.appendChild(el("span", "bust-dates", window.lifeSpan(p)));
     a.appendChild(el("span", "bust-society", p.society));
     li.appendChild(a);
     busts.appendChild(li);

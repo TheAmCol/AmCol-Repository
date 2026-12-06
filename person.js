@@ -22,7 +22,7 @@
   $("p-img").src = p.image;
   $("p-img").alt = "Portrait of " + p.name;
   $("p-name").textContent = p.name;
-  $("p-life").textContent = p.born + (p.died ? "–" + p.died : "–");
+  $("p-life").textContent = window.lifeSpan(p);
   $("p-place").textContent = p.place;
   $("p-society").textContent = p.society;
   $("p-map").href = "map.html#" + p.id;
