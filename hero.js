@@ -2,8 +2,8 @@
   "use strict";
   // The large portrait at the top of the home page. It always opens on Burke,
   // then crossfades through the other contributors in a random order,
-  // holding each one for five seconds.
-  var HOLD = 5000, FADE = 1200;
+  // holding each one for three seconds.
+  var HOLD = 3000, FADE = 1200;
   var people = (window.CONTRIBUTORS || []).filter(function (p) { return p.image; });
   var fig = document.getElementById("burke");
   if (!fig || people.length < 2) return;
