@@ -1,15 +1,16 @@
 """Cover for Burke's Reflections on the Revolution in France.
 
-Layers: paper; the opening of the letter, faint, like a page of the manuscript;
+Layers: paper; Jean-Pierre Houël's watercolour Prise de la Bastille (1789,
+Bibliothèque nationale de France; public domain; tools/data/houel-bastille-1789.jpg);
 a map of the letter's road from London to Paris (coastline from Natural Earth,
-tools/data/channel-coast.json and channel-land.json; towns placed by hand); Burke's painted portrait;
-the title; a red wax seal with his initials.
+tools/data/channel-coast.json and channel-land.json; towns placed by hand);
+Burke's painted portrait; the title.
 """
 import json, os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-OPENING = ("Dear Sir,—You are pleased to call again, and with some earnestness, for my thoughts on the late "
+_UNUSED_OPENING = ("Dear Sir,—You are pleased to call again, and with some earnestness, for my thoughts on the late "
            "proceedings in France. I will not give you reason to imagine that I think my sentiments of such value "
            "as to wish myself to be solicited about them. They are of too little consequence to be very anxiously "
            "either communicated or withheld. It was from attention to you, and to you only, that I hesitated at the "
@@ -21,25 +22,16 @@ def make(k):
     W, H, INK, SEAL, PAPER, F = k.W, k.H, k.INK, k.SEAL, k.PAPER, k.F
     img = k.paper()
 
-    # ---- the letter, faint behind everything ----
-    layer = Image.new("RGBA", (W + 200, 520), (0, 0, 0, 0))
-    d = ImageDraw.Draw(layer)
-    f = F("CaslonText-Italic.ttf", 29)
-    words, lines, cur = OPENING.split(), [], ""
-    for w in words:
-        t = (cur + " " + w).strip()
-        if d.textlength(t, font=f) > W - 40: lines.append(cur); cur = w
-        else: cur = t
-    lines.append(cur)
-    for i, line in enumerate(lines[:10]):
-        d.text((110, 20 + i * 46), line, font=f, fill=INK + (46,))
-    layer = layer.rotate(-3.5, resample=Image.BICUBIC, expand=False)
-    a = np.asarray(layer.split()[3]).astype(float)
-    hh, ww = a.shape
-    yy, xx = np.mgrid[0:hh, 0:ww]
-    a *= np.clip(yy / 100, 0, 1) * np.clip((hh - yy) / 200, 0, 1) * np.clip((xx - 60) / 160, 0, 1) * np.clip((ww - 60 - xx) / 220, 0, 1)
-    layer.putalpha(Image.fromarray(a.astype("uint8")))
-    img.alpha_composite(layer, (-100, 400))
+    # ---- the painting: Houël, Prise de la Bastille (1789), hazed into the paper ----
+    art = Image.open(os.path.join(k.HERE, "data", "houel-bastille-1789.jpg")).convert("RGB")
+    aw = W; ah = round(art.height * aw / art.width)
+    art = art.resize((aw, ah), Image.LANCZOS)
+    art = Image.blend(art, Image.new("RGB", (aw, ah), PAPER), 0.12)
+    top = 370
+    yy = np.arange(ah)[:, None] / ah; xx = np.arange(aw)[None, :] / aw
+    a = np.clip((yy - 0.02) / 0.2, 0, 1) ** 1.4 * np.clip((0.80 - yy) / 0.30, 0, 1) * np.clip(xx / 0.06, 0, 1) * np.clip((1 - xx) / 0.06, 0, 1)
+    art.putalpha(Image.fromarray((a * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(10)))
+    img.alpha_composite(art.convert("RGBA"), (0, top))
 
     # ---- map: London to Paris ----
     BOX = (400, 880, 990, 1440)
@@ -97,22 +89,7 @@ def make(k):
     centre("Edmund Burke", F("CaslonText.ttf", 40), 292, INK)
     centre("1790", F("CaslonText-Italic.ttf", 28), 346, INK + (210,))
 
-    # ---- wax seal ----
-    R = 78; S = Image.new("RGBA", (R * 2 + 40, R * 2 + 40), (0, 0, 0, 0)); sd = ImageDraw.Draw(S)
-    rng = np.random.default_rng(11); c = R + 20
-    blob = [(c + (R + rng.normal(0, 3.5)) * np.cos(t), c + (R + rng.normal(0, 3.5)) * np.sin(t)) for t in np.linspace(0, 2 * np.pi, 60, endpoint=False)]
-    sd.polygon(blob, fill=SEAL + (255,))
-    sd.ellipse((c - R + 16, c - R + 16, c + R - 16, c + R - 16), outline=(120, 30, 20, 255), width=4)
-    mono = F("CaslonText-Italic.ttf", 64)
-    tw = sd.textlength("EB", font=mono)
-    sd.text((c - tw / 2 + 2, c - 40 + 2), "EB", font=mono, fill=(110, 26, 18, 255))
-    sd.text((c - tw / 2, c - 40), "EB", font=mono, fill=(214, 120, 96, 255))
-    S = S.filter(ImageFilter.GaussianBlur(0.8))
-    sh = Image.new("RGBA", S.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).ellipse((24, 30, S.width - 16, S.height - 10), fill=(42, 30, 22, 90))
-    img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(8)), (W - S.width - 40, 430))
-    img.alpha_composite(S.rotate(12, resample=Image.BICUBIC), (W - S.width - 46, 422))
-
     small = F("CaslonText-Italic.ttf", 19)
-    note = "From London to Paris, 1790"
+    note = "Painting: Jean-Pierre Houël, Prise de la Bastille, 1789"
     d.text((W - 70 - d.textlength(note, font=small), H - 52), note, font=small, fill=INK + (190,))
     return img
