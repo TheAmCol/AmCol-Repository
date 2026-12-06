@@ -62,8 +62,14 @@ Then add `onsite: "analects"` to the reading-list entry in `entries.js` (instead
 
 The header above the contents shows the cover, word and chapter counts, reading and listening times, the original language, and buttons to start reading, listen, download, and visit the source. The options after `--source` are all optional; leave any out and that part of the header is skipped.
 
-- **Cover:** `tools/make_cover.py` draws `images/covers/analects.webp` from the portrait, a public-domain painting (`tools/data/met-landscape-49.jpg`, Metropolitan Museum of Art, via the Chinese Landscape Painting Dataset), and a map of the Zhou states (coastline from Natural Earth in `tools/data/china-coast.json`; rivers and capitals hand-placed and approximate). Fonts for it are in `tools/fonts/`.
-- **Downloads:** `python3 tools/build_downloads.py analects` writes `downloads/analects.pdf`, `.epub` and `.txt` from the same text. It needs pandoc for the EPUB. Run it again whenever the text or cover changes.
+Long works without chapters (letters, essays), such as Burke's *Reflections*, use a second importer. It splits at the rows of asterisks in the Gutenberg text, keeps verse and tables as printed, keeps _italics_, and links the author's notes:
+
+    python3 tools/import_letter.py tools/sources/burke-reflections-pg15679.txt tools/sources/reflections.json texts/reflections.js
+
+The settings file (`tools/sources/reflections.json`) holds the title, header details and a title for each section. Source files are kept in `tools/sources/`.
+
+- **Cover:** `python3 tools/make_cover.py analects` (or `reflections`). The Analects recipe is in `make_cover.py`; others are in `tools/covers/<name>.py`. The Analects cover draws `images/covers/analects.webp` from the portrait, a public-domain painting (`tools/data/met-landscape-49.jpg`, Metropolitan Museum of Art, via the Chinese Landscape Painting Dataset), and a map of the Zhou states (coastline from Natural Earth in `tools/data/china-coast.json`; rivers and capitals hand-placed and approximate). Fonts for it are in `tools/fonts/`.
+- **Downloads:** `python3 tools/build_downloads.py analects` (or `reflections`) writes `downloads/<id>.pdf`, `.epub` and `.txt` from the same text, with notes linked in the PDF and EPUB. It needs pandoc for the EPUB. Run it again whenever the text or cover changes.
 
 ## Reading aloud
 

@@ -877,3 +877,21 @@ body.is-reading-aloud .player-tab-dot { display: inline-block; animation: tabpul
   body.is-reading-aloud .player-tab-dot { animation: none; }
 }
 @media (max-width: 760px) { .player-flourish { width: 64px; height: 30px; } }
+
+/* Full texts: italics, verse, tables and notes */
+.reader-text .w.it { font-style: italic; }
+.reader-text .reader-verse { margin: 1.2rem 0 1.2rem 2rem; line-height: 1.6; }
+.reader-table { font: .74rem/1.45 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; color: var(--ink);
+  background: var(--paper-deep); padding: 1rem 1.1rem; overflow-x: auto; white-space: pre; margin: 1.2rem 0; }
+.reader-fn { font-family: var(--sans); font-size: .62em; line-height: 0; margin-left: .1em; }
+.reader-fn a { color: var(--drapery); text-decoration: none; padding: 0 .12em; }
+.reader-fn a:hover, .reader-fn a:focus-visible { text-decoration: underline; }
+.reader-note { display: grid; grid-template-columns: 2.6rem 1fr; column-gap: .4rem; font-size: .94em; }
+.reader-note > * { grid-column: 2; }
+.reader-note > .reader-note-num { grid-column: 1; grid-row: 1; font-family: var(--sans); font-size: .82rem; color: var(--drapery);
+  text-decoration: none; padding-top: .3rem; text-align: right; }
+.reader-note > .reader-note-num:hover { text-decoration: underline; }
+.reader-note :target, .reader-note:target { scroll-margin-top: 5rem; }
+.reader-note:target { background: linear-gradient(var(--paper-deep), var(--paper-deep)) no-repeat 0 0 / 100% 100%; }
+.reader-fn:target { scroll-margin-top: 30vh; }
+.book-subtitle { margin: -.2rem 0 1rem; max-width: 38rem; font-style: italic; font-size: 1.1rem; line-height: 1.45; color: var(--muted); }

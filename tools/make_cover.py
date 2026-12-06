@@ -1,6 +1,9 @@
-"""Make the faux book cover for The Analects (images/covers/analects.webp).
+"""Make the faux book covers for full texts (images/covers/<name>.webp).
 
-    python3 tools/make_cover.py
+    python3 tools/make_cover.py analects
+    python3 tools/make_cover.py reflections
+
+THE ANALECTS
 
 Layers, back to front:
   1. paper
@@ -167,12 +170,27 @@ def title(img):
     note = "The Zhou states, c. 500 BC"
     d.text((W - 70 - d.textlength(note, font=small), H - 52), note, font=small, fill=INK + (190,))
 
-img = paper()
-painting(img)
-draw_map(img)
-portrait(img)
-title(img)
-out = os.path.join(SITE, "images", "covers", "analects.webp")
-img.convert("RGB").save(out, quality=86)
-img.convert("RGB").resize((W // 2, H // 2), Image.LANCZOS).save(out.replace(".webp", "-small.webp"), quality=84)
-print("wrote", out)
+def save(img, name):
+    out = os.path.join(SITE, "images", "covers", name + ".webp")
+    img.convert("RGB").save(out, quality=86)
+    img.convert("RGB").resize((W // 2, H // 2), Image.LANCZOS).save(out.replace(".webp", "-small.webp"), quality=84)
+    print("wrote", out)
+
+def analects():
+    img = paper()
+    painting(img)
+    draw_map(img)
+    portrait(img)
+    title(img)
+    save(img, "analects")
+
+if __name__ == "__main__":
+    import sys
+    names = sys.argv[1:] or ["analects", "reflections"]
+    for n in names:
+        if n == "analects": analects()
+        else:
+            import importlib.util
+            spec = importlib.util.spec_from_file_location("c", os.path.join(HERE, "covers", n + ".py"))
+            mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+            save(mod.make(sys.modules[__name__]), n)

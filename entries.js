@@ -62,8 +62,8 @@ window.ENTRIES = [
     date: "November 1, 1790",
     year: 1790,
     kind: "Book",
-    source: "McMaster University",
-    url: "https://socserv2.mcmaster.ca/~econ/ugcm/3ll3/burke/revfrance.pdf"
+    note: "Burke's long letter to a young gentleman in Paris on the Revolution in France and its admirers in England. Full text on this site.",
+    onsite: "reflections"
   },
   {
     section: "realizing",

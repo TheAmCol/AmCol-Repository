@@ -16,24 +16,38 @@
   // The header above the contents: cover, facts about the text, and ways to read or keep it.
   var READ_WPM = 238, LISTEN_WPM = 156;   // average silent reading; the read-aloud voice at 1x
   function hm(min) { min = Math.round(min); var h = Math.floor(min / 60), m = min % 60; return (h ? h + " h " : "") + (m || !h ? m + " min" : "").trim(); }
+  // "20 books, 499 chapters" or, for a work in sections, "13 sections, 57 notes"
+  function divisions(t) {
+    var main = t.parts.filter(function (p) { return !p.kind; });
+    var notes = t.parts.filter(function (p) { return p.kind === "notes"; })[0];
+    var sectioned = main.every(function (p) { return p.chapters.length === 1 && !p.chapters[0].label; });
+    var s = sectioned ? main.length + " sections"
+      : (main.length > 1 ? main.length + " books, " : "") + main.reduce(function (n, p) { return n + p.chapters.length; }, 0) + " chapters";
+    if (notes) s += ", " + notes.chapters.length + " notes";
+    return s;
+  }
   function header(t, nWords, nChapters) {
     if (t.cover) {
       $("r-cover-img").src = t.cover + "?v=" + (window.ASSET_VERSION || "");
       $("r-cover-img").alt = "Cover of " + t.title;
       $("r-cover").hidden = false; $("r-head").classList.add("has-cover");
     }
-    if (t.translator) {
-      var n = "Translated" + (t.language ? " from the " + t.language : "") + " by " + t.translator + (t.edition ? ", " + t.edition : "") + ". Public domain.";
+    if (t.subtitle) { var st = el("p", "book-subtitle", t.subtitle.charAt(0).toUpperCase() + t.subtitle.slice(1)); $("r-title").after(st); }
+    var n = "";
+    if (t.translator) n = "Translated" + (t.language ? " from the " + t.language : "") + " by " + t.translator + (t.edition ? ", " + t.edition : "") + ". Public domain.";
+    else if (t.edition) n = t.edition + ". Public domain.";
+    if (t.headnote) n += " " + t.headnote;
+    if (n) {
       n.split(/\*([^*]+)\*/).forEach(function (bit, k) { $("r-note").appendChild(k % 2 ? el("i", null, bit) : document.createTextNode(bit)); });
       $("r-note").hidden = false;
     }
     var facts = [
       nWords.toLocaleString("en-US") + " words",
-      (t.parts.length > 1 ? t.parts.length + " books, " : "") + nChapters + " chapters",
+      divisions(t),
       "About " + hm(nWords / READ_WPM) + " reading",
       "About " + hm(nWords / LISTEN_WPM) + " listening"
     ];
-    if (t.language) facts.push("Original language: " + t.language);
+    if (t.language) facts.push((t.translator ? "Original language: " : "Language: ") + t.language);
     facts.forEach(function (f) { $("r-facts").appendChild(el("li", null, f)); });
 
     var acts = $("r-actions");
@@ -68,6 +82,32 @@
 
     var toc = el("ol"), text = $("text");
     var words = [], chapters = [];   // for the read-aloud player
+    var italic = false, cited = {};
+    // Adds the words of a line to a block: each word is a span the player can bold.
+    // _underscores_ mark italics; [12] marks a note, shown as a raised link to it.
+    function addWords(block, line, skipNoteNumber) {
+      line.split(/\s+/).forEach(function (raw, k) {
+        if (!raw) return;
+        var notes = [];
+        var w = raw.replace(/\[(\d+)\]/g, function (m, n) { notes.push(n); return ""; });
+        var opens = /^[("'“‘\[]*_/.test(w), atStart = italic;
+        (w.match(/_/g) || []).forEach(function () { italic = !italic; });
+        w = w.replace(/_/g, "");
+        if (block.childNodes.length) block.appendChild(document.createTextNode(" "));
+        if (w) {
+          var sp = el("span", "w" + (atStart || opens ? " it" : ""), w); sp.dataset.i = words.length;
+          words.push({ text: w, el: sp, para: block });
+          block.appendChild(sp);
+        }
+        notes.forEach(function (n) {
+          var sup = el("sup", "reader-fn"), a = el("a", null, n);
+          a.href = "#note-" + n; a.setAttribute("aria-label", "Note " + n);
+          if (!cited[n]) { sup.id = "ref-" + n; cited[n] = true; }
+          sup.appendChild(a); block.appendChild(sup);
+        });
+      });
+    }
+    function prose(p) { italic = false; var para = el("p"); addWords(para, p); return para; }
     t.parts.forEach(function (part, i) {
       var anchor = "part-" + (i + 1);
       var li = el("li"), a = el("a", null, part.heading + (part.sub ? ": " + part.sub : ""));
@@ -80,17 +120,23 @@
       part.chapters.forEach(function (ch, j) {
         var c = el("div", "reader-chapter"); c.id = anchor + "-" + (j + 1);
         if (ch.label) c.appendChild(el("h3", null, "Chapter " + ch.label));
-        chapters.push({ start: words.length, part: i, heading: part.heading, sub: part.sub, label: ch.label, id: c.id });
-        ch.paras.forEach(function (p) {
-          var para = el("p");
-          p.split(/\s+/).forEach(function (w, k) {
-            if (!w) return;
-            if (k) para.appendChild(document.createTextNode(" "));
-            var sp = el("span", "w", w); sp.dataset.i = words.length;
-            words.push({ text: w, el: sp, para: para });
-            para.appendChild(sp);
-          });
-          c.appendChild(para);
+        if (ch.note) {
+          // a note: its number links back to where it is cited
+          c.id = "note-" + ch.note; c.classList.add("reader-note");
+          var back = el("a", "reader-note-num", ch.note + "."); back.href = "#ref-" + ch.note;
+          back.title = "Back to the text"; c.appendChild(back);
+        }
+        chapters.push({ start: words.length, part: i, heading: part.heading, sub: ch.note ? "Note " + ch.note : part.sub, label: ch.label, id: c.id });
+        ch.paras.forEach(function (p, k) {
+          if (typeof p === "string") c.appendChild(prose(p, "p", k === 0 && ch.note));
+          else if (p.type === "verse") {
+            var v = el("p", "reader-verse");
+            p.lines.forEach(function (line, n) { if (n) v.appendChild(el("br")); addWords(v, line); });
+            c.appendChild(v);
+          } else if (p.type === "table") {
+            // kept exactly as printed; not read aloud
+            var pre = el("pre", "reader-table", p.text); pre.setAttribute("aria-label", "Table"); c.appendChild(pre);
+          }
         });
         sec.appendChild(c);
       });
@@ -100,7 +146,7 @@
     $("r-toc").appendChild(el("h2", null, "Contents"));
     $("r-toc").appendChild(toc);
     if (t.source) {
-      $("r-source").appendChild(document.createTextNode("Text: public-domain translation"));
+      $("r-source").appendChild(document.createTextNode(t.translator ? "Text: public-domain translation" : "Text: public domain"));
       var src = el("a", null, "original source");
       src.href = t.source; src.rel = "noopener";
       $("r-source").appendChild(document.createTextNode(", from the ")); $("r-source").appendChild(src); $("r-source").appendChild(document.createTextNode("."));
