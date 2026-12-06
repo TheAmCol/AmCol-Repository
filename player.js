@@ -24,7 +24,7 @@
     { id: "bf_emma", name: "Emma (British)" }
   ];
 
-  var W, CH, UNITS, unitOf, prefix, textId;
+  var W, CH, SYS_UNITS, AI_UNITS, prefix, textId;
   var pos = 0, playing = false, rate = 1, engine = null, current = null;
   var ui = {}, lastUserScroll = 0, autoScrolling = false;
 
@@ -38,20 +38,32 @@
   }
 
   // ---------- Split the text into short stretches to speak ----------
-  function buildUnits() {
-    UNITS = []; unitOf = new Array(W.length);
+  // maxWords: longest stretch spoken at once. crossParagraphs: let a stretch run on
+  // into the next paragraph (the AI voice is faster with fewer, longer pieces).
+  function buildUnits(maxWords, minWords, crossParagraphs) {
+    var list = [], of = new Array(W.length);
     var chStarts = {}; CH.forEach(function (c) { chStarts[c.start] = true; });
     var start = 0;
     for (var i = 0; i < W.length; i++) {
       var len = i - start + 1;
       var endsSentence = /[.?!;:]['"’”)\]]*$/.test(W[i].text);
-      var nextBreaks = i + 1 >= W.length || W[i + 1].para !== W[i].para || chStarts[i + 1];
-      if (nextBreaks || (endsSentence && len >= 6) || len >= MAX_UNIT) {
-        UNITS.push({ start: start, end: i + 1 });
-        for (var k = start; k <= i; k++) unitOf[k] = UNITS.length - 1;
+      var paraEnds = i + 1 >= W.length || W[i + 1].para !== W[i].para;
+      var chapterEnds = i + 1 >= W.length || chStarts[i + 1];
+      // Look ahead: would the next sentence still fit?
+      var nextLen = 0;
+      for (var j = i + 1; j < W.length && j - i <= maxWords; j++) { nextLen++; if (/[.?!;:]['"’”)\]]*$/.test(W[j].text)) break; }
+      var stop = chapterEnds
+        || (!crossParagraphs && paraEnds)
+        || (endsSentence && len >= minWords && len + nextLen > maxWords)
+        || (endsSentence && !crossParagraphs && len >= minWords)
+        || len >= maxWords;
+      if (stop) {
+        list.push({ start: start, end: i + 1 });
+        for (var k = start; k <= i; k++) of[k] = list.length - 1;
         start = i + 1;
       }
     }
+    return { list: list, of: of };
   }
   function unitText(u, from) {
     var parts = [], offsets = [], n = 0;
@@ -59,7 +71,7 @@
       offsets.push(n);
       // Spoken text drops the section numbers ("1.", "2.") at the start of a paragraph.
       var t = W[i].text;
-      if (i === u.start && /^\d{1,2}\.$/.test(t) && W[i].para !== (W[i - 1] || {}).para) t = "";
+      if (/^\d{1,2}\.$/.test(t) && W[i].para !== (W[i - 1] || {}).para) t = "";
       parts.push(t); n += t.length + 1;
     }
     return { text: parts.join(" ").trim(), offsets: offsets };
@@ -72,7 +84,7 @@
 
   // ---------- Engine 1: the browser's own voices ----------
   function SystemEngine(voice) {
-    this.voice = voice; this.token = 0; this.timer = null;
+    this.voice = voice; this.token = 0; this.timer = null; this.U = SYS_UNITS;
   }
   SystemEngine.prototype.speak = function (u, from, onWord, onEnd) {
     var self = this, token = ++this.token, t = unitText(u, from);
@@ -146,8 +158,7 @@
       worker.onerror = function (e) {
         if (!ready) { kokoroLoading = null; reject(new Error(e.message || "worker failed")); }
       };
-      // The compressed (q8) model keeps the one-time download small and runs on any device.
-      worker.postMessage({ type: "load", url: KOKORO_URL, model: KOKORO_MODEL, dtype: "q8", device: "wasm" });
+      worker.postMessage({ type: "load", url: KOKORO_URL, model: KOKORO_MODEL });
     });
     return kokoroLoading;
   }
@@ -162,32 +173,75 @@
     return new Blob([buf], { type: "audio/wav" });
   }
   function AIEngine(voiceId) {
-    this.voiceId = voiceId; this.cache = {}; this.queue = Promise.resolve(); this.token = 0;
-    this.audio = new Audio(); this.audio.preservesPitch = true; this.raf = 0;
+    this.voiceId = voiceId; this.U = AI_UNITS; this.cache = {}; this.wanted = []; this.busy = null;
+    this.token = 0; this.audio = new Audio(); this.audio.preservesPitch = true; this.raf = 0;
+    this.rtf = null;   // seconds of speech made per second of work (above 1 keeps up at 1x)
   }
-  AIEngine.prototype.render = function (ui_) {
-    var self = this;
-    if (ui_ < 0 || ui_ >= UNITS.length) return null;
-    if (!this.cache[ui_]) {
-      var text = unitText(UNITS[ui_], UNITS[ui_].start).text;
-      // Generate one stretch at a time so the device isn't overloaded.
-      this.cache[ui_] = this.queue = this.queue.then(function () {
-        if (!text) return null;
-        return kokoro.generate(text, { voice: self.voiceId }).then(function (a) { return URL.createObjectURL(toWavBlob(a)); });
-      });
-      this.cache[ui_].catch(function () {});
+  // Ask for a piece; pieces are made one at a time in the background, in the order asked.
+  AIEngine.prototype.want = function (idx) {
+    if (idx < 0 || idx >= this.U.list.length) return null;
+    var c = this.cache[idx];
+    if (!c) {
+      c = this.cache[idx] = {};
+      c.promise = new Promise(function (res, rej) { c.res = res; c.rej = rej; });
+      c.promise.catch(function () {});
+      this.wanted.push(idx); this.pump();
     }
-    return this.cache[ui_];
+    return c.promise;
+  };
+  AIEngine.prototype.pump = function () {
+    if (this.busy != null) return;
+    var idx = this.wanted.shift(); if (idx == null) return;
+    var c = this.cache[idx]; if (!c) return this.pump();
+    var self = this, u = this.U.list[idx], text = unitText(u, u.start).text;
+    if (!text) { c.url = ""; c.dur = 0; c.res(null); return this.pump(); }
+    this.busy = idx;
+    var t0 = performance.now();
+    kokoro.generate(text, { voice: this.voiceId }).then(function (a) {
+      c.dur = a.audio.length / a.sampling_rate;
+      c.url = URL.createObjectURL(toWavBlob(a));
+      var r = c.dur / ((performance.now() - t0) / 1000);
+      self.rtf = self.rtf == null ? r : self.rtf * 0.6 + r * 0.4;
+      c.res(c.url);
+    }, function (err) { c.rej(err); }).then(function () { self.busy = null; self.pump(); });
+  };
+  // Keep about a minute of speech ready ahead of the listener.
+  AIEngine.prototype.fillAhead = function (idx) {
+    var secs = 0;
+    for (var k = idx + 1; k < this.U.list.length && k <= idx + 15; k++) {
+      this.want(k);
+      var c = this.cache[k], u = this.U.list[k];
+      secs += c.dur != null ? c.dur : (u.end - u.start) / WPS;
+      if (secs > 60) break;
+    }
+  };
+  // After a jump, drop pieces that were queued for the old place and not started yet.
+  AIEngine.prototype.refocus = function (idx) {
+    var self = this;
+    this.wanted = this.wanted.filter(function (k) { return k >= idx && k <= idx + 15; });
+    Object.keys(this.cache).forEach(function (k) {
+      k = +k; var c = self.cache[k];
+      if (c.url == null && self.busy !== k && self.wanted.indexOf(k) < 0) { c.rej(new Error("dropped")); delete self.cache[k]; }
+    });
   };
   AIEngine.prototype.speak = function (u, from, onWord, onEnd) {
-    var self = this, token = ++this.token, idx = unitOf[u.start];
+    var self = this, token = ++this.token, idx = this.U.of[u.start];
     var full = unitText(u, u.start);
     this.audio.pause(); cancelAnimationFrame(this.raf);
-    setStatus("Preparing the voice…");
-    this.render(idx).then(function (url) {
+    this.refocus(idx);
+    var waiting = setTimeout(function () {
+      if (token !== self.token) return;
+      var slow = self.rtf != null && self.rtf < rate * 1.05;
+      setStatus(slow
+        ? "Waiting for the voice to catch up. This device makes speech a little slower than it reads; a slower speed or the standard voice will pause less."
+        : "Preparing the voice…");
+    }, 350);
+    var p = this.want(idx);
+    this.fillAhead(idx);
+    p.then(function (url) {
+      clearTimeout(waiting);
       if (token !== self.token) return;
       setStatus("");
-      self.render(idx + 1); self.render(idx + 2);   // get ahead while this one plays (in the background)
       if (!url) { onEnd(); return; }
       var a = self.audio;
       a.src = url; a.playbackRate = rate;
@@ -203,6 +257,7 @@
         self.raf = requestAnimationFrame(tick);
       })();
     }).catch(function (err) {
+      clearTimeout(waiting);
       if (token !== self.token) return;
       setStatus("The natural voice couldn't read this passage.");
       console.error(err); onEnd();
@@ -214,12 +269,12 @@
   // ---------- Playback ----------
   function speakFrom(i) {
     if (!engine) return;
-    var u = UNITS[unitOf[i]];
+    var U = engine.U, u = U.list[U.of[i]];
     engine.speak(u, i, function (w) { if (playing && w !== pos) mark(w); }, function () {
       if (!playing) return;
-      var next = unitOf[u.start] + 1;
-      if (next >= UNITS.length) { pause(); mark(0); return; }
-      mark(UNITS[next].start); speakFrom(UNITS[next].start);
+      var next = U.of[u.start] + 1;
+      if (next >= U.list.length) { pause(); mark(0); return; }
+      mark(U.list[next].start); speakFrom(U.list[next].start);
     });
   }
   function play() {
@@ -421,7 +476,7 @@
     init: function (data) {
       W = data.words; CH = data.chapters; textId = data.id; prefix = "reader:" + textId + ":";
       if (!W.length) return;
-      buildUnits(); buildBar(data.title);
+      SYS_UNITS = buildUnits(32, 6, false); AI_UNITS = buildUnits(48, 10, true); buildBar(data.title);
       rate = parseFloat(store("reader:rate")) || 1; if (SPEEDS.indexOf(rate) < 0) rate = 1; ui.speed.value = String(rate);
       fillVoices();
       if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = fillVoices;
