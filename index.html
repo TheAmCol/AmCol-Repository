@@ -3,52 +3,173 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Realizing Conservatism: essential readings in the American conservative tradition</title>
-  <meta name="description" content="Essential texts, speeches and talks in the American conservative tradition, from the Federalist Papers to today, in the order they appeared.">
+  <title>The American Collar Conservative Compendium</title>
+  <meta name="description" content="Essential readings in the American conservative tradition, from Burke and the Federalist Papers to today.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <a class="skip" href="#list">Skip to the reading list</a>
+<body class="home">
+  <a class="skip" href="#main">Skip to content</a>
 
-  <header class="masthead">
-    <div class="masthead-text">
-      <h1>Realizing Conservatism</h1>
-      <p class="lede">Essential readings in the American conservative tradition, from the founding to this year. Books, essays, speeches and talks, in the order they appeared, each linked to where you can read or watch it.</p>
-    </div>
-    <figure class="plate">
-      <img src="images/chamber.jpg" width="800" height="525"
-           alt="Painting of the House of Representatives in session in 1822: a domed chamber with marble columns, crimson drapery and a great chandelier being lit.">
-      <figcaption>Samuel F. B. Morse, <i>The House of Representatives</i>, 1822</figcaption>
-    </figure>
+  <!-- Marble bust drawings, reused for every contributor. Original sculptures, not likenesses. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="marble" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#FBFBF8"/>
+        <stop offset=".55" stop-color="#E4E3DD"/>
+        <stop offset="1" stop-color="#C9C8C1"/>
+      </linearGradient>
+      <radialGradient id="faceLight" cx=".38" cy=".32" r=".8">
+        <stop offset="0" stop-color="#fff" stop-opacity=".7"/>
+        <stop offset=".6" stop-color="#fff" stop-opacity="0"/>
+        <stop offset="1" stop-color="#8E8C84" stop-opacity=".35"/>
+      </radialGradient>
+      
+      <filter id="soft"><feGaussianBlur stdDeviation="2.2"/></filter>
+
+      <!-- shared head, neck, socle and plinth -->
+      <g id="bust-base">
+        <path d="M70 206 L130 206 L124 215 C140 217 147 222 147 227 L53 227 C53 222 60 217 76 215 Z" fill="url(#marble)"/>
+        <rect x="38" y="227" width="124" height="7" fill="#D8D7D0"/>
+        <rect x="42" y="234" width="116" height="24" fill="url(#marble)"/>
+        <path d="M86 112 L114 112 L117 150 L83 150 Z" fill="url(#marble)"/>
+        <ellipse cx="100" cy="78" rx="35" ry="45" fill="url(#marble)"/>
+        <ellipse cx="65.5" cy="84" rx="5" ry="10" fill="url(#marble)"/>
+        <ellipse cx="134.5" cy="84" rx="5" ry="10" fill="url(#marble)"/>
+      </g>
+      <g id="bust-face">
+        <ellipse cx="100" cy="78" rx="35" ry="45" fill="url(#faceLight)"/>
+        <g filter="url(#soft)" fill="#6F6D66" opacity=".22">
+          <ellipse cx="86" cy="77" rx="8" ry="4.5"/>
+          <ellipse cx="114" cy="77" rx="8" ry="4.5"/>
+          <path d="M100 80 L96 99 L104 99 Z"/>
+          <ellipse cx="100" cy="108" rx="6" ry="1.4"/>
+        </g>
+      </g>
+
+      <!-- 18th century: periwig rolls and a lace jabot -->
+      <symbol id="bust-wig" viewBox="0 0 200 260">
+        <g>
+          <path d="M28 206 C28 172 52 154 82 147 L118 147 C148 154 172 172 172 206 Z" fill="url(#marble)"/>
+          <use href="#bust-base"/>
+          <path d="M64 70 C62 36 82 26 100 26 C120 26 139 36 136 70 C130 52 118 44 100 44 C82 44 70 52 64 70 Z" fill="#EDECE7"/>
+          <g fill="#ECEBE5" stroke="#C2C0B8" stroke-width=".7">
+            <path d="M58 64 q-3 6 0 11 h10 v-11 Z"/><path d="M58 76 q-3 6 0 11 h10 v-11 Z"/>
+            <path d="M142 64 q3 6 0 11 h-10 v-11 Z"/><path d="M142 76 q3 6 0 11 h-10 v-11 Z"/>
+          </g>
+          <path d="M88 146 C92 160 96 176 100 190 C104 176 108 160 112 146 C106 152 94 152 88 146 Z" fill="#F4F3EF" stroke="#C4C2BA" stroke-width=".8"/>
+          <path d="M92 158 Q100 163 108 158 M94 170 Q100 175 106 170" fill="none" stroke="#BDBBB3" stroke-width=".8"/>
+          <path d="M60 170 Q80 160 88 150 M140 170 Q120 160 112 150" fill="none" stroke="#B9B7AF" stroke-width="1"/>
+        </g>
+        <use href="#bust-face"/>
+      </symbol>
+
+      <!-- 19th century: high collar and wrapped stock -->
+      <symbol id="bust-stock" viewBox="0 0 200 260">
+        <g>
+          <path d="M28 206 C28 172 52 154 82 147 L118 147 C148 154 172 172 172 206 Z" fill="url(#marble)"/>
+          <use href="#bust-base"/>
+          <path d="M64 66 C64 36 82 30 100 30 C120 30 137 38 136 66 C128 50 116 46 100 46 C84 46 72 50 64 66 Z" fill="#EDECE7"/>
+          <path d="M80 132 L88 148 L100 140 L112 148 L120 132 L118 152 L100 160 L82 152 Z" fill="#F2F1EC" stroke="#BDBBB3" stroke-width=".8"/>
+          <path d="M84 150 L100 162 L116 150 L116 158 L100 168 L84 158 Z" fill="#E6E5DF" stroke="#BDBBB3" stroke-width=".8"/>
+          <path d="M70 152 L96 206 M130 152 L104 206" stroke="#B9B7AF" stroke-width="1.1" fill="none"/>
+        </g>
+        <use href="#bust-face"/>
+      </symbol>
+
+      <!-- 20th century: lapels and tie -->
+      <symbol id="bust-suit" viewBox="0 0 200 260">
+        <g>
+          <path d="M28 206 C28 172 52 154 82 147 L118 147 C148 154 172 172 172 206 Z" fill="url(#marble)"/>
+          <use href="#bust-base"/>
+          <path d="M65 64 C64 40 80 32 100 32 C121 32 136 40 135 64 C130 52 118 47 100 47 C84 47 72 51 65 64 Z" fill="#EDECE7"/>
+          <path d="M86 144 L100 156 L114 144 L112 150 L100 162 L88 150 Z" fill="#F2F1EC" stroke="#BDBBB3" stroke-width=".8"/>
+          <path d="M97 158 L103 158 L106 196 L100 204 L94 196 Z" fill="#E2E1DA" stroke="#BDBBB3" stroke-width=".8"/>
+          <path d="M84 146 L72 158 L82 168 L76 176 L98 206 M116 146 L128 158 L118 168 L124 176 L102 206" stroke="#B5B3AB" stroke-width="1.1" fill="none"/>
+        </g>
+        <use href="#bust-face"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="sitebar">
+    <a class="wordmark" href="./">AmCol Compendium</a>
+    <nav aria-label="Site">
+      <a href="./" aria-current="page">Home</a>
+      <a href="reading.html">Reading list</a>
+    </nav>
   </header>
 
-  <nav class="sections" aria-label="Sections" id="sections"></nav>
+  <main id="main">
+    <section class="hero">
+      <div class="hero-text">
+        <h1>The American Collar Conservative Compendium</h1>
+        <p class="motto">In pursuit of prudent and universal principle, tempered by an enlightened common sense.</p>
+        <p class="hero-actions">
+          <a class="button" href="reading.html">Open the reading list</a>
+          <a class="textlink" href="#begin">Where to begin</a>
+        </p>
+      </div>
 
-  <div class="controls" role="search">
-    <label class="search">
-      <span class="visually-hidden">Search titles, authors and sources</span>
-      <input id="q" type="search" placeholder="Search titles, authors, sources" autocomplete="off">
-    </label>
-    <div class="kinds" id="kinds" role="group" aria-label="Show only"></div>
-    <label class="toggle">
-      <input id="hideRead" type="checkbox"> Hide what I've read
-    </label>
-    <p class="progress" id="progress" aria-live="polite"></p>
-  </div>
+      <figure class="hero-niche" id="burke">
+        <div class="niche niche-large">
+          <svg class="bust" viewBox="0 0 200 260" role="img" aria-label="Marble bust in eighteenth-century dress, standing for Edmund Burke"><use href="#bust-wig"/></svg>
+        </div>
+        <figcaption>
+          <span class="niche-name">Edmund Burke</span>
+          <span class="niche-dates">1729–1797</span>
+        </figcaption>
+      </figure>
+    </section>
 
-  <main id="list" tabindex="-1">
-    <ol class="timeline" id="timeline"></ol>
-    <p class="empty" id="empty" hidden>No readings match. Clear the search or choose a different filter.</p>
+    <section class="quote-band" aria-label="From Edmund Burke">
+      <blockquote>
+        <p>The individual is foolish; the multitude, for the moment, is foolish, when they act without deliberation; but the species is wise.</p>
+        <footer>Edmund Burke, notes for a speech on reform of the House of Commons, 1782</footer>
+      </blockquote>
+    </section>
+
+    <section class="overview" aria-labelledby="collection-h">
+      <div class="overview-intro">
+        <h2 id="collection-h">The collection</h2>
+        <p id="collection-summary">Readings in the American conservative tradition, gathered in one place and set in the order they appeared.</p>
+        <p>Every entry links to the original publisher or archive, so you read the work in full and in its own words.</p>
+      </div>
+
+      <a class="section-card" href="reading.html">
+        <h3>Realizing Conservatism</h3>
+        <p class="section-card-desc">The founding arguments, their European sources, the postwar revival, and the debates still going on today.</p>
+        <ul class="section-card-sample" id="sample"></ul>
+        <span class="section-card-cta">Browse all <span id="count-inline"></span> readings</span>
+      </a>
+    </section>
+
+    <section class="begin" id="begin" aria-labelledby="begin-h">
+      <h2 id="begin-h">Where to begin</h2>
+      <p class="section-lede">Five readings, in this order, that give a first sense of the whole tradition.</p>
+      <ol class="path" id="path"></ol>
+    </section>
+
+    <section class="eras" aria-labelledby="eras-h">
+      <h2 id="eras-h">Through the years</h2>
+      <ol class="era-list" id="eras"></ol>
+    </section>
+
+    <section class="hall" aria-labelledby="hall-h">
+      <h2 id="hall-h">The contributors</h2>
+      <p class="section-lede">The thinkers and statesmen whose work fills the reading list. Choose one to see their readings.</p>
+      <ul class="busts" id="busts"></ul>
+    </section>
   </main>
 
   <footer class="colophon">
-    <p>Links go to the original publishers and archives. What you've marked as read is saved in this browser only.</p>
+    <p>The American Collar Conservative Compendium. Links go to the original publishers and archives. The busts are original sculptures in period dress, not portraits.</p>
   </footer>
 
   <script src="entries.js"></script>
-  <script src="app.js"></script>
+  <script src="contributors.js"></script>
+  <script src="home.js"></script>
 </body>
 </html>

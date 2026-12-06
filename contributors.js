@@ -1,0 +1,34 @@
+/*
+  THE CONTRIBUTORS
+  ----------------
+  The busts at the bottom of the home page come from this list, in this order.
+
+    name     full name as shown
+    born     year of birth
+    died     year of death (leave out for the living)
+    society  where they lived and worked
+    search   optional: the word used to find their readings (defaults to last name)
+    image    optional: a portrait file in the images folder, e.g. "images/burke.jpg".
+             Leave it out to show the marble bust.
+*/
+
+window.CONTRIBUTORS = [
+  { name: "Edmund Burke",            born: 1729, died: 1797, society: "Ireland and Great Britain" },
+  { name: "James Madison",           born: 1751, died: 1836, society: "Virginia and the early United States" },
+  { name: "Joseph de Maistre",       born: 1753, died: 1821, society: "Savoy, Kingdom of Sardinia", search: "Maistre" },
+  { name: "Alexis de Tocqueville",   born: 1805, died: 1859, society: "France" },
+  { name: "James Fitzjames Stephen", born: 1829, died: 1894, society: "Victorian England" },
+  { name: "Theodore Roosevelt",      born: 1858, died: 1919, society: "United States" },
+  { name: "Irving Babbitt",          born: 1865, died: 1933, society: "United States" },
+  { name: "G. K. Chesterton",        born: 1874, died: 1936, society: "England" },
+  { name: "Eric Voegelin",           born: 1901, died: 1985, society: "Germany, Austria and the United States" },
+  { name: "Michael Oakeshott",       born: 1901, died: 1990, society: "England" },
+  { name: "Barry Goldwater",         born: 1909, died: 1998, society: "United States (Arizona)" },
+  { name: "Frank S. Meyer",          born: 1909, died: 1972, society: "United States" },
+  { name: "Richard M. Weaver",       born: 1910, died: 1963, society: "United States (the South)" },
+  { name: "Ronald Reagan",           born: 1911, died: 2004, society: "United States" },
+  { name: "Robert Nisbet",           born: 1913, died: 1996, society: "United States" },
+  { name: "Peter Viereck",           born: 1916, died: 2006, society: "United States" },
+  { name: "Russell Kirk",            born: 1918, died: 1994, society: "United States (Michigan)" },
+  { name: "Roger Scruton",           born: 1944, died: 2020, society: "England" }
+];

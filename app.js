@@ -112,7 +112,7 @@
 
     shown.forEach(function (e) {
       var li = text("li", "entry");
-      if (e.year !== lastYear) li.classList.add("new-year");
+      if (e.year !== lastYear) { li.classList.add("new-year"); li.id = "y" + e.year; }
       if (state.read[e.id]) li.classList.add("is-read");
       lastYear = e.year;
 
@@ -186,7 +186,15 @@
     }
   });
 
+  var params = new URLSearchParams(window.location.search);
+  if (params.get("q")) { state.q = params.get("q"); el.q.value = state.q; }
+
   renderSections();
   renderKinds();
   renderList();
+
+  if (window.location.hash) {
+    var target = document.getElementById(window.location.hash.slice(1));
+    if (target) target.scrollIntoView();
+  }
 })();
