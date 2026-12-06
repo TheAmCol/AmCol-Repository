@@ -53,9 +53,17 @@ Run this so visitors' browsers fetch the new files instead of reusing old copies
 
 Public-domain texts can be reprinted in full and read on the site (`reader.html?text=<id>`). From a Project Gutenberg plain-text file:
 
-    python3 tools/import_gutenberg.py pg3330.txt texts/analects.js --title "The Analects" --author "Confucius" --translator "James Legge" --source "https://www.gutenberg.org/ebooks/3330"
+    python3 tools/import_gutenberg.py pg3330.txt texts/analects.js --title "The Analects" --author "Confucius" \
+        --translator "James Legge" --source "https://www.gutenberg.org/ebooks/3330" \
+        --language "Classical Chinese" --written "compiled after 479 BC" \
+        --edition "from his *The Chinese Classics*" --cover images/covers/analects.webp --downloads
 
 Then add `onsite: "analects"` to the reading-list entry in `entries.js` (instead of a `url`). Only reprint texts that are in the public domain.
+
+The header above the contents shows the cover, word and chapter counts, reading and listening times, the original language, and buttons to start reading, listen, download, and visit the source. The options after `--source` are all optional; leave any out and that part of the header is skipped.
+
+- **Cover:** `tools/make_cover.py` draws `images/covers/analects.webp` from the portrait, a public-domain painting (`tools/data/met-landscape-49.jpg`, Metropolitan Museum of Art, via the Chinese Landscape Painting Dataset), and a map of the Zhou states (coastline from Natural Earth in `tools/data/china-coast.json`; rivers and capitals hand-placed and approximate). Fonts for it are in `tools/fonts/`.
+- **Downloads:** `python3 tools/build_downloads.py analects` writes `downloads/analects.pdf`, `.epub` and `.txt` from the same text. It needs pandoc for the EPUB. Run it again whenever the text or cover changes.
 
 ## Reading aloud
 

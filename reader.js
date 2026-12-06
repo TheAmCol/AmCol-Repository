@@ -13,6 +13,50 @@
   function missing() { $("r-missing").hidden = false; $("r-toc").hidden = true; }
   function el(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
 
+  // The header above the contents: cover, facts about the text, and ways to read or keep it.
+  var READ_WPM = 238, LISTEN_WPM = 156;   // average silent reading; the read-aloud voice at 1x
+  function hm(min) { min = Math.round(min); var h = Math.floor(min / 60), m = min % 60; return (h ? h + " h " : "") + (m || !h ? m + " min" : "").trim(); }
+  function header(t, nWords, nChapters) {
+    if (t.cover) {
+      $("r-cover-img").src = t.cover + "?v=" + (window.ASSET_VERSION || "");
+      $("r-cover-img").alt = "Cover of " + t.title;
+      $("r-cover").hidden = false; $("r-head").classList.add("has-cover");
+    }
+    if (t.translator) {
+      var n = "Translated" + (t.language ? " from the " + t.language : "") + " by " + t.translator + (t.edition ? ", " + t.edition : "") + ". Public domain.";
+      n.split(/\*([^*]+)\*/).forEach(function (bit, k) { $("r-note").appendChild(k % 2 ? el("i", null, bit) : document.createTextNode(bit)); });
+      $("r-note").hidden = false;
+    }
+    var facts = [
+      nWords.toLocaleString("en-US") + " words",
+      (t.parts.length > 1 ? t.parts.length + " books, " : "") + nChapters + " chapters",
+      "About " + hm(nWords / READ_WPM) + " reading",
+      "About " + hm(nWords / LISTEN_WPM) + " listening"
+    ];
+    if (t.language) facts.push("Original language: " + t.language);
+    facts.forEach(function (f) { $("r-facts").appendChild(el("li", null, f)); });
+
+    var acts = $("r-actions");
+    function btn(label, cls, href, extra) {
+      var a = el("a", "book-btn" + (cls ? " " + cls : ""), label); a.href = href;
+      for (var k in extra || {}) a.setAttribute(k, extra[k]);
+      acts.appendChild(a); return a;
+    }
+    btn("Start reading", "is-primary", "#text").addEventListener("click", function (e) {
+      e.preventDefault(); $("text").scrollIntoView({ behavior: "smooth" }); $("text").focus({ preventScroll: true });
+    });
+    var listen = el("button", "book-btn", "Listen"); listen.type = "button";
+    listen.insertBefore(el("span", "book-btn-icon", "▶"), listen.firstChild);
+    listen.addEventListener("click", function () { if (window.ReaderPlayer) window.ReaderPlayer.listen(); });
+    acts.appendChild(listen);
+    if (t.downloads) {
+      btn("PDF", "", "downloads/" + id + ".pdf", { download: "", title: "Download as a PDF book" });
+      btn("EPUB", "", "downloads/" + id + ".epub", { download: "", title: "Download for e-readers (Kindle, Apple Books, Kobo)" });
+      btn("Text file", "", "downloads/" + id + ".txt", { download: "", title: "Download as plain text" });
+    }
+    if (t.source && /gutenberg\.org/.test(t.source)) btn("Source: Project Gutenberg", "", t.source, { rel: "noopener", target: "_blank", title: "The source of this text" });
+  }
+
   function render(t) {
     document.title = t.title + ": The American Collar Conservative Compendium";
     $("r-title").textContent = t.title;
@@ -20,7 +64,7 @@
     var person = (window.CONTRIBUTORS || []).filter(function (p) { return p.name === t.author; })[0];
     if (person) { var a = el("a", null, t.author); a.href = "person.html?id=" + person.id; by.appendChild(a); }
     else by.appendChild(document.createTextNode(t.author));
-    if (t.translator) by.appendChild(document.createTextNode(", translated by " + t.translator));
+    if (t.written) by.appendChild(document.createTextNode(" · " + t.written));
 
     var toc = el("ol"), text = $("text");
     var words = [], chapters = [];   // for the read-aloud player
@@ -52,6 +96,7 @@
       });
       text.appendChild(sec);
     });
+    header(t, words.length, chapters.length);
     $("r-toc").appendChild(el("h2", null, "Contents"));
     $("r-toc").appendChild(toc);
     if (t.source) {

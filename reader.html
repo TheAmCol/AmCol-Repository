@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=15ea41e2">
+  <link rel="stylesheet" href="styles.css?v=6632bb21">
 </head>
 <body class="reader-page">
   <a class="skip" href="#text">Skip to the text</a>
@@ -22,9 +22,16 @@
   </header>
 
   <main class="reader">
-    <header class="reader-head">
-      <h1 id="r-title"></h1>
-      <p class="reader-by" id="r-by"></p>
+    <header class="reader-head" id="r-head">
+      <figure class="book-cover" id="r-cover" hidden><img id="r-cover-img" alt=""></figure>
+      <div class="book-meta">
+        <p class="book-crumb"><a href="reading.html">Reading list</a> / Full text</p>
+        <h1 id="r-title"></h1>
+        <p class="reader-by" id="r-by"></p>
+        <p class="book-note" id="r-note" hidden></p>
+        <ul class="book-facts" id="r-facts" aria-label="About this text"></ul>
+        <div class="book-actions" id="r-actions"></div>
+      </div>
     </header>
     <nav class="reader-toc" id="r-toc" aria-label="Contents"></nav>
     <article id="text" class="reader-text" tabindex="-1"></article>
@@ -36,8 +43,8 @@
     <p>The American Collar Conservative Compendium. Texts reproduced here are in the public domain.</p>
   </footer>
 
-  <script src="contributors.js?v=9da4fd8d"></script>
-  <script src="player.js?v=c44c8cdd"></script>
-  <script src="reader.js?v=c94f8f23"></script>
+  <script src="contributors.js?v=9bba6b73"></script>
+  <script src="player.js?v=60f2b763"></script>
+  <script src="reader.js?v=781ad2a1"></script>
 </body>
 </html>

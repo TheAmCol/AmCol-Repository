@@ -508,7 +508,7 @@
     document.body.appendChild(bar); document.body.appendChild(tab); document.body.classList.add("has-player");
     setHidden(store("reader:hidden") === "1");
 
-    ui = { bar: bar, track: track, fill: fill, knob: knob, play: playBtn, where: where, time: time, speed: speed, voice: voice, status: status };
+    ui = { setHidden: setHidden, bar: bar, track: track, fill: fill, knob: knob, play: playBtn, where: where, time: time, speed: speed, voice: voice, status: status };
 
     playBtn.addEventListener("click", function () { playing ? pause() : play(); });
     prev.addEventListener("click", function () { var k = chapterIndex(pos); jump(pos - CH[k].start > 12 ? CH[k].start : CH[Math.max(0, k - 1)].start); });
@@ -523,6 +523,8 @@
 
   // ---------- Start ----------
   window.ReaderPlayer = {
+    // "Listen" button in the page header: show the controls and start reading aloud.
+    listen: function () { if (!ui) return; ui.setHidden(false); if (!playing) play(); ui.play.focus({ preventScroll: true }); },
     init: function (data) {
       W = data.words; CH = data.chapters; textId = data.id; prefix = "reader:" + textId + ":";
       if (!W.length) return;
