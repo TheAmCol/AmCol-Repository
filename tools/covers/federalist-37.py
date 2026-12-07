@@ -101,7 +101,7 @@ def make(k):
         x, y = P(*ll); w = d.textlength(t, font=sl)
         d.text((x - w / 2, y - 15), t, font=sl, fill=INK + (175,))
     vf = F("CaslonText-Italic.ttf", 21)
-    x, y = P(-72.72, 44.0); d.text((x - d.textlength("Vt.", font=vf) / 2, y - 9), "Vt.", font=vf, fill=INK + (150,))
+    x, y = P(-72.82, 43.5); d.text((x - d.textlength("Vt.", font=vf) / 2, y - 9), "Vt.", font=vf, fill=INK + (150,))
     m = m.filter(ImageFilter.GaussianBlur(0.5))
     a = np.asarray(m.split()[3]).astype(float)
     yy, xx = np.mgrid[0:H, 0:W]
