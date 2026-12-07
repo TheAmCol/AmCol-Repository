@@ -40,7 +40,7 @@ window.CONTRIBUTORS = [
   { id: "peel",         name: "Sir Robert Peel",             born: 1788, died: 1850, society: "Great Britain",                                  place: "Bury, Lancashire",               lat: 53.593, lon: -2.298 },
   { id: "alaman",       name: "Lucas Alamán",            born: 1792, died: 1853, society: "New Spain and Mexico",                           place: "Guanajuato, New Spain",          lat: 21.019, lon: -101.257, search: "Alamán" },
   { id: "disraeli",    name: "Benjamin Disraeli, Earl of Beaconsfield",       born: 1804, died: 1881, society: "Great Britain",                           place: "Bloomsbury, London",                  lat: 51.522, lon: -0.122, search: "Disraeli" },
-  { id: "tocqueville", name: "Alexis de Tocqueville",   born: 1805, died: 1859, society: "France",                                  place: "Paris, France",                       lat: 48.857, lon: 2.352 },
+  { id: "tocqueville", name: "Count Alexis de Tocqueville",   born: 1805, died: 1859, society: "France",                                  place: "Paris, France",                       lat: 48.857, lon: 2.352 },
   { id: "bismarck",     name: "Prince Otto von Bismarck",       born: 1815, died: 1898, society: "Prussia and the German Empire",                  place: "Schönhausen, Prussia",           lat: 52.582, lon: 12.039 },
   { id: "dostoevsky",   name: "Fyodor Dostoevsky",       born: 1821, died: 1881, society: "Russian Empire",                                 place: "Moscow, Russia",                 lat: 55.756, lon: 37.617 },
   { id: "stephen",     name: "Sir James Fitzjames Stephen", born: 1829, died: 1894, society: "Victorian England",                       place: "Kensington, London",                  lat: 51.499, lon: -0.193 },
