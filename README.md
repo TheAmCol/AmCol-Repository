@@ -88,7 +88,11 @@ The continents are Europe, North America, South & Central America, Africa, Asia 
     node tools/continent_shapes.mjs <path to node_modules with d3-geo, topojson-client and world-atlas> /tmp/continents.json
     python3 tools/make_continent_maps.py /tmp/continents.json
 
-This writes `images/continents/<continent>.webp`. To add a continent, add it to `CONTINENTS` in `continent_shapes.mjs` and to `schools.js`.
+The Schools page opens with a globe (`schools-view.js`, drawn with d3-geo, kept in `vendor/` with its licence). Click or choose a continent and its schools open beside it; below, every school is listed in one row of continent columns. The globe's shapes are in `globe-data.js`: Natural Earth countries (world-atlas 110m) joined into the site's six continents by their region in the world-countries package (Mexico, Central America and the Caribbean go with South America, to match the schools). To rebuild it, from a folder with `npm install world-atlas@2 topojson-client@3 world-countries@5`:
+
+    node tools/globe_data.mjs <that folder>/node_modules globe-data.js
+
+The engraved continent maps are no longer shown on the Schools page. This writes `images/continents/<continent>.webp`. To add a continent, add it to `CONTINENTS` in `continent_shapes.mjs` and to `schools.js`.
 
 Short single essays (such as Federalist Nos. 37 and 51) use `tools/import_essay.py` with a settings file in `tools/sources/`. Corrections to the source text are listed there as `[wrong, right]` pairs, each of which must match exactly once:
 
