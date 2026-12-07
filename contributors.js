@@ -62,11 +62,14 @@ window.CONTRIBUTORS = [
   { id: "nisbet",      name: "Robert Nisbet",           born: 1913, died: 1996, society: "United States",                           place: "Los Angeles, California",             lat: 34.052, lon: -118.244 },
   { id: "viereck",     name: "Peter Viereck",           born: 1916, died: 2006, society: "United States",                           place: "New York City",                       lat: 40.739, lon: -73.990 },
   { id: "kirk",        name: "Russell Kirk",            born: 1918, died: 1994, society: "United States (Michigan)",                place: "Plymouth, Michigan",                  lat: 42.371, lon: -83.470 },
+  { id: "schlafly",     name: "Phyllis Schlafly",        born: 1924, died: 2016, society: "United States",                                  place: "St. Louis, Missouri",            lat: 38.627, lon: -90.199 },
+  { id: "thatcher",     name: "Margaret Thatcher",       born: 1925, died: 2013, society: "United Kingdom",                                 place: "Grantham, Lincolnshire",         lat: 52.912, lon: -0.642 },
   { id: "kirkpatrick",  name: "Jeane Kirkpatrick",       born: 1926, died: 2006, society: "United States",                                  place: "Duncan, Oklahoma",               lat: 34.502, lon: -97.958 },
   { id: "moynihan",     name: "Daniel Patrick Moynihan", born: 1927, died: 2003, society: "United States",                                  place: "Tulsa, Oklahoma",                lat: 36.154, lon: -95.993 },
   { id: "buckley",     name: "William F. Buckley Jr.",  born: 1925, died: 2008, society: "United States (New York and Connecticut)", place: "New York City",                     lat: 40.739, lon: -73.990, search: "Buckley" },
   { id: "lee-kuan-yew", name: "Lee Kuan Yew",            born: 1923, died: 2015, society: "Singapore",                                      place: "Singapore, Straits Settlements", lat: 1.290, lon: 103.852, search: "Lee Kuan Yew" },
   { id: "mcdonald",    name: "Forrest McDonald",        born: 1927, died: 2016, society: "United States (Texas and Alabama)",       place: "Orange, Texas",                       lat: 30.093, lon: -93.736 },
+  { id: "oconnor",      name: "Sandra Day O’Connor",   born: 1930, died: 2023, society: "United States",                                  place: "El Paso, Texas",                 lat: 31.759, lon: -106.487, search: "O'Connor" },
   { id: "sowell",       name: "Thomas Sowell",           born: 1930,             society: "United States",                                  place: "Gastonia, North Carolina",       lat: 35.262, lon: -81.187, search: "Sowell" },
   { id: "bradford",    name: "M. E. Bradford",          born: 1934, died: 1993, society: "United States (Texas)",                   place: "Fort Worth, Texas",                   lat: 32.755, lon: -97.331 },
   { id: "scalia",       name: "Antonin Scalia",          born: 1936, died: 2016, society: "United States",                                  place: "Trenton, New Jersey",            lat: 40.217, lon: -74.743 },
@@ -82,7 +85,7 @@ window.CONTRIBUTORS.sort(function (a, b) { return a.born - b.born; });
 
 // Every portrait lives at images/painted/<id>.webp. ASSET_VERSION is set by tools/stamp_versions.py
 // so browsers fetch new portraits after an update instead of reusing old copies.
-window.ASSET_VERSION = "31f0a644";
+window.ASSET_VERSION = "b2b677c8";
 window.CONTRIBUTORS.forEach(function (p) { if (!p.image) p.image = "images/painted/" + p.id + ".webp?v=" + window.ASSET_VERSION; });
 
 // Life dates as shown on the site: "1729–1797", "1938–", "106–43 BC", "c. 470–399 BC"

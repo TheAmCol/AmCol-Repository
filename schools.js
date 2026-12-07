@@ -32,7 +32,7 @@ window.SCHOOLS = [
         members: ["maistre", "dostoevsky", "chesterton", "eliot", "lewis"] },
       { id: "statesmen-europe", name: "Prudent Statesmen",
         about: "Statesmen who governed with practical wisdom and restraint.",
-        members: ["cato-elder", "cicero", "cato-younger", "peel", "disraeli", "bismarck", "powell"] },
+        members: ["cato-elder", "cicero", "cato-younger", "peel", "disraeli", "bismarck", "powell", "thatcher"] },
       { id: "literary-europe", name: "Literary",
         about: "Novelists, poets and essayists who carried the conservative imagination.",
         members: ["dostoevsky", "chesterton", "eliot", "lewis", "junger"] },
@@ -67,7 +67,7 @@ window.SCHOOLS = [
         members: ["babbitt", "eliot"] },
       { id: "christian-america", name: "Christian",
         about: "Thinkers for whom the defense of order rests on Christian faith.",
-        members: ["kirk"] },
+        members: ["kirk", "schlafly"] },
       { id: "statesmen-america", name: "Prudent Statesmen",
         about: "Statesmen who governed with practical wisdom and restraint.",
         members: ["madison", "hamilton", "roosevelt", "taft", "goldwater", "reagan"] },
@@ -76,7 +76,7 @@ window.SCHOOLS = [
         members: ["santayana", "frost"] },
       { id: "legal-america", name: "Legal",
         about: "Framers, judges and legal thinkers.",
-        members: ["madison", "hamilton", "scalia", "clarence-thomas"] }
+        members: ["madison", "hamilton", "oconnor", "scalia", "clarence-thomas"] }
     ]
   },
   {
