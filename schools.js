@@ -59,6 +59,9 @@ window.SCHOOLS = [
       { id: "paleoconservative", name: "Paleoconservative",
         about: "Defenders of nation, region and inherited culture, wary of foreign intervention and critical of neoconservatism.",
         members: ["taft", "mcdonald", "bradford", "buchanan", "francis", "weaver"] },
+      { id: "populist-conservative", name: "Populist Conservative",
+        about: "Conservatives who speak for the ordinary citizen, the farmer, the worker and the small town against concentrated wealth, distant elites and cosmopolitan fashion.",
+        members: ["roosevelt", "cather", "buchanan", "charlie-kirk"] },
       { id: "neoconservative", name: "Neoconservative",
         about: "Former liberals and leftists who turned to conservatism from the 1960s on.",
         members: ["kristol", "kirkpatrick", "moynihan"] },
@@ -70,13 +73,13 @@ window.SCHOOLS = [
         members: ["babbitt", "eliot"] },
       { id: "christian-america", name: "Christian",
         about: "Thinkers for whom the defense of order rests on Christian faith.",
-        members: ["kirk", "schlafly", "cassius-clay", "buckley"] },
+        members: ["kirk", "schlafly", "cassius-clay", "buckley", "charlie-kirk"] },
       { id: "statesmen-america", name: "Prudent Statesman",
         about: "Statesmen who governed with practical wisdom and restraint.",
         members: ["madison", "hamilton", "roosevelt", "taft", "cassius-clay", "macdonald", "coolidge", "goldwater", "reagan", "gingrich", "kirkpatrick", "moynihan"] },
       { id: "literary-america", name: "Literary",
         about: "Poets, novelists and essayists who carried the conservative imagination.",
-        members: ["santayana", "frost", "viereck", "kirk"] },
+        members: ["santayana", "cather", "frost", "viereck", "kirk"] },
       { id: "legal-america", name: "Legal",
         about: "Framers, judges and legal thinkers.",
         members: ["madison", "hamilton", "oconnor", "scalia", "clarence-thomas"] }
@@ -133,7 +136,11 @@ window.SCHOOLS = [
   },
   {
     continent: "Oceania", map: "images/continents/oceania.webp",
-    schools: []
+    schools: [
+      { id: "burkean-oceania", name: "Burkean",
+        about: "Defenders of inherited institutions and of a confident national history against radical revision.",
+        members: ["blainey"] }
+    ]
   }
 ];
 

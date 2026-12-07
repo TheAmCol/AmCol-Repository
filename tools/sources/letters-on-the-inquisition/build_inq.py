@@ -156,6 +156,20 @@ for i, n in enumerate(notes, 1):
     s = SEP.join(tidyq(x) for x in s.split(SEP))
     n['paras'] = s.split(SEP)
 
+# ---------- 3b. pages 2-3, transcribed by hand ----------
+for i, blk in enumerate(blocks):
+    if blk['type'] == 'para' and (" " + C.GAP_BEFORE) in blk['text']:
+        head, tail = blk['text'].split(" " + C.GAP_BEFORE, 1)
+        blk['text'] = head
+        new = [{'type': 'para', 'text': t, 'page': '2'} for t in C.GAP_TEXT]
+        new[-1]['text'] += " " + C.GAP_BEFORE + tail
+        blocks[i + 1:i + 1] = new
+        break
+else:
+    sys.exit("gap not found")
+for n, paras in sorted(C.GAP_NOTES.items()):
+    notes.insert(n - 1, {'page': '2', 'paras': paras})
+
 # ---------- 4. footnote markers ----------
 text = SEP.join(b['text'] if b['type'] != 'verse' else '\u0002'.join(b['lines']) for b in blocks)
 for n, anchor in enumerate(C.ANCHORS, 1):
@@ -203,9 +217,6 @@ for b in blocks:
         if m:
             cur["chapters"][0]["paras"].append("Monsieur le Comte,")
             t = m.group(2)
-        if C.GAP_BEFORE in t:
-            head, tail = t.split(" " + C.GAP_BEFORE, 1)
-            cur["chapters"][0]["paras"] += [head, C.GAP_NOTE]; t = ". . . " + C.GAP_BEFORE + tail
         cur["chapters"][0]["paras"].append(t)
 for pt in parts:
     pt["chapters"][0]["paras"] = [p for p in pt["chapters"][0]["paras"] if not isinstance(p, str) or p.strip()]

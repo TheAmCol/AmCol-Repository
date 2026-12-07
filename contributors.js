@@ -87,6 +87,9 @@ window.CONTRIBUTORS = [
   { id: "xiao-gongqin", name: "Xiao Gongqin",            born: 1945,             society: "China (Shanghai)",                               place: "Xi'an, Shaanxi",                 lat: 34.341, lon: 108.940 },
   { id: "francis",     name: "Samuel T. Francis",       born: 1947, died: 2005, society: "United States",                           place: "Chattanooga, Tennessee",              lat: 35.046, lon: -85.309 },
   { id: "clarence-thomas", name: "Clarence Thomas",      born: 1948,             society: "United States",                                  place: "Pin Point, Georgia",             lat: 31.987, lon: -81.071, search: "Clarence Thomas" },
+  { id: "cather",      name: "Willa Cather",            born: 1873, died: 1947, society: "United States (Nebraska and New York)",   place: "Back Creek Valley (now Gore), Virginia", lat: 39.268, lon: -78.324 },
+  { id: "blainey",     name: "Geoffrey Blainey",        born: 1930,             society: "Australia",                               place: "Melbourne, Victoria",                 lat: -37.814, lon: 144.963 },
+  { id: "charlie-kirk", name: "Charlie Kirk",           born: 1993, died: 2025, society: "United States",                           place: "Arlington Heights, Illinois",         lat: 42.088, lon: -87.980, search: "Charlie Kirk", short: "Kirk" },
 ];
 
 // Keep everyone in order of birth (people born the same year keep the order above).
@@ -95,7 +98,7 @@ window.CONTRIBUTORS.sort(function (a, b) { return (a.born == null ? Infinity : a
 
 // Every portrait lives at images/painted/<id>.webp. ASSET_VERSION is set by tools/stamp_versions.py
 // so browsers fetch new portraits after an update instead of reusing old copies.
-window.ASSET_VERSION = "4790df69";
+window.ASSET_VERSION = "c75d769c";
 window.CONTRIBUTORS.forEach(function (p) { if (!p.image) p.image = "images/painted/" + p.id + ".webp?v=" + window.ASSET_VERSION; });
 
 // Life dates as shown on the site: "1729–1797", "1938–", "106–43 BC", "c. 470–399 BC"

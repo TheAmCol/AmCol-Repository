@@ -13,8 +13,8 @@ META = {
                  "English version, which sets the work out as five letters (the French has six) and renders it freely; "
                  "the Preface and the Notes and Illustrations after each letter are Fletcher's own. Scanning errors have "
                  "been corrected against the page images. Italics are not reproduced, and the old spaces before "
-                 "semicolons, colons and question marks are closed up. Pages 2 and 3 are missing from the scan; the gap "
-                 "is marked where it falls."),
+                 "semicolons, colons and question marks are closed up. Pages 2 and 3, missing from the scan, were "
+                 "transcribed from page images of the same edition."),
     "source": "https://archive.org/details/lettersonspanis00maisuoft",
     "sourceName": "Internet Archive",
     "cover": "images/covers/letters-on-the-inquisition.webp",
@@ -26,6 +26,7 @@ KEEP = {'garnier', 'huc', 'ils', 'pape', 'philosophie', 'quo', 'ses', 'foi', 'sl
 # where each footnote is cited, in order
 ANCHORS = [
     "satisfy nobody but themselves.",
+    "in the year 1184:",
     "APOSTATE heretic;",
     "pretended CONFESSANT;",
     "Majesty’s Attorney-General.",
@@ -168,7 +169,51 @@ NOTES = {
     17: [("we are dividecd,", "we are divided,"), ("shall humblicr minds", "shall humbler minds")],
 }
 
-# Pages 2 and 3 of the 1838 edition are missing from the scan this text is made from.
+# Pages 2 and 3 of the 1838 edition are missing from the Internet Archive scan. They were transcribed by hand
+# from page images of the same edition; the last paragraph runs on into page 4.
 GAP_BEFORE = "and barbarity, should triumph"
-GAP_NOTE = ("[Pages 2 and 3 of the 1838 edition are missing from the scan this text was made from; "
-            "the First Letter resumes on page 4, in the middle of a sentence.]")
+GAP_TEXT = [
+    "Certain modern unbelievers, the echoes of Protestant ignorance, and, illiberality, (A) have contended, that "
+    "St. Dominic was the author, and founder, of the Inquisition: and for this reason, they have not failed declaiming "
+    "against him with all the fury of their indignation. Now, the fact is, that St. Dominic, neither ever exercised any "
+    "act of an Inquisitor; nor had he any thing to do with the Inquisition. The origin of the Inquisition is dated from "
+    "the Council of Verona, in the year 1184: and the superintendence of it was confided to the order of the "
+    "Dominicans, only in the year 1233, that is, at least twelve years after the death of St. Dominic.",
+    "In the twelfth century, the heresy of the Manicheans, who, in our times, are better known under the name of "
+    "Albigenses, appeared to threaten both the peace of the church, and the stability of the state. For the security, "
+    "therefore, of both, it was deemed necessary to send among them certain ecclesiastical commissioners, to inquire "
+    "after the guilty. These commissioners called themselves Inquisitors: and their institution was approved by "
+    "Innocent the Third, in the year 1204. At first, the Dominicans acted, as delegates from the Pope, and his Legates. "
+    "As the Inquisition was then but an appendage to their Preaching, they derived from this,—their principal "
+    "function,—the name of the Preaching Friars, a name, which they have always retained. Like all institutions, which "
+    "are destined to produce any great effects, the Inquisition was, by no means, in its commencement, the powerful "
+    "instrument, which, subsequently, it became. These kinds of institutions, all of them, grow, and establish "
+    "themselves, one knows not how. Called in, and introduced by circumstances, opinion, in the first instance, "
+    "approves of them. Ere long, authority, sensible of the advantages, it may derive from them, sanctions them; and "
+    "models them into form, and order. For these reasons, it is not an easy matter to assign the precisely fixed epoch "
+    "of the Inquisition, which, from feeble beginnings, advanced gradually towards its full dimensions,—which is the "
+    "case with every thing, that is destined to last. However, this is what may with confidence be asserted,—that the "
+    "Inquisition, properly so called, with all its attributes, and in its real character,—was never legally "
+    "established before the year 1233, in virtue of the Bull,—“Ille humani generis,” of Gregory the Ninth, addressed, "
+    "April the 24th, to the Provincial of Toulouse. While, moreover, it is equally incontestable, that the first "
+    "Inquisitors opposed no other arms to the growing heresy, save those of prayer, patience, and instruction. (B)",
+    "Allow me, Sir, to make here just one passing observation;—It is this, that it is always wrong, and injudicious, "
+    "to confound the character,—or if I may so express it,—the primitive, spirit, of any institution, with the "
+    "changes, and variations, which circumstances, and the wants, and passions, of men, compel it to undergo, in the "
+    "process of time. Of its own nature, the Inquisition is a good, mild, and conservative, tribunal. Such, in fact, "
+    "is the universal, the unvarying, and the indelible, character of every ecclesiastical institution. Such, as you "
+    "cannot but have observed, is the case at Rome: and such, also, you will equally find, is the case, wherever the "
+    "church commands. But, should the civil power, adopting this institution, think proper for its own security to "
+    "render it more severe, the Church then, in this case, is no longer responsible for it.",
+    "Towards the end of the fifteenth century, the prevalence, and power, of the Jews were so great in Spain; and "
+    "Judaism had, every where, spread, and fixed, its roots so deeply, as absolutely to threaten the destruction, both "
+    "of the national religion, and of the national prosperity. “The riches of the Jews,” say the annals of that "
+    "period, “their influence, their alliances with the most illustrious families of the monarchy, were "
+    "circumstances, which rendered them infinitely formidable. They really formed a nation within a nation.”",
+    "In addition to these dangers, resulting from the power, and influence, of the Jews, there came in, also, to "
+    "augment them,—and to augment them frightfully,—the growth, and propagation, of Mahomitanism. The tree, in Spain, "
+    "had been shivered and blown down; but its roots still lived. The question, therefore, was, to ascertain, whether "
+    "there should still exist such a thing as a Spanish nation; or whether Judaism, and Islamism, should possess, and "
+    "divide between themselves, its rich, and beautiful, provinces,—that is, whether superstition, despotism,",
+]
+GAP_NOTES = {2: ["Fleuri. Hist. Eccles. L. lxxiii. No. liv."]}   # new note 2, cited on page 2
