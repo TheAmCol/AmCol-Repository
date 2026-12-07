@@ -39,7 +39,7 @@
       else {
         var ul = el("ul", "school-members");
         s.members.map(function (id) { return byId[id]; }).filter(Boolean)
-          .sort(function (a, b) { return a.born - b.born; })
+          .sort(function (a, b) { return (a.born == null ? Infinity : a.born) - (b.born == null ? Infinity : b.born); })
           .forEach(function (p) {
             var li = el("li"), a = el("a", null, p.name);
             a.href = "person.html?id=" + encodeURIComponent(p.id);

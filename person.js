@@ -24,6 +24,7 @@
   $("p-name").textContent = p.name;
   $("p-life").textContent = window.lifeSpan(p);
   $("p-place").textContent = p.place;
+  if (p.placeLabel) $("p-place-label").textContent = p.placeLabel;
   $("p-society").textContent = p.society;
   // Schools of thought, grouped by continent, each linking to its place on the Contributors page
   var mine = window.schoolsOf ? window.schoolsOf(p.id) : [];

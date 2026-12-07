@@ -133,7 +133,11 @@ window.SCHOOLS = [
   },
   {
     continent: "Oceania", map: "images/continents/oceania.webp",
-    schools: []
+    schools: [
+      { id: "traditionalist-oceania", name: "Traditionalist",
+        about: "Australian traditionalists and paleoconservatives, who look to the British, American and Christian conservative traditions.",
+        members: ["torrisi"] }
+    ]
   }
 ];
 

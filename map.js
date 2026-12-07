@@ -16,6 +16,12 @@
     return [M.translate[0] + x * M.scale, M.translate[1] - y * M.scale];
   }
 
+  // "Born in", or "Grew up in" when everyone at the place is marked that way
+  function placeWord(pl) {
+    var label = pl.people.length && pl.people.every(function (p) { return p.placeLabel; }) ? pl.people[0].placeLabel : "Born";
+    return label + " in";
+  }
+
   function el(name, attrs, parent) {
     var n = document.createElementNS(NS, name);
     for (var k in attrs) n.setAttribute(k, attrs[k]);
@@ -141,7 +147,7 @@
         transform: "translate(" + c.xy[0] + " " + c.xy[1] + ") scale(" + s + ")",
         tabindex: "0",
         role: "button",
-        "aria-label": (c.places.length > 1 ? "Several birthplaces: " : "Born in " + c.places[0].name + ": ") + names.join(", ")
+        "aria-label": (c.places.length > 1 ? "Several birthplaces: " : placeWord(c.places[0]) + " " + c.places[0].name + ": ") + names.join(", ")
       }, pinLayer);
       el("ellipse", { cx: 0, cy: 0, rx: 5, ry: 2, "class": "pin-shadow" }, g);
       el("path", { d: "M0 0 C-2 -7 -9 -11 -9 -18 A9 9 0 1 1 9 -18 C9 -11 2 -7 0 0 Z", "class": "pin-body" }, g);
@@ -189,7 +195,7 @@
     var c = g._cluster;
     card.innerHTML = "";
     var multiPlace = c.places.length > 1;
-    card.appendChild(html("p", "card-place", multiPlace ? c.places.length + " birthplaces close together" : "Born in " + c.places[0].name));
+    card.appendChild(html("p", "card-place", multiPlace ? c.places.length + " birthplaces close together" : placeWord(c.places[0]) + " " + c.places[0].name));
     var list = html("div", "card-list");
     c.places.forEach(function (pl) { pl.people.forEach(function (p) { list.appendChild(personRow(p, multiPlace)); }); });
     card.appendChild(list);

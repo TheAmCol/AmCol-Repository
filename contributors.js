@@ -6,13 +6,14 @@
 
     id       short name used in links, e.g. person.html?id=burke
     name     full name as shown
-    born     year of birth (negative for BC, e.g. -106 for 106 BC)
+    born     year of birth (negative for BC, e.g. -106 for 106 BC; leave out if not published, and they sort last)
     died     year of death (leave out for the living)
     approx   true when the dates are approximate (shown as "c.")
     society  where they lived and worked
     place    birthplace as shown on their page and the map
     lat/lon  birthplace coordinates for the map pin
     search   optional: the word used to find their readings (defaults to last name)
+    placeLabel optional: replaces "Born" when the place is where they grew up, not their birthplace
     short    optional: the name used in sentences on their page (defaults to the search word)
     image    the painted portrait in images/painted/ (see the README)
 */
@@ -30,74 +31,77 @@ window.CONTRIBUTORS = [
   { id: "macdonald",   name: "Sir John A. Macdonald",   born: 1815, died: 1891, society: "Upper Canada and the Dominion of Canada", place: "Glasgow, Scotland",                   lat: 55.861, lon: -4.251 },
   { id: "coolidge",    name: "Calvin Coolidge",         born: 1872, died: 1933, society: "United States (Vermont and Massachusetts)", place: "Plymouth Notch, Vermont",            lat: 43.535, lon: -72.739 },
   { id: "carlyle",     name: "Thomas Carlyle",          born: 1795, died: 1881, society: "Scotland and Victorian Britain",          place: "Ecclefechan, Dumfriesshire, Scotland", lat: 55.059, lon: -3.266 },
-  { id: "newman",      name: "John Henry Newman",       born: 1801, died: 1890, society: "England (Oxford and Birmingham)",         place: "City of London, England",             lat: 51.515, lon: -0.085 },
-  { id: "kuehnelt-leddihn", name: "Erik von Kuehnelt-Leddihn", born: 1909, died: 1999, society: "Austria and the United States",    place: "Tobelbad, Styria, Austria",           lat: 46.996, lon: 15.330, search: "Kuehnelt-Leddihn" },
-  { id: "gingrich",    name: "Newt Gingrich",           born: 1943,             society: "United States",                                  place: "Harrisburg, Pennsylvania",       lat: 40.264, lon: -76.884 },
+  { id: "newman",      name: "Saint John Henry Newman",       born: 1801, died: 1890, society: "England (Oxford and Birmingham)",         place: "City of London, England",             lat: 51.515, lon: -0.085 },
+  { id: "kuehnelt-leddihn", name: "Dr. Erik von Kuehnelt-Leddihn", born: 1909, died: 1999, society: "Austria and the United States",    place: "Tobelbad, Styria, Austria",           lat: 46.996, lon: 15.330, search: "Kuehnelt-Leddihn" },
+  { id: "gingrich",    name: "Dr. Newt Gingrich",           born: 1943,             society: "United States",                                  place: "Harrisburg, Pennsylvania",       lat: 40.264, lon: -76.884 },
   { id: "madison",     name: "James Madison",           born: 1751, died: 1836, society: "Virginia and the early United States",    place: "Port Conway, Virginia",               lat: 38.180, lon: -77.180 },
   { id: "hamilton",    name: "Alexander Hamilton",      born: 1755, died: 1804, approx: true, society: "British West Indies and the early United States", place: "Charlestown, Nevis",       lat: 17.138, lon: -62.624 },
-  { id: "maistre",     name: "Joseph de Maistre",       born: 1753, died: 1821, society: "Savoy, Kingdom of Sardinia",              place: "Chambéry, Savoy",                     lat: 45.564, lon: 5.917, search: "Maistre" },
-  { id: "peel",         name: "Robert Peel",             born: 1788, died: 1850, society: "Great Britain",                                  place: "Bury, Lancashire",               lat: 53.593, lon: -2.298 },
+  { id: "maistre",     name: "Count Joseph de Maistre",       born: 1753, died: 1821, society: "Savoy, Kingdom of Sardinia",              place: "Chambéry, Savoy",                     lat: 45.564, lon: 5.917, search: "Maistre" },
+  { id: "peel",         name: "Sir Robert Peel",             born: 1788, died: 1850, society: "Great Britain",                                  place: "Bury, Lancashire",               lat: 53.593, lon: -2.298 },
   { id: "alaman",       name: "Lucas Alamán",            born: 1792, died: 1853, society: "New Spain and Mexico",                           place: "Guanajuato, New Spain",          lat: 21.019, lon: -101.257, search: "Alamán" },
-  { id: "disraeli",    name: "Benjamin Disraeli",       born: 1804, died: 1881, society: "Great Britain",                           place: "Bloomsbury, London",                  lat: 51.522, lon: -0.122 },
+  { id: "disraeli",    name: "Benjamin Disraeli, Earl of Beaconsfield",       born: 1804, died: 1881, society: "Great Britain",                           place: "Bloomsbury, London",                  lat: 51.522, lon: -0.122, search: "Disraeli" },
   { id: "tocqueville", name: "Alexis de Tocqueville",   born: 1805, died: 1859, society: "France",                                  place: "Paris, France",                       lat: 48.857, lon: 2.352 },
-  { id: "bismarck",     name: "Otto von Bismarck",       born: 1815, died: 1898, society: "Prussia and the German Empire",                  place: "Schönhausen, Prussia",           lat: 52.582, lon: 12.039 },
+  { id: "bismarck",     name: "Prince Otto von Bismarck",       born: 1815, died: 1898, society: "Prussia and the German Empire",                  place: "Schönhausen, Prussia",           lat: 52.582, lon: 12.039 },
   { id: "dostoevsky",   name: "Fyodor Dostoevsky",       born: 1821, died: 1881, society: "Russian Empire",                                 place: "Moscow, Russia",                 lat: 55.756, lon: 37.617 },
-  { id: "stephen",     name: "James Fitzjames Stephen", born: 1829, died: 1894, society: "Victorian England",                       place: "Kensington, London",                  lat: 51.499, lon: -0.193 },
+  { id: "stephen",     name: "Sir James Fitzjames Stephen", born: 1829, died: 1894, society: "Victorian England",                       place: "Kensington, London",                  lat: 51.499, lon: -0.193 },
   { id: "roosevelt",   name: "Theodore Roosevelt",      born: 1858, died: 1919, society: "United States",                           place: "New York City",                       lat: 40.739, lon: -73.990 },
-  { id: "santayana",   name: "George Santayana",        born: 1863, died: 1952, society: "Spain, the United States and Italy",      place: "Madrid, Spain",                       lat: 40.417, lon: -3.704 },
+  { id: "santayana",   name: "Dr. George Santayana",        born: 1863, died: 1952, society: "Spain, the United States and Italy",      place: "Madrid, Spain",                       lat: 40.417, lon: -3.704 },
   { id: "babbitt",     name: "Irving Babbitt",          born: 1865, died: 1933, society: "United States",                           place: "Dayton, Ohio",                        lat: 39.759, lon: -84.192 },
   { id: "liang-qichao", name: "Liang Qichao",            born: 1873, died: 1929, society: "Qing China, Japan and the Republic of China",    place: "Xinhui, Guangdong",              lat: 22.459, lon: 113.032 },
   { id: "frost",       name: "Robert Frost",            born: 1874, died: 1963, society: "United States (New England)",             place: "San Francisco, California",           lat: 37.775, lon: -122.419 },
   { id: "chesterton",  name: "G. K. Chesterton",        born: 1874, died: 1936, society: "England",                                 place: "Kensington, London",                  lat: 51.499, lon: -0.193 },
   { id: "chiang-kai-shek", name: "Chiang Kai-shek",      born: 1887, died: 1975, society: "Republic of China, on the mainland and in Taiwan", place: "Xikou, Fenghua, Zhejiang",  lat: 29.663, lon: 121.237, search: "Chiang" },
-  { id: "schmitt",      name: "Carl Schmitt",            born: 1888, died: 1985, society: "Germany",                                        place: "Plettenberg, Westphalia",        lat: 51.210, lon: 7.872 },
+  { id: "schmitt",      name: "Dr. Carl Schmitt",            born: 1888, died: 1985, society: "Germany",                                        place: "Plettenberg, Westphalia",        lat: 51.210, lon: 7.872 },
   { id: "eliot",       name: "T. S. Eliot",             born: 1888, died: 1965, society: "United States and England",              place: "St. Louis, Missouri",                 lat: 38.627, lon: -90.199 },
   { id: "taft",        name: "Robert A. Taft",          born: 1889, died: 1953, society: "United States (Ohio)",                    place: "Cincinnati, Ohio",                    lat: 39.103, lon: -84.512 },
   { id: "chen-yinke",   name: "Chen Yinke",              born: 1890, died: 1969, society: "China",                                          place: "Changsha, Hunan",                lat: 28.228, lon: 112.939 },
   { id: "junger",       name: "Ernst Jünger",            born: 1895, died: 1998, society: "Germany",                                        place: "Heidelberg, Baden",              lat: 49.398, lon: 8.672, search: "Jünger" },
   { id: "lewis",       name: "C. S. Lewis",             born: 1898, died: 1963, society: "Ireland and England",                     place: "Belfast, Ireland (now Northern Ireland)", lat: 54.597, lon: -5.930 },
-  { id: "strauss",      name: "Leo Strauss",             born: 1899, died: 1973, society: "Germany and the United States",                  place: "Kirchhain, Hesse, Germany",      lat: 50.817, lon: 8.927 },
-  { id: "voegelin",    name: "Eric Voegelin",           born: 1901, died: 1985, society: "Germany, Austria and the United States",  place: "Cologne, Germany",                    lat: 50.938, lon: 6.960 },
+  { id: "strauss",      name: "Dr. Leo Strauss",             born: 1899, died: 1973, society: "Germany and the United States",                  place: "Kirchhain, Hesse, Germany",      lat: 50.817, lon: 8.927 },
+  { id: "voegelin",    name: "Dr. Eric Voegelin",           born: 1901, died: 1985, society: "Germany, Austria and the United States",  place: "Cologne, Germany",                    lat: 50.938, lon: 6.960 },
   { id: "oakeshott",   name: "Michael Oakeshott",       born: 1901, died: 1990, society: "England",                                 place: "Chelsfield, Kent",                    lat: 51.357, lon: 0.131 },
   { id: "burnham",     name: "James Burnham",           born: 1905, died: 1987, society: "United States",                           place: "Chicago, Illinois",                   lat: 41.878, lon: -87.630 },
   { id: "goldwater",   name: "Barry Goldwater",         born: 1909, died: 1998, society: "United States (Arizona)",                 place: "Phoenix, Arizona Territory",          lat: 33.448, lon: -112.074 },
   { id: "meyer",       name: "Frank S. Meyer",          born: 1909, died: 1972, society: "United States",                           place: "Newark, New Jersey",                  lat: 40.736, lon: -74.172 },
-  { id: "weaver",      name: "Richard M. Weaver",       born: 1910, died: 1963, society: "United States (the South)",               place: "Asheville, North Carolina",           lat: 35.595, lon: -82.551 },
+  { id: "weaver",      name: "Dr. Richard M. Weaver",       born: 1910, died: 1963, society: "United States (the South)",               place: "Asheville, North Carolina",           lat: 35.595, lon: -82.551 },
   { id: "reagan",      name: "Ronald Reagan",           born: 1911, died: 2004, society: "United States",                           place: "Tampico, Illinois",                   lat: 41.630, lon: -89.786 },
   { id: "powell",       name: "Enoch Powell",            born: 1912, died: 1998, society: "Great Britain",                                  place: "Stechford, Birmingham",          lat: 52.484, lon: -1.808 },
   { id: "gomez-davila", name: "Nicolás Gómez Dávila",    born: 1913, died: 1994, society: "Colombia",                                       place: "Bogotá, Colombia",               lat: 4.711, lon: -74.072, search: "Gómez Dávila" },
   { id: "kristol",      name: "Irving Kristol",          born: 1920, died: 2009, society: "United States",                                  place: "Brooklyn, New York",             lat: 40.678, lon: -73.944 },
-  { id: "nisbet",      name: "Robert Nisbet",           born: 1913, died: 1996, society: "United States",                           place: "Los Angeles, California",             lat: 34.052, lon: -118.244 },
-  { id: "viereck",     name: "Peter Viereck",           born: 1916, died: 2006, society: "United States",                           place: "New York City",                       lat: 40.739, lon: -73.990 },
-  { id: "kirk",        name: "Russell Kirk",            born: 1918, died: 1994, society: "United States (Michigan)",                place: "Plymouth, Michigan",                  lat: 42.371, lon: -83.470 },
+  { id: "nisbet",      name: "Dr. Robert Nisbet",           born: 1913, died: 1996, society: "United States",                           place: "Los Angeles, California",             lat: 34.052, lon: -118.244 },
+  { id: "viereck",     name: "Dr. Peter Viereck",           born: 1916, died: 2006, society: "United States",                           place: "New York City",                       lat: 40.739, lon: -73.990 },
+  { id: "kirk",        name: "Dr. Russell Kirk",            born: 1918, died: 1994, society: "United States (Michigan)",                place: "Plymouth, Michigan",                  lat: 42.371, lon: -83.470 },
   { id: "schlafly",     name: "Phyllis Schlafly",        born: 1924, died: 2016, society: "United States",                                  place: "St. Louis, Missouri",            lat: 38.627, lon: -90.199 },
-  { id: "thatcher",     name: "Margaret Thatcher",       born: 1925, died: 2013, society: "United Kingdom",                                 place: "Grantham, Lincolnshire",         lat: 52.912, lon: -0.642 },
-  { id: "kirkpatrick",  name: "Jeane Kirkpatrick",       born: 1926, died: 2006, society: "United States",                                  place: "Duncan, Oklahoma",               lat: 34.502, lon: -97.958 },
-  { id: "moynihan",     name: "Daniel Patrick Moynihan", born: 1927, died: 2003, society: "United States",                                  place: "Tulsa, Oklahoma",                lat: 36.154, lon: -95.993 },
+  { id: "thatcher",     name: "Margaret Thatcher, Baroness Thatcher",       born: 1925, died: 2013, society: "United Kingdom",                                 place: "Grantham, Lincolnshire",         lat: 52.912, lon: -0.642 },
+  { id: "kirkpatrick",  name: "Dr. Jeane Kirkpatrick",       born: 1926, died: 2006, society: "United States",                                  place: "Duncan, Oklahoma",               lat: 34.502, lon: -97.958 },
+  { id: "moynihan",     name: "Dr. Daniel Patrick Moynihan", born: 1927, died: 2003, society: "United States",                                  place: "Tulsa, Oklahoma",                lat: 36.154, lon: -95.993 },
   { id: "buckley",     name: "William F. Buckley Jr.",  born: 1925, died: 2008, society: "United States (New York and Connecticut)", place: "New York City",                     lat: 40.739, lon: -73.990, search: "Buckley" },
   { id: "lee-kuan-yew", name: "Lee Kuan Yew",            born: 1923, died: 2015, society: "Singapore",                                      place: "Singapore, Straits Settlements", lat: 1.290, lon: 103.852, search: "Lee Kuan Yew" },
-  { id: "mcdonald",    name: "Forrest McDonald",        born: 1927, died: 2016, society: "United States (Texas and Alabama)",       place: "Orange, Texas",                       lat: 30.093, lon: -93.736 },
+  { id: "mcdonald",    name: "Dr. Forrest McDonald",        born: 1927, died: 2016, society: "United States (Texas and Alabama)",       place: "Orange, Texas",                       lat: 30.093, lon: -93.736 },
   { id: "oconnor",      name: "Sandra Day O’Connor",   born: 1930, died: 2023, society: "United States",                                  place: "El Paso, Texas",                 lat: 31.759, lon: -106.487, search: "O'Connor" },
-  { id: "sowell",       name: "Thomas Sowell",           born: 1930,             society: "United States",                                  place: "Gastonia, North Carolina",       lat: 35.262, lon: -81.187, search: "Sowell" },
-  { id: "bradford",    name: "M. E. Bradford",          born: 1934, died: 1993, society: "United States (Texas)",                   place: "Fort Worth, Texas",                   lat: 32.755, lon: -97.331 },
+  { id: "sowell",       name: "Dr. Thomas Sowell",           born: 1930,             society: "United States",                                  place: "Gastonia, North Carolina",       lat: 35.262, lon: -81.187, search: "Sowell" },
+  { id: "bradford",    name: "Dr. M. E. Bradford",          born: 1934, died: 1993, society: "United States (Texas)",                   place: "Fort Worth, Texas",                   lat: 32.755, lon: -97.331 },
   { id: "scalia",       name: "Antonin Scalia",          born: 1936, died: 2016, society: "United States",                                  place: "Trenton, New Jersey",            lat: 40.217, lon: -74.743 },
   { id: "buchanan",    name: "Pat Buchanan",            born: 1938,             society: "United States",                           place: "Washington, D.C.",                    lat: 38.907, lon: -77.037 },
-  { id: "scruton",     name: "Roger Scruton",           born: 1944, died: 2020, society: "England",                                 place: "Buslingthorpe, Lincolnshire",         lat: 53.357, lon: -0.398 },
+  { id: "scruton",     name: "Sir Roger Scruton",           born: 1944, died: 2020, society: "England",                                 place: "Buslingthorpe, Lincolnshire",         lat: 53.357, lon: -0.398 },
   { id: "xiao-gongqin", name: "Xiao Gongqin",            born: 1945,             society: "China (Shanghai)",                               place: "Xi'an, Shaanxi",                 lat: 34.341, lon: 108.940 },
-  { id: "francis",     name: "Samuel T. Francis",       born: 1947, died: 2005, society: "United States",                           place: "Chattanooga, Tennessee",              lat: 35.046, lon: -85.309 },
+  { id: "francis",     name: "Dr. Samuel T. Francis",       born: 1947, died: 2005, society: "United States",                           place: "Chattanooga, Tennessee",              lat: 35.046, lon: -85.309 },
   { id: "clarence-thomas", name: "Clarence Thomas",      born: 1948,             society: "United States",                                  place: "Pin Point, Georgia",             lat: 31.987, lon: -81.071, search: "Clarence Thomas" },
+  { id: "torrisi",     name: "Dr. Luke Torrisi",                                society: "Australia (Sydney)",                             place: "Southwestern Sydney, New South Wales", placeLabel: "Grew up", lat: -33.920, lon: 150.924 },
 ];
 
 // Keep everyone in order of birth (people born the same year keep the order above).
-window.CONTRIBUTORS.sort(function (a, b) { return a.born - b.born; });
+// Anyone whose birth year is not published goes at the end.
+window.CONTRIBUTORS.sort(function (a, b) { return (a.born == null ? Infinity : a.born) - (b.born == null ? Infinity : b.born); });
 
 // Every portrait lives at images/painted/<id>.webp. ASSET_VERSION is set by tools/stamp_versions.py
 // so browsers fetch new portraits after an update instead of reusing old copies.
-window.ASSET_VERSION = "ed6546fb";
+window.ASSET_VERSION = "5e348a55";
 window.CONTRIBUTORS.forEach(function (p) { if (!p.image) p.image = "images/painted/" + p.id + ".webp?v=" + window.ASSET_VERSION; });
 
 // Life dates as shown on the site: "1729–1797", "1938–", "106–43 BC", "c. 470–399 BC"
 window.lifeSpan = function (p) {
+  if (p.born == null) return p.died != null ? "d. " + p.died : "Living";
   var c = p.approx ? "c. " : "";
   if (p.born < 0 && p.died != null && p.died < 0) return c + (-p.born) + "–" + (-p.died) + " BC";
   if (p.born < 0) return c + (-p.born) + " BC–" + (p.died != null ? "AD " + p.died : "");
