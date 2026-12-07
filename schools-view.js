@@ -108,7 +108,7 @@
   if (d3 && d3.geoOrthographic && G && canvas.getContext) {
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var ctx = canvas.getContext("2d");
-    var CENTRES = { "Europe": [15, 50], "North America": [-100, 45], "South & Central America": [-70, -10],
+    var CENTRES = { "Europe": [15, 50], "North America": [-100, 45], "South America": [-62, -18],
                     "Africa": [20, 3], "Asia": [95, 32], "Oceania": [145, -25] };
     var shapes = Object.keys(G.continents).map(function (k) { return { name: k, geo: { type: "MultiPolygon", coordinates: G.continents[k] } }; });
     var antarctica = { type: "MultiPolygon", coordinates: G.antarctica };

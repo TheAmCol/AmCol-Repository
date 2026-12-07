@@ -5,8 +5,8 @@
 //   - Russia and Kazakhstan are cut at the Urals and the Ural River: the west is Europe, the east Asia;
 //   - Egypt's Sinai is Asia; Turkish Thrace is Europe; Cyprus is Asia;
 //   - French Guiana is South America; Hawaii is Oceania; New Guinea (with the Aru Islands) is Oceania;
-//   - Mexico and the Caribbean are North America, except Trinidad and Tobago, Aruba, Bonaire and Curaçao,
-//     which sit on the South American shelf; Central America goes with South America.
+//   - Mexico, Central America (to the Panama–Colombia border) and the Caribbean are North America,
+//     except Trinidad and Tobago, Aruba, Bonaire and Curaçao, which sit on the South American shelf.
 // Each continent's pieces are then joined, so its land shows no inner borders.
 import fs from "fs";
 import { createRequire } from "module";
@@ -19,14 +19,14 @@ const countries = JSON.parse(fs.readFileSync(NM + "/world-countries/countries.js
 const byNum = {}, byName = {};
 for (const c of countries) { if (c.ccn3) byNum[c.ccn3] = c; byName[c.name.common] = c; }
 
-const SCA = "South & Central America", NA = "North America";
+const SCA = "South America", NA = "North America";
 function regionOf(c) {
   if (!c) return null;
   if (c.cca3 === "MEX") return NA;
   if (c.cca3 === "CYP") return "Asia";
   if (["Europe", "Africa", "Asia", "Oceania"].includes(c.region)) return c.region;
   if (["TTO", "ABW", "BES", "CUW"].includes(c.cca3)) return SCA;   // on the South American shelf
-  if (c.region === "Americas") return ["Central America", "South America"].includes(c.subregion) ? SCA : NA;
+  if (c.region === "Americas") return c.subregion === "South America" ? SCA : NA;
   return null;
 }
 const FIX = { "Kosovo": "Europe", "N. Cyprus": "Asia", "Somaliland": "Africa", "W. Sahara": "Africa", "Fr. S. Antarctic Lands": null };

@@ -92,7 +92,7 @@ window.SCHOOLS = [
     ]
   },
   {
-    continent: "South & Central America", map: "images/continents/south-central-america.webp",
+    continent: "South America", map: "images/continents/south-central-america.webp",
     schools: [
       { id: "burkean-latin-america", name: "Burkean",
         about: "Conservatives who looked to Burke in building order after independence.",
