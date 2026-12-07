@@ -100,6 +100,11 @@ Documents copied from Founders Online use `tools/import_founders.py`. It keeps t
     python3 -I tools/make_cover.py report-on-manufactures
     python3 -I tools/build_downloads.py report-on-manufactures
 
+Maistre's Essay on the Generative Principle comes from a scanned book (the 1847 Boston translation, Internet Archive item `essayongenerativ00mais`), so it has its own pipeline in `tools/sources/generative-principle/`. `split2.py` reads the scan's text layer from the downloaded PDF (`gp.pdf`, not kept in the repository) into `pages.json`, splitting each page into text and footnotes (`overrides.json` fixes pages where the split guessed wrong). `assemble.py` joins the pages, numbers the footnotes 1–118 and ties them to their markers, applying line fixes from `edits.json` and `nedits.json`. `corrections.py` holds the proofreading corrections and restored Greek, each checked against the page images and each required to match exactly once; `build_gp.py` sets the verse passages and writes the text file. From that folder:
+
+    python3 -I assemble.py && python3 -I corrections.py && python3 -I build_gp.py
+    cd ../../.. && python3 -I tools/make_cover.py generative-principle && python3 -I tools/build_downloads.py generative-principle
+
 Texts transcribed by the Text Creation Partnership (Evans, EEBO and ECCO; Phase I texts are CC0) can be read from their TEI XML with `tools/import_tcp.py`, which works the same way, with fills for illegible spots (`gaps`).
 
 The Federalist No. 37 cover map shows the colonies as they stood in 1775: each trimmed at the Proclamation Line of 1763, Maine labelled as part of Massachusetts, and Vermont shaded as land claimed by New York and New Hampshire. To rebuild its data:

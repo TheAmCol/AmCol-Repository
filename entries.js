@@ -108,6 +108,17 @@ window.ENTRIES = [
   },
   {
     section: "realizing",
+    title: "Essay on the Generative Principle of Political Constitutions",
+    book: true,
+    author: "Joseph de Maistre",
+    date: "1814 (English translation, Boston, 1847)",
+    year: 1814,
+    kind: "Book",
+    note: "Maistre's argument that no constitution is made by deliberation or written down at a stroke: what is fundamental grows unwritten, under Providence, and paper charters only declare it. Full text of the 1847 translation on this site.",
+    onsite: "generative-principle"
+  },
+  {
+    section: "realizing",
     title: "Democracy in America",
     book: true,
     author: "Alexis de Tocqueville",

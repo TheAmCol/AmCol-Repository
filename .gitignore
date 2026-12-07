@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+tools/sources/generative-principle/assembled.json
+tools/sources/generative-principle/corrected.json
