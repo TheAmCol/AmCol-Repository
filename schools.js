@@ -29,7 +29,7 @@ window.SCHOOLS = [
         members: ["schmitt", "junger"] },
       { id: "one-nation", name: "One-Nation Toryism",
         about: "British Toryism of national unity and of the duty the governing owe the governed, named from Disraeli's “two nations” of rich and poor.",
-        members: ["disraeli", "powell", "peel"] },
+        members: ["disraeli", "powell"] },
       { id: "christian-europe", name: "Christian",
         about: "Thinkers for whom the defense of order rests on Christian faith.",
         members: ["maistre", "newman", "dostoevsky", "chesterton", "eliot", "lewis", "kuehnelt-leddihn"] },
