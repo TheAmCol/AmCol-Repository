@@ -116,7 +116,7 @@
     var graticule = d3.geoGraticule10();
     var sphere = { type: "Sphere" };
     var proj = d3.geoOrthographic().clipAngle(90).precision(0.4);
-    var path = d3.geoPath(proj, ctx);
+    var path = d3.geoPath(proj, ctx), pathString = d3.geoPath(proj);   // pathString: the same, as SVG path text for Path2D
     var rot = [-15, -18];      // start over the Atlantic, Europe and Africa in view
     var size = 0, dpr = 1;
 
@@ -143,16 +143,16 @@
       ctx.beginPath(); path(graticule); ctx.strokeStyle = RULE; ctx.lineWidth = 0.6; ctx.stroke();
       ctx.beginPath(); path(antarctica); ctx.fillStyle = "#EFE6D3"; ctx.fill();
       ctx.strokeStyle = "rgba(42,30,22,.35)"; ctx.lineWidth = 0.6; ctx.stroke();
+      // each continent is projected once a frame, then filled and outlined from the same path
       shapes.forEach(function (s) {
-        ctx.beginPath(); path(s.geo);
+        s.p2d = new Path2D(pathString(s.geo) || "");
         ctx.fillStyle = s.name === selected ? "rgba(154,74,38,.42)" : s.name === hovered ? "#D8C397" : LAND;
-        ctx.fill();
+        ctx.fill(s.p2d);
       });
       ctx.beginPath(); path(borders); ctx.setLineDash([2, 2]); ctx.strokeStyle = "rgba(42,30,22,.28)"; ctx.lineWidth = 0.5; ctx.stroke(); ctx.setLineDash([]);
       shapes.forEach(function (s) {
-        ctx.beginPath(); path(s.geo);
         ctx.strokeStyle = s.name === selected ? DRAPERY : "rgba(42,30,22,.75)";
-        ctx.lineWidth = s.name === selected ? 1.4 : 0.8; ctx.stroke();
+        ctx.lineWidth = s.name === selected ? 1.4 : 0.8; ctx.stroke(s.p2d);
       });
       ctx.beginPath(); path(sphere); ctx.strokeStyle = INK; ctx.lineWidth = 1.2; ctx.stroke();
     };
