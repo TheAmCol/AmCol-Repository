@@ -61,8 +61,14 @@ def edge_feather(alpha, rng):
     sil = (alpha > 100).astype(np.uint8)
     din = cv2.distanceTransform(sil, cv2.DIST_L2, 5)
     n = fractal(h, w, rng, 8)
-    edge = np.clip((din + (n - .5) * 22) / 26, 0, 1)
     yy = np.mgrid[0:h, 0:w][0]
+    # Around the head the band is narrow and nearly smooth, so a face in profile (forehead, nose, glasses)
+    # keeps its outline; from the shoulders down it widens into the loose, brushy edge.
+    rows = np.where(sil.any(1))[0]
+    top = rows[0] if len(rows) else 0
+    t = np.clip((yy - (top + .30 * (h - top))) / (.22 * (h - top)), 0, 1)   # 0 at the head, 1 at the shoulders
+    width, rough = 7 + 19 * t, 4 + 18 * t
+    edge = np.clip((din + (n - .5) * rough) / width, 0, 1)
     bottom = np.clip((h * .965 - yy + (n - .5) * 50) / (h * .11), 0, 1)
     return edge * bottom
 
