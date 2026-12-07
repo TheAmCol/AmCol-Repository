@@ -33,6 +33,9 @@
       $("r-cover-img").alt = "Cover of " + t.title;
       $("r-cover").hidden = false; $("r-head").classList.add("has-cover");
     }
+    // The breadcrumb leads back to the author's page when the author is a contributor.
+    var who = (window.CONTRIBUTORS || []).filter(function (c) { var a = t.author || ""; return c.name === a || c.name.slice(-a.length - 1) === " " + a; })[0];
+    if (who) { $("r-crumb").href = "person.html?id=" + who.id; $("r-crumb").textContent = who.name; }
     if (t.subtitle) { var st = el("p", "book-subtitle", t.subtitle.charAt(0).toUpperCase() + t.subtitle.slice(1)); $("r-title").after(st); }
     var n = "";
     if (t.translator) n = "Translated" + (t.language ? " from the " + t.language : "") + " by " + t.translator + (t.edition ? ", " + t.edition : "") + ". Public domain.";

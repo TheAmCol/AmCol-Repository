@@ -4,33 +4,12 @@
   var entries = window.ENTRIES || [];
   var people = window.CONTRIBUTORS || [];
 
-  // Starting path: matched by the start of each title in entries.js.
-  var PATH = [
-    { title: "The Federalist Papers No. 51", why: "Madison on why ambition must be made to counteract ambition." },
-    { title: "Reflections on the Revolution in France", why: "Burke's case for inherited institutions against abstract schemes." },
-    { title: "Democracy in America", why: "Tocqueville on the habits and associations that keep a free people free." },
-    { title: "The Conservative Mind", why: "Kirk traces a conservative lineage from Burke onward; the book helped name the postwar movement." },
-    { title: "On Being Conservative", why: "Oakeshott on conservatism as a disposition rather than a doctrine." }
-  ];
-
-  var ERAS = [
-    { name: "The ancients", from: -1000, to: 1699 },
-    { name: "The founding and its critics", from: 1700, to: 1899 },
-    { name: "Progressives, poets and agrarians", from: 1900, to: 1945 },
-    { name: "The postwar revival", from: 1946, to: 1969 },
-    { name: "Fusion and its quarrels", from: 1970, to: 1999 },
-    { name: "Remembering and reckoning", from: 2000, to: 2100 }
-  ];
 
   function el(tag, cls, txt) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
     if (txt != null) n.textContent = txt;
     return n;
-  }
-  function find(prefix) {
-    for (var i = 0; i < entries.length; i++) if (entries[i].title.indexOf(prefix) === 0) return entries[i];
-    return null;
   }
 
   // Summary sentence
@@ -41,49 +20,5 @@
   document.getElementById("collection-summary").textContent =
     entries.length + " books, essays, speeches and talks by " + Object.keys(authors).length +
     " writers and speakers, from " + window.yearLabel(first) + " to " + window.yearLabel(last) + ", set in the order they appeared.";
-  document.getElementById("count-inline").textContent = entries.length;
-
-  // Sample titles on the section card
-  var sample = document.getElementById("sample");
-  ["Reflections on the Revolution in France", "A Time for Choosing", "The Conscience of a Conservative", "Why Conservatism Failed"]
-    .map(find).filter(Boolean).forEach(function (e) {
-      var li = el("li");
-      var t = el(e.book ? "i" : "span", null, e.title);
-      li.appendChild(t);
-      li.appendChild(document.createTextNode(", " + e.author.replace(/ \(.*\)$/, "") + ", " + e.year));
-      sample.appendChild(li);
-    });
-
-  // Where to begin
-  var path = document.getElementById("path");
-  PATH.forEach(function (p) {
-    var e = find(p.title);
-    if (!e) return;
-    var li = el("li");
-    var a = el("a", "path-title" + (e.book ? " book" : ""), e.title.replace(/^The Federalist Papers No\. 51:.*/, "The Federalist No. 51"));
-    a.href = e.url; if (!e.onsite) { a.target = "_blank"; a.rel = "noopener"; }
-    li.appendChild(a);
-    li.appendChild(el("span", "path-by", e.author + ", " + e.year));
-    li.appendChild(el("span", "path-why", p.why));
-    path.appendChild(li);
-  });
-
-  // Eras
-  var eraList = document.getElementById("eras");
-  ERAS.forEach(function (era) {
-    var inEra = entries.filter(function (e) { return e.year >= era.from && e.year <= era.to; })
-      .sort(function (a, b) { return a.year - b.year; });
-    if (!inEra.length) return;
-    var li = el("li");
-    var a = el("a", "era");
-    a.href = "reading.html#y" + (inEra[0].year < 0 ? "bc" + (-inEra[0].year) : inEra[0].year);
-    var Y = window.yearLabel, y0 = inEra[0].year, y1 = inEra[inEra.length - 1].year;
-    var span = y0 === y1 ? Y(y0) : Y(y0) + "–" + Y(y1);
-    a.appendChild(el("span", "era-years", span));
-    a.appendChild(el("span", "era-name", era.name));
-    a.appendChild(el("span", "era-count", inEra.length + (inEra.length === 1 ? " reading" : " readings")));
-    li.appendChild(a);
-    eraList.appendChild(li);
-  });
 
 })();

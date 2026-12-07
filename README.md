@@ -5,13 +5,11 @@ Essential readings in the American conservative tradition, from the founding to 
 ## How the site works
 
 - `hero.js` crossfades the large home-page portrait through the contributors (Burke first, then a random order, 3 seconds each).
-- `index.html` and `home.js` are the home page: overview, starting path, eras and the portrait gallery.
+- `index.html` and `home.js` are the home page: overview and the portrait gallery.
 - `contributors.html` is the Contributors tab: the statement on what conservatism is, then every portrait. `gallery.js` draws the portraits there and on the home page.
-- `reading.html` and `app.js` are the full reading list with search, filters and "mark as read".
 - `person.html` and `person.js` are each contributor's page, e.g. `person.html?id=burke`.
 - `map.html` and `map.js` are the birthplace map. `map-data.js` holds the country outlines.
-- `artworks.js` lists the paintings in the scrolling band on the Reading list page (images in `images/art/`). `artband.js` runs the band.
-- `entries.js` holds the reading list.
+- `entries.js` holds the readings, which appear on each contributor's page.
 - `contributors.js` holds the contributors: names, dates, birthplaces and map coordinates.
 - `styles.css` is the look of every page.
 
