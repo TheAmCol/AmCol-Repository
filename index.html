@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4b70861b">
+  <link rel="stylesheet" href="styles.css?v=a098ffed">
 </head>
 <body class="home">
   <a class="skip" href="#main">Skip to content</a>
@@ -20,7 +20,7 @@
       <a href="./" aria-current="page">Home</a>
       <a href="contributors.html">Contributors</a>
       <a href="schools.html">Schools</a>
-      <a href="map.html">Map</a>
+      <a href="map.html">Birth Map</a>
     </nav>
   </header>
 
@@ -60,8 +60,24 @@
     <section class="hall" aria-labelledby="hall-h">
       <div class="hall-inner">
         <h2 id="hall-h">A History: Realizing Conservatism</h2>
-        <p class="section-lede">The builders and contributors of the conservative tradition. Choose one to see their page and readings.</p>
-        <ul class="busts" id="busts"></ul>
+        <p class="section-lede">The builders and contributors of the conservative tradition, the schools they formed, and where they came from.</p>
+        <nav class="doors" aria-label="Parts of the compendium">
+          <a class="door" href="contributors.html">
+            <span class="door-title">Contributors</span>
+            <span class="door-desc">Every thinker and statesman in the compendium, each with a portrait, a page and their readings.</span>
+            <span class="door-count" id="door-people"></span>
+          </a>
+          <a class="door" href="schools.html">
+            <span class="door-title">Schools</span>
+            <span class="door-desc">The schools of conservative thought on every continent, on a globe you can turn.</span>
+            <span class="door-count" id="door-schools"></span>
+          </a>
+          <a class="door" href="map.html">
+            <span class="door-title">Birth Map</span>
+            <span class="door-desc">Where each contributor was born, pinned on a map of the world.</span>
+            <span class="door-count" id="door-places"></span>
+          </a>
+        </nav>
       </div>
     </section>
   </main>
@@ -71,9 +87,9 @@
   </footer>
 
   <script src="entries.js?v=4f0e3243"></script>
-  <script src="contributors.js?v=cb3c5483"></script>
-  <script src="gallery.js?v=1eb45a58"></script>
+  <script src="contributors.js?v=a6f1609f"></script>
+  <script src="schools.js?v=311f4ba0"></script>
   <script src="hero.js?v=11fb341a"></script>
-  <script src="home.js?v=d54c254e"></script>
+  <script src="home.js?v=9f769bf7"></script>
 </body>
 </html>

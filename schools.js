@@ -111,6 +111,12 @@ window.SCHOOLS = [
   {
     continent: "Africa", map: "images/continents/africa.webp",
     schools: [
+      { id: "proto-church-fathers", name: "Proto-Conservative: Church Fathers",
+        about: "The early Christian writers of the Roman world, whose account of fallen human nature and of the limits of the earthly city set Western politics against the hope of perfecting man.",
+        members: ["augustine"] },
+      { id: "christian-africa", name: "Christian",
+        about: "Thinkers for whom the defense of order rests on Christian faith.",
+        members: ["augustine"] },
       { id: "ethiopian-constitutional-monarchist", name: "Ethiopian Constitutional Monarchist",
         about: "Defenders of the constitutional order of the Solomonic monarchy and the Ethiopian Orthodox Church, under the constitutions of 1931 and 1955, against the Marxist revolution of 1974.",
         members: ["getatchew-haile"] }

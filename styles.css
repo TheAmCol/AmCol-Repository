@@ -458,11 +458,28 @@ main:focus { outline: none; }
 .bust-dates { font-family: var(--sans); font-size: .875rem; font-variant-numeric: lining-nums; margin-top: .2rem; }
 .bust-society { font-family: var(--sans); font-size: .8125rem; color: var(--muted); line-height: 1.4; margin-top: .2rem; }
 
+/* Doors to the other pages */
+.doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+.door {
+  display: flex; flex-direction: column; gap: .9rem;
+  min-height: 17rem; padding: 2.25rem 2rem 1.75rem;
+  border: 1px solid var(--ink); background: #FBF8F2; color: var(--ink); text-decoration: none;
+  transition: background-color .2s;
+}
+.door:hover { background: #FFFDF8; }
+.door:hover .door-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.door:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.door-title { font-family: var(--display); font-size: clamp(2.2rem, 3.6vw, 3rem); line-height: 1; }
+.door-desc { line-height: 1.5; max-width: 22rem; }
+.door-count { margin-top: auto; font-family: var(--sans); font-size: .9rem; color: var(--muted); font-variant-numeric: lining-nums; }
+
 .home .colophon { border-top: 0; }
 .home .colophon { width: calc(100% - 3rem); max-width: 69rem; padding-left: 0; padding-right: 0; }
 
 @media (max-width: 960px) {
   .busts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .doors { grid-template-columns: 1fr; }
+  .door { min-height: 0; }
 }
 @media (max-width: 760px) {
   .hero { grid-template-columns: 1fr; gap: 2.5rem; padding-top: 2.5rem; }

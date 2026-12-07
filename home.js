@@ -21,4 +21,12 @@
     entries.length + " books, essays, speeches and talks by " + Object.keys(authors).length +
     " writers and speakers, from " + window.yearLabel(first) + " to " + window.yearLabel(last) + ", set in the order they appeared.";
 
+  // Counts on the doors to the other pages
+  var schools = window.SCHOOLS || [], nSchools = 0, conts = 0;
+  schools.forEach(function (c) { if (c.schools.length) conts++; nSchools += c.schools.length; });
+  var places = {};
+  people.forEach(function (p) { places[p.place] = true; });
+  document.getElementById("door-people").textContent = people.length + " contributors";
+  document.getElementById("door-schools").textContent = nSchools + " schools on " + conts + " continents";
+  document.getElementById("door-places").textContent = Object.keys(places).length + " birthplaces";
 })();

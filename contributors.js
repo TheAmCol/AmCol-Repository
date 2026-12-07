@@ -26,6 +26,7 @@ window.CONTRIBUTORS = [
   { id: "cato-elder",   name: "Cato the Elder",          born: -234, died: -149, society: "Roman Republic",                               place: "Tusculum, Latium",                    lat: 41.797, lon: 12.709, search: "Cato the Elder" },
   { id: "cicero",       name: "Cicero",                  born: -106, died: -43,  society: "Roman Republic",                               place: "Arpinum, Latium",                     lat: 41.648, lon: 13.611 },
   { id: "cato-younger", name: "Cato the Younger",        born: -95,  died: -46,  society: "Roman Republic",                               place: "Rome",                                lat: 41.893, lon: 12.483, search: "Cato the Younger" },
+  { id: "augustine",   name: "Saint Augustine of Hippo", born: 354, died: 430, society: "Roman North Africa and Italy",            place: "Thagaste, Numidia (Souk Ahras, Algeria)", lat: 36.286, lon: 7.951, search: "Augustine", short: "Augustine" },
   { id: "burke",       name: "Edmund Burke",            born: 1729, died: 1797, society: "Ireland and Great Britain",               place: "Dublin, Ireland",                     lat: 53.347, lon: -6.260 },
   { id: "cassius-clay", name: "Cassius Marcellus Clay",  born: 1810, died: 1903, society: "United States (Kentucky)",                place: "White Hall, Madison County, Kentucky", lat: 37.795, lon: -84.338, search: "Cassius", short: "Clay" },
   { id: "macdonald",   name: "Sir John A. Macdonald",   born: 1815, died: 1891, society: "Upper Canada and the Dominion of Canada", place: "Glasgow, Scotland",                   lat: 55.861, lon: -4.251 },
@@ -101,7 +102,7 @@ window.CONTRIBUTORS.sort(function (a, b) { return (a.born == null ? Infinity : a
 
 // Every portrait lives at images/painted/<id>.webp. ASSET_VERSION is set by tools/stamp_versions.py
 // so browsers fetch new portraits after an update instead of reusing old copies.
-window.ASSET_VERSION = "39476e53";
+window.ASSET_VERSION = "0a3e1c0e";
 window.CONTRIBUTORS.forEach(function (p) { if (!p.image) p.image = "images/painted/" + p.id + ".webp?v=" + window.ASSET_VERSION; });
 
 // Life dates as shown on the site: "1729–1797", "1938–", "106–43 BC", "c. 470–399 BC"

@@ -5,10 +5,10 @@ Essential readings in the American conservative tradition, from the founding to 
 ## How the site works
 
 - `hero.js` crossfades the large home-page portrait through the contributors (Burke first, then a random order, 3 seconds each).
-- `index.html` and `home.js` are the home page: overview and the portrait gallery.
-- `contributors.html` is the Contributors tab: the statement on what conservatism is, then every portrait. `gallery.js` draws the portraits there and on the home page.
+- `index.html` and `home.js` are the home page: overview and large links to the Contributors, Schools and Birth Map pages.
+- `contributors.html` is the Contributors tab: the statement on what conservatism is, then every portrait. `gallery.js` draws the portraits there.
 - `person.html` and `person.js` are each contributor's page, e.g. `person.html?id=burke`.
-- `map.html` and `map.js` are the birthplace map. `map-data.js` holds the country outlines.
+- `map.html` and `map.js` are the Birth Map. `map-data.js` holds the country outlines.
 - `entries.js` holds the readings, which appear on each contributor's page.
 - `contributors.js` holds the contributors: names, dates, birthplaces and map coordinates.
 - `styles.css` is the look of every page.
