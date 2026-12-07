@@ -5,8 +5,8 @@ tools/data/church-our-banner-in-the-sky-1861.jpg) as a soft overlay behind the m
 a map of the thirteen states in 1788, drawn on modern state lines
 (approximate: Maine with Massachusetts and West Virginia with Virginia, as then),
 with New York, whose people the essay addresses, and Philadelphia, where the
-Convention met (state lines from us-atlas, tools/data/thirteen-states.json; coast
-and land from Natural Earth, tools/data/eastern-us-*.json); Madison's painted
+Convention met (state lines from us-atlas, tools/data/thirteen-states.json; only
+the thirteen are drawn); Madison's painted
 portrait over the Atlantic; the title.
 """
 import json, os
@@ -35,27 +35,19 @@ def make(k):
     data = lambda n: json.load(open(os.path.join(k.HERE, "data", n)))
 
     LON, LAT = (-85.5, -66.0), (30.2, 47.8)
-    BOX = (10, 330, 990, 1480)
+    BOX = (190, 470, 1080, 1412)
     kx = np.cos(np.radians(39))
     s = min((BOX[2] - BOX[0]) / ((LON[1] - LON[0]) * kx), (BOX[3] - BOX[1]) / (LAT[1] - LAT[0]))
     def P(lon, lat): return (BOX[0] + (lon - LON[0]) * kx * s, BOX[3] - (lat - LAT[0]) * s)
 
     m = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(m)
-    for ring in data("eastern-us-land.json"):                  # all land, lightly shaded
-        d.polygon([P(x, y) for x, y in ring], fill=(200, 175, 135, 70))
     states = data("thirteen-states.json")
-    for name, rings in states.items():                         # the thirteen, in ochre
-        for r in rings:
-            d.polygon([P(x, y) for x, y in r], fill=(196, 160, 104, 150) if name in THIRTEEN else None)
-    for name, rings in states.items():                         # state lines, dotted for the rest
-        for r in rings:
-            pts = [P(x, y) for x, y in r] + [P(*r[0])]
-            if name in THIRTEEN: d.line(pts, fill=INK + (150,), width=2, joint="curve")
-            else:
-                for i in range(0, len(pts) - 1, 3): d.line([pts[i], pts[i + 1]], fill=INK + (70,), width=1)
-    for line in data("eastern-us-coast.json"):
-        seg = [P(x, y) for x, y in line]
-        if len(seg) > 1: d.line(seg, fill=INK + (190,), width=2, joint="curve")
+    for name in THIRTEEN:                                      # only the thirteen, in ochre
+        for r in states[name]:
+            d.polygon([P(x, y) for x, y in r], fill=(196, 160, 104, 170))
+    for name in THIRTEEN:
+        for r in states[name]:
+            d.line([P(x, y) for x, y in r] + [P(*r[0])], fill=INK + (170,), width=2, joint="curve")
     for r in states["New York"]:                               # the people addressed
         d.line([P(x, y) for x, y in r] + [P(*r[0])], fill=SEAL + (230,), width=4, joint="curve")
     lab, big = F("CaslonText-Italic.ttf", 23), F("CaslonText.ttf", 28)
@@ -68,11 +60,12 @@ def make(k):
         col = SEAL + (240,) if main else INK + (215,)
         d.ellipse((x - r, y - r, x + r, y + r), fill=col)
         d.text((x + dx, y + dy), name, font=big if main else lab, fill=col)
-    x, y = P(-70.3, 41.0); d.text((x, y), "Atlantic  Ocean", font=F("CaslonText-Italic.ttf", 26), fill=(92, 110, 120, 200))
+    x, y = P(-69.6, 41.75); ofont = F("CaslonText-Italic.ttf", 26)
+    d.text((x, y), "Atlantic", font=ofont, fill=(92, 110, 120, 200)); d.text((x + 14, y + 30), "Ocean", font=ofont, fill=(92, 110, 120, 200))
     m = m.filter(ImageFilter.GaussianBlur(0.5))
     a = np.asarray(m.split()[3]).astype(float)
     yy, xx = np.mgrid[0:H, 0:W]
-    a *= np.clip((yy - 330) / 110, 0, 1) * np.clip((1405 - yy) / 70, 0, 1)
+    a *= np.clip((yy - 470) / 60, 0, 1) * np.clip((1420 - yy) / 20, 0, 1)
     m.putalpha(Image.fromarray(a.astype("uint8")))
     img.alpha_composite(m)
 
