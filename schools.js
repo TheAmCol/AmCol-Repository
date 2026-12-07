@@ -67,13 +67,13 @@ window.SCHOOLS = [
         members: ["kirk"] },
       { id: "statesmen-america", name: "Prudent Statesmen",
         about: "Statesmen who governed with practical wisdom and restraint.",
-        members: ["madison", "roosevelt", "taft", "goldwater", "reagan"] },
+        members: ["madison", "hamilton", "roosevelt", "taft", "goldwater", "reagan"] },
       { id: "literary-america", name: "Literary",
         about: "Poets, novelists and essayists who carried the conservative imagination.",
         members: ["santayana", "frost"] },
       { id: "legal-america", name: "Legal",
         about: "Framers, judges and legal thinkers.",
-        members: ["madison", "scalia", "clarence-thomas"] }
+        members: ["madison", "hamilton", "scalia", "clarence-thomas"] }
     ]
   },
   {
