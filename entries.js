@@ -36,6 +36,16 @@ window.ENTRIES = [
   },
   {
     section: "realizing",
+    title: "The Federalist Papers No. 9: The Union as a Safeguard Against Domestic Faction and Insurrection",
+    author: "Alexander Hamilton",
+    date: "November 21, 1787",
+    year: 1787,
+    kind: "Essay",
+    note: "Hamilton on how a large, firm Union guards against the faction and upheaval that wrecked the small republics of Greece and Italy, answering Montesquieu with Montesquieu. Full text on this site.",
+    onsite: "federalist-09"
+  },
+  {
+    section: "realizing",
     title: "The Federalist Papers No. 37: Concerning the Difficulties of the Convention in Devising a Proper Form of Government",
     author: "James Madison",
     date: "January 11, 1788",
@@ -53,6 +63,16 @@ window.ENTRIES = [
     kind: "Essay",
     note: "Madison on checks and balances: \u201cAmbition must be made to counteract ambition.\u201d Full text on this site.",
     onsite: "federalist-51"
+  },
+  {
+    section: "realizing",
+    title: "The Federalist Papers No. 78: The Judiciary Department",
+    author: "Alexander Hamilton",
+    date: "May 28, 1788",
+    year: 1788,
+    kind: "Essay",
+    note: "Hamilton on the courts as \u201cthe least dangerous\u201d branch, judicial review, and judges holding office during good behavior. Full text on this site.",
+    onsite: "federalist-78"
   },
   {
     section: "realizing",

@@ -7,7 +7,7 @@ as they stood before the Revolution: trimmed at the Proclamation Line of 1763
 labelled as part of Massachusetts, and Vermont shaded as land claimed by both
 New York and New Hampshire; approximate),
 with each colony named (state lines from us-atlas, tools/data/thirteen-states.json; only
-the thirteen are drawn); Madison's painted
+the thirteen are drawn); the author's painted
 portrait over the Atlantic; the title.
 """
 import json, os
@@ -66,7 +66,7 @@ def flag_bar(k, img, top, bottom):
     layer.putalpha(Image.fromarray((m * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(6)))
     img.alpha_composite(layer, (0, top))
 
-def make_federalist(k, number):
+def make_federalist(k, number, author="James Madison", portrait="madison", year="1788"):
     W, H, INK, SEAL, PAPER, F = k.W, k.H, k.INK, k.SEAL, k.PAPER, k.F
     img = k.paper()
     flag_bar(k, img, 30, 400)
@@ -110,7 +110,7 @@ def make_federalist(k, number):
     img.alpha_composite(m)
 
     # portrait over the Atlantic, fading into the sea
-    p = Image.open(os.path.join(k.SITE, "images", "painted", "madison.webp")).convert("RGBA")
+    p = Image.open(os.path.join(k.SITE, "images", "painted", portrait + ".webp")).convert("RGBA")
     w = 600; h = round(p.height * w / p.width); p = p.resize((w, h), Image.LANCZOS)
     a = np.asarray(p.split()[3]).astype(float)
     a *= np.clip((1.0 - np.arange(h)[:, None] / h) / 0.22, 0, 1)
@@ -122,8 +122,8 @@ def make_federalist(k, number):
         d.text(((W - d.textlength(text, font=font)) / 2, y), text, font=font, fill=fill)
     centre("The Federalist", F("CaslonDisplay.ttf", 112), 58, INK)
     centre("No. " + number, F("CaslonDisplay.ttf", 64), 186, INK)
-    centre("James Madison", F("CaslonText.ttf", 38), 278, INK)
-    centre("as Publius, 1788", F("CaslonText-Italic.ttf", 26), 328, INK + (210,))
+    centre(author, F("CaslonText.ttf", 38), 278, INK)
+    centre("as Publius, " + year, F("CaslonText-Italic.ttf", 26), 328, INK + (210,))
     small = F("CaslonText-Italic.ttf", 19)
     d.text((40, H - 46), "The thirteen colonies to the Proclamation Line of 1763", font=small, fill=INK + (190,))
     return img

@@ -1,0 +1,22 @@
+{
+  "title": "The Federalist No. 9",
+  "subtitle": "The Union as a Safeguard Against Domestic Faction and Insurrection",
+  "author": "Alexander Hamilton",
+  "language": "English",
+  "written": "first published in the Independent Journal, New York, November 21, 1787",
+  "edition": "Text from the Avalon Project, Yale Law School",
+  "headnote": "Published under the pen name Publius. Three slips in the online text are corrected against the 1787 printing.",
+  "source": "https://avalon.law.yale.edu/18th_century/fed09.asp",
+  "sourceName": "Avalon Project",
+  "cover": "images/covers/federalist-09.webp",
+  "downloads": true,
+  "skipLines": 4,
+  "part": "Federalist No. 9",
+  "notes": "Publius's note",
+  "corrections": [
+    ["(says he1)", "(says he[1])"],
+    ["the most, delicate species", "the most delicate species"],
+    ["\"Spirit of Lawa,''", "\"Spirit of Laws,''"],
+    ["sedition and party rage", "sedition and party-rage"]
+  ]
+}

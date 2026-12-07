@@ -1,0 +1,23 @@
+{
+  "title": "The Federalist No. 78",
+  "subtitle": "The Judiciary Department",
+  "author": "Alexander Hamilton",
+  "language": "English",
+  "written": "first published in the second volume of The Federalist, J. and A. McLean, New York, May 28, 1788",
+  "edition": "Text from the Avalon Project, Yale Law School",
+  "headnote": "Published under the pen name Publius; first printed in the collected edition, and in the Independent Journal on June 14, 1788. Two slips in the online text are corrected against the 1788 printing.",
+  "source": "https://avalon.law.yale.edu/18th_century/fed78.asp",
+  "sourceName": "Avalon Project",
+  "cover": "images/covers/federalist-78.webp",
+  "downloads": true,
+  "skipLines": 4,
+  "part": "Federalist No. 78",
+  "notes": "Publius's notes",
+  "corrections": [
+    ["departments of power1;", "departments of power[1];"],
+    ["executive powers.''2", "executive powers.''[2]"],
+    ["with its enemies,3 in", "with its enemies,[3] in"],
+    ["no great option between fit character;", "no great option between fit characters;"],
+    ["success of iniquitous intention", "success of an iniquitous intention"]
+  ]
+}
