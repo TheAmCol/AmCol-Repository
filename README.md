@@ -37,6 +37,8 @@ The site shows a finished version of each, set into a loose sepia wash, in `imag
 
     python3 tools/paint_portraits.py images/portraits images/painted
 
+If a source shows so much of the figure that the face comes out small next to the others, give it a zoom in `tools/portrait_zoom.json` (for example `"blainey": 1.35`) and repaint. What runs past the canvas at the foot or the sides is trimmed and faded. To repaint only some portraits, copy them into an empty folder and pass that folder as the first argument.
+
 ## Rebuilding the map outlines
 
 Only needed to change the map's detail or projection. From a folder with `npm install world-atlas@2 topojson-client@3 d3-geo@3`:

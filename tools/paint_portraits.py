@@ -1,11 +1,15 @@
 """Set each sepia portrait into a loose, painterly wash and dissolve its edges into it,
 baking the result into one transparent image per person (like an oil sketch on canvas)."""
-import sys, glob, os, numpy as np, cv2
+import sys, glob, os, json, numpy as np, cv2
 from PIL import Image
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 CW, CH = 760, 860            # canvas
 PH = 780                     # portrait height on canvas
+# Some sources show more of the figure than others, so their faces come out small.
+# tools/portrait_zoom.json enlarges those (1.3 = 30% larger); what runs past the canvas
+# at the foot or sides is trimmed and faded.
+ZOOM = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "portrait_zoom.json")))
 
 def fractal(h, w, rng, base=6, octaves=5):
     out = np.zeros((h, w), np.float32); amp, tot = 1.0, 0.0
@@ -81,6 +85,20 @@ for i, f in enumerate(sorted(glob.glob(os.path.join(SRC, "*.webp")))):
     if p.width > CW - 90:
         s = (CW - 90) / p.width
         p = p.resize((CW - 90, round(PH * s)), Image.LANCZOS); pa = np.array(p).astype(np.float32)
+    z = ZOOM.get(name, 1.0)
+    if z != 1.0:
+        p = p.resize((round(p.width * z), round(p.height * z)), Image.LANCZOS)
+        pa = np.array(p).astype(np.float32)
+        if pa.shape[1] > CW - 20:                                   # trim the sides evenly
+            cut = (pa.shape[1] - (CW - 20)) // 2; pa = pa[:, cut:cut + CW - 20]
+        if pa.shape[0] > CH - 26:                                   # trim the foot, keep the head
+            pa = pa[:CH - 26]
+        h, w = pa.shape[:2]
+        fade = np.ones((h, w), np.float32)
+        fade *= np.clip(np.arange(h)[::-1, None] / 70.0, 0, 1)      # soft foot
+        edge = np.minimum(np.arange(w), np.arange(w)[::-1])[None, :]
+        fade *= np.clip(edge / 50.0, 0, 1)                          # soft sides
+        pa[..., 3] *= fade
     pa[..., 3] *= edge_feather(pa[..., 3], rng)
     px, py = (CW - pa.shape[1]) // 2, CH - pa.shape[0] - 8
     # hold the wash to a halo around the figure's outline, not across it

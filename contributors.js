@@ -92,7 +92,6 @@ window.CONTRIBUTORS = [
   { id: "charlie-kirk", name: "Charlie Kirk",           born: 1993, died: 2025, society: "United States",                           place: "Arlington Heights, Illinois",         lat: 42.088, lon: -87.980, search: "Charlie Kirk", short: "Kirk" },
   { id: "mishima",     name: "Yukio Mishima",           born: 1925, died: 1970, society: "Japan",                                   place: "Yotsuya, Tokyo, Japan",               lat: 35.688, lon: 139.729 },
   { id: "horn",        name: "Trent Horn",              born: 1985,             society: "United States",                           place: "San Diego, California",               lat: 32.716, lon: -117.161, search: "Trent Horn", short: "Horn" },
-  { id: "parvini",     name: "Neema Parvini",                                   society: "England",                                 place: "London, England",                     lat: 51.507, lon: -0.128, placeLabel: "Based in" },
 ];
 
 // Keep everyone in order of birth (people born the same year keep the order above).
@@ -101,7 +100,7 @@ window.CONTRIBUTORS.sort(function (a, b) { return (a.born == null ? Infinity : a
 
 // Every portrait lives at images/painted/<id>.webp. ASSET_VERSION is set by tools/stamp_versions.py
 // so browsers fetch new portraits after an update instead of reusing old copies.
-window.ASSET_VERSION = "fc2dade7";
+window.ASSET_VERSION = "a691094a";
 window.CONTRIBUTORS.forEach(function (p) { if (!p.image) p.image = "images/painted/" + p.id + ".webp?v=" + window.ASSET_VERSION; });
 
 // Life dates as shown on the site: "1729–1797", "1938–", "106–43 BC", "c. 470–399 BC"
