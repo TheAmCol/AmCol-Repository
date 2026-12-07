@@ -41,6 +41,7 @@ window.CONTRIBUTORS = [
   { id: "liang-qichao", name: "Liang Qichao",            born: 1873, died: 1929, society: "Qing China, Japan and the Republic of China",    place: "Xinhui, Guangdong",              lat: 22.459, lon: 113.032 },
   { id: "frost",       name: "Robert Frost",            born: 1874, died: 1963, society: "United States (New England)",             place: "San Francisco, California",           lat: 37.775, lon: -122.419 },
   { id: "chesterton",  name: "G. K. Chesterton",        born: 1874, died: 1936, society: "England",                                 place: "Kensington, London",                  lat: 51.499, lon: -0.193 },
+  { id: "chiang-kai-shek", name: "Chiang Kai-shek",      born: 1887, died: 1975, society: "Republic of China, on the mainland and in Taiwan", place: "Xikou, Fenghua, Zhejiang",  lat: 29.663, lon: 121.237, search: "Chiang" },
   { id: "schmitt",      name: "Carl Schmitt",            born: 1888, died: 1985, society: "Germany",                                        place: "Plettenberg, Westphalia",        lat: 51.210, lon: 7.872 },
   { id: "eliot",       name: "T. S. Eliot",             born: 1888, died: 1965, society: "United States and England",              place: "St. Louis, Missouri",                 lat: 38.627, lon: -90.199 },
   { id: "taft",        name: "Robert A. Taft",          born: 1889, died: 1953, society: "United States (Ohio)",                    place: "Cincinnati, Ohio",                    lat: 39.103, lon: -84.512 },
@@ -77,7 +78,7 @@ window.CONTRIBUTORS.sort(function (a, b) { return a.born - b.born; });
 
 // Every portrait lives at images/painted/<id>.webp. ASSET_VERSION is set by tools/stamp_versions.py
 // so browsers fetch new portraits after an update instead of reusing old copies.
-window.ASSET_VERSION = "f5cde488";
+window.ASSET_VERSION = "83562831";
 window.CONTRIBUTORS.forEach(function (p) { if (!p.image) p.image = "images/painted/" + p.id + ".webp?v=" + window.ASSET_VERSION; });
 
 // Life dates as shown on the site: "1729–1797", "1938–", "106–43 BC", "c. 470–399 BC"

@@ -110,7 +110,7 @@ window.SCHOOLS = [
         members: ["chen-yinke"] },
       { id: "tridemism", name: "Tridemism",
         about: "The conservative reading of Sun Yat-sen's Three Principles of the People, by Dai Jitao and Chiang Kai-shek.",
-        members: [] },
+        members: ["chiang-kai-shek"] },
       { id: "new-confucianism", name: "New Confucianism",
         about: "Twentieth-century philosophers who renewed Confucian thought in dialogue with the West.",
         members: [] },
