@@ -20,7 +20,7 @@ window.SCHOOLS = [
         members: ["burke", "stephen", "oakeshott", "scruton"] },
       { id: "liberal-conservative", name: "Liberal Conservative",
         about: "Friends of liberty who held that it survives only with religion, custom, local institutions and limits on majority rule.",
-        members: ["tocqueville", "kuehnelt-leddihn"] },
+        members: ["tocqueville", "kuehnelt-leddihn", "oakeshott", "peel"] },
       { id: "counter-enlightenment", name: "Counter-Enlightenment",
         about: "Critics of the Enlightenment's faith in abstract reason, and of the revolution it inspired.",
         members: ["maistre", "dostoevsky", "schmitt", "carlyle"] },
