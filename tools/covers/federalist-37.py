@@ -1,7 +1,9 @@
 """Cover for The Federalist No. 37.
 
-Layers: paper; Frederic Edwin Church's Our Banner in the Sky (1861; public domain;
-tools/data/church-our-banner-in-the-sky-1861.jpg) as a soft overlay behind the map;
+Layers: paper; Allyn Cox's mural The Constitutional Convention, 1787 (1973-74, U.S.
+Capitol; photograph: Architect of the Capitol, a U.S. government work the Architect
+permits for educational, non-promotional use with that credit;
+tools/data/cox-constitutional-convention-1787.jpg), set to the left of the map;
 a map of the thirteen states in 1788, drawn on modern state lines
 (approximate: Maine with Massachusetts and West Virginia with Virginia, as then),
 with New York, whose people the essay addresses, and Philadelphia, where the
@@ -16,22 +18,23 @@ from PIL import Image, ImageDraw, ImageFilter
 THIRTEEN = ["New Hampshire", "Massachusetts", "Maine", "Rhode Island", "Connecticut", "New York", "New Jersey",
             "Pennsylvania", "Delaware", "Maryland", "Virginia", "West Virginia", "North Carolina", "South Carolina", "Georgia"]
 
-def banner(k, img):
-    """Church's Our Banner in the Sky, as a soft overlay behind the map."""
-    art = Image.open(os.path.join(k.HERE, "data", "church-our-banner-in-the-sky-1861.jpg")).convert("RGB")
-    aw = k.W; ah = round(art.height * aw / art.width)
-    art = art.resize((aw, ah), Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.2))
-    art = Image.blend(art, Image.new("RGB", (aw, ah), k.PAPER), 0.22)       # soften toward the paper
+def mural(k, img):
+    """Allyn Cox's mural The Constitutional Convention, 1787 (Hamilton, Wilson, Madison and Franklin
+    in Franklin's garden), set to the left of the map and fading into the paper."""
+    art = Image.open(os.path.join(k.HERE, "data", "cox-constitutional-convention-1787.jpg")).convert("RGB")
+    aw = 620; ah = round(art.height * aw / art.width)
+    art = art.resize((aw, ah), Image.LANCZOS)
+    art = Image.blend(art, Image.new("RGB", (aw, ah), k.PAPER), 0.10)
     yy = np.arange(ah)[:, None] / ah; xx = np.arange(aw)[None, :] / aw
-    a = (np.clip((yy - 0.02) / 0.25, 0, 1) ** 1.3 * np.clip((0.98 - yy) / 0.35, 0, 1)
-         * np.clip(xx / 0.08, 0, 1) * np.clip((1 - xx) / 0.08, 0, 1)) * 0.72
-    art.putalpha(Image.fromarray((a * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(12)))
-    img.alpha_composite(art.convert("RGBA"), (0, 340))
+    a = (np.clip(yy / 0.16, 0, 1) * np.clip((1 - yy) / 0.24, 0, 1)
+         * np.clip(xx / 0.06, 0, 1) * np.clip((1 - xx) / 0.16, 0, 1) ** 1.2) * 0.92
+    art.putalpha(Image.fromarray((a * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(8)))
+    img.alpha_composite(art.convert("RGBA"), (-6, 380))
 
 def make(k):
     W, H, INK, SEAL, PAPER, F = k.W, k.H, k.INK, k.SEAL, k.PAPER, k.F
     img = k.paper()
-    banner(k, img)
+    mural(k, img)
     data = lambda n: json.load(open(os.path.join(k.HERE, "data", n)))
 
     LON, LAT = (-85.5, -66.0), (30.2, 47.8)
@@ -85,6 +88,6 @@ def make(k):
     centre("James Madison", F("CaslonText.ttf", 38), 278, INK)
     centre("as Publius, 1788", F("CaslonText-Italic.ttf", 26), 328, INK + (210,))
     small = F("CaslonText-Italic.ttf", 19)
-    d.text((40, H - 72), "Painting: Frederic Edwin Church, Our Banner in the Sky, 1861", font=small, fill=INK + (190,))
+    d.text((40, H - 72), "Mural: Allyn Cox, The Constitutional Convention, 1787. Photo: Architect of the Capitol", font=small, fill=INK + (190,))
     d.text((40, H - 46), "Map: the thirteen states, 1788 (approximate)", font=small, fill=INK + (190,))
     return img
