@@ -32,13 +32,13 @@ def make(k):
     art.putalpha(Image.fromarray((a * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(8)))
     img.alpha_composite(art, (-150, top))
 
-    # ---- portrait, lower left, fading at the foot ----
+    # ---- portrait, lower right, fading at the foot ----
     p = Image.open(os.path.join(k.SITE, "images", "painted", "hamilton.webp")).convert("RGBA")
     w = 600; h = round(p.height * w / p.width); p = p.resize((w, h), Image.LANCZOS)
     a = np.asarray(p.split()[3]).astype(float)
     a *= np.clip((1.0 - np.arange(h)[:, None] / h) / 0.22, 0, 1)
     p.putalpha(Image.fromarray(a.astype("uint8")))
-    img.alpha_composite(p, (-60, H - h - 20))
+    img.alpha_composite(p, (W - w + 60, H - h - 20))
 
     # ---- title ----
     d = ImageDraw.Draw(img)
@@ -52,5 +52,5 @@ def make(k):
 
     small = F("CaslonText-Italic.ttf", 19)
     note = ("Colonial cloth makers: carding, spinning and weaving at home. Drawing, 19th century")
-    d.text((W - 40 - d.textlength(note, font=small), H - 46), note, font=small, fill=INK + (190,))
+    d.text((40, H - 46), note, font=small, fill=INK + (190,))
     return img
