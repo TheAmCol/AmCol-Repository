@@ -94,3 +94,10 @@ Short single essays (such as Federalist No. 37) use `tools/import_essay.py` with
 
 A text's `sourceName` (for example "Avalon Project") labels its source button; Gutenberg texts are named automatically.
 
+The Federalist No. 37 cover map shows the colonies as they stood in 1775: each trimmed at the Proclamation Line of 1763, Maine labelled as part of Massachusetts, and Vermont shaded as land claimed by New York and New Hampshire. To rebuild its data:
+
+    node tools/thirteen_states.mjs <node_modules with us-atlas and topojson-client>   # state outlines
+    python3 tools/clip_colonies.py                                                   # trim at the line (needs shapely)
+
+The line (`tools/data/proclamation-line-1763.json`) was traced from a reference map and fitted to real coordinates; it is approximate (about 15 km), and is set by hand across the top of New York.
+

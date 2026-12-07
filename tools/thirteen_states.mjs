@@ -13,6 +13,7 @@ const STATES = {
   "Connecticut": ["Connecticut"], "New York": ["New York"], "New Jersey": ["New Jersey"], "Pennsylvania": ["Pennsylvania"],
   "Delaware": ["Delaware"], "Maryland": ["Maryland"], "Virginia": ["Virginia", "West Virginia"],
   "North Carolina": ["North Carolina"], "South Carolina": ["South Carolina"], "Georgia": ["Georgia"],
+  "Vermont": ["Vermont"],   // not one of the thirteen: claimed by New York and New Hampshire
 };
 const out = {};
 for (const [name, parts] of Object.entries(STATES)) {

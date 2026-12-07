@@ -2,8 +2,10 @@
 
 Layers: paper; a close-up of a thirteen-star flag, drawn here, as a faded bar behind
 the title; a map of the thirteen states in 1788, drawn on modern state lines
-(approximate: West Virginia joined to Virginia, and Maine labelled as part of
-Massachusetts, as they were then; Vermont, not one of the thirteen, left blank),
+as they stood before the Revolution: trimmed at the Proclamation Line of 1763
+(tools/data/thirteen-colonies-1763.json, made by tools/clip_colonies.py), Maine
+labelled as part of Massachusetts, and Vermont shaded as land claimed by both
+New York and New Hampshire; approximate),
 with New York, whose people the essay addresses, and Philadelphia, where the
 Convention met, marked (state lines from us-atlas, tools/data/thirteen-states.json; only
 the thirteen are drawn); Madison's painted
@@ -17,9 +19,9 @@ THIRTEEN = ["New Hampshire", "Massachusetts", "Maine", "Rhode Island", "Connecti
             "Pennsylvania", "Delaware", "Maryland", "Virginia", "North Carolina", "South Carolina", "Georgia"]
 # state names as abbreviated on maps of the period, placed by hand (lon, lat)
 LABELS = [("N.H.", (-71.62, 43.75)), ("Maine", (-69.35, 45.35)), ("(Mass.)", (-69.45, 44.95)), ("Mass.", (-72.35, 42.42)),
-          ("R.I.", (-71.0, 41.25)), ("Conn.", (-72.9, 41.62)), ("N.Y.", (-75.4, 42.85)), ("N.J.", (-74.5, 40.32)),
-          ("Penn.", (-77.9, 40.9)), ("Del.", (-75.42, 38.88)), ("Md.", (-77.2, 39.42)), ("Va.", (-80.2, 38.3)),
-          ("N.C.", (-79.6, 35.65)), ("S.C.", (-81.25, 34.15)), ("Ga.", (-83.75, 31.75))]
+          ("R.I.", (-71.0, 41.25)), ("Conn.", (-72.9, 41.62)), ("N.Y.", (-74.75, 42.35)), ("N.J.", (-74.5, 40.32)),
+          ("Penn.", (-76.5, 40.75)), ("Del.", (-75.42, 38.88)), ("Md.", (-77.2, 39.42)), ("Va.", (-78.2, 38.3)),
+          ("N.C.", (-79.6, 35.65)), ("S.C.", (-80.9, 33.95)), ("Ga.", (-82.05, 31.55))]
 
 def flag_bar(k, img, top, bottom):
     """A close-up of a thirteen-star flag (stars in a ring, the 1777 'Betsy Ross' pattern), drawn here,
@@ -78,19 +80,31 @@ def make(k):
     def P(lon, lat): return (BOX[0] + (lon - LON[0]) * kx * s, BOX[3] - (lat - LAT[0]) * s)
 
     m = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(m)
-    states = data("thirteen-states.json")
+    states = data("thirteen-colonies-1763.json")
+    vt = Image.new("RGBA", (W, H), (0, 0, 0, 0)); vd = ImageDraw.Draw(vt)   # Vermont: claimed by N.Y. and N.H.
+    for r in states["Vermont"]:
+        vd.polygon([P(x, y) for x, y in r], fill=(150, 138, 120, 120))
+    hatch = Image.new("L", (W, H), 0); hd = ImageDraw.Draw(hatch)
+    for i in range(-H, W, 9): hd.line([(i, H), (i + H, 0)], fill=255, width=2)
+    vt_mask = np.asarray(vt.split()[3]).astype(float) * (0.55 + 0.45 * (np.asarray(hatch) / 255))
+    vt.putalpha(Image.fromarray(vt_mask.astype("uint8")))
+    m.alpha_composite(vt)
     for name in THIRTEEN:                                      # only the thirteen, in ochre
         for r in states[name]:
             d.polygon([P(x, y) for x, y in r], fill=(196, 160, 104, 170))
     for name in THIRTEEN:
         for r in states[name]:
             d.line([P(x, y) for x, y in r] + [P(*r[0])], fill=INK + (170,), width=2, joint="curve")
+    for r in states["Vermont"]:
+        d.line([P(x, y) for x, y in r] + [P(*r[0])], fill=INK + (110,), width=1, joint="curve")
     sl = F("CaslonText-Italic.ttf", 21)
     for t, ll in LABELS:
         x, y = P(*ll); w = d.textlength(t, font=sl)
         d.text((x - w / 2, y - 12), t, font=sl, fill=INK + (165,))
-    x, y = P(-72.75, 44.05); vt = F("CaslonText-Italic.ttf", 17)
-    d.text((x - d.textlength("Vt.", font=vt) / 2, y - 10), "Vt.", font=vt, fill=INK + (105,))
+    vf = F("CaslonText-Italic.ttf", 16)
+    x, y = P(-72.72, 44.0); d.text((x - d.textlength("Vt.", font=vf) / 2, y - 9), "Vt.", font=vf, fill=INK + (150,))
+    for i, t in enumerate(("Vermont: claimed by", "New York and New Hampshire")):   # in the open space to the west
+        x, y = P(-73.75, 44.75); d.text((x - d.textlength(t, font=vf), y - 9 + i * 20), t, font=vf, fill=INK + (150,))
     lab, big = F("CaslonText-Italic.ttf", 23), F("CaslonText.ttf", 28)
     for name, ll, (dx, dy), main in (("New York", (-74.006, 40.713), (14, -2), True),
                                      ("Philadelphia", (-75.165, 39.953), (-176, -34), True),
@@ -126,5 +140,5 @@ def make(k):
     centre("James Madison", F("CaslonText.ttf", 38), 278, INK)
     centre("as Publius, 1788", F("CaslonText-Italic.ttf", 26), 328, INK + (210,))
     small = F("CaslonText-Italic.ttf", 19)
-    d.text((40, H - 46), "The thirteen states, 1788 (approximate)", font=small, fill=INK + (190,))
+    d.text((40, H - 46), "The thirteen colonies to the Proclamation Line of 1763 (approximate)", font=small, fill=INK + (190,))
     return img
