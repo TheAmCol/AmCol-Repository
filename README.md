@@ -88,3 +88,9 @@ The continents are Europe, North America, South & Central America, Asia and Ocea
 
 This writes `images/continents/<continent>.webp`. To add a continent, add it to `CONTINENTS` in `continent_shapes.mjs` and to `schools.js`.
 
+Short single essays (such as Federalist No. 37) use `tools/import_essay.py` with a settings file in `tools/sources/`. Corrections to the source text are listed there as `[wrong, right]` pairs, each of which must match exactly once:
+
+    python3 tools/import_essay.py tools/sources/federalist-37-avalon.txt tools/sources/federalist-37.json texts/federalist-37.js
+
+A text's `sourceName` (for example "Avalon Project") labels its source button; Gutenberg texts are named automatically.
+

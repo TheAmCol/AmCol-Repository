@@ -1,0 +1,21 @@
+{
+  "title": "The Federalist No. 37",
+  "subtitle": "Concerning the Difficulties of the Convention in Devising a Proper Form of Government",
+  "author": "James Madison",
+  "language": "English",
+  "written": "first published in the Daily Advertiser, New York, January 11, 1788",
+  "edition": "Text from the Avalon Project, Yale Law School",
+  "headnote": "Published under the pen name Publius. Four slips in the online text are corrected against the 1788 printing.",
+  "source": "https://avalon.law.yale.edu/18th_century/fed37.asp",
+  "sourceName": "Avalon Project",
+  "cover": "images/covers/federalist-37.webp",
+  "downloads": true,
+  "skipLines": 4,
+  "part": "Federalist No. 37",
+  "corrections": [
+    ["marks the ermination of the former", "marks the termination of the former"],
+    ["the obscurity which reins in these subjects", "the obscurity which reigns in these subjects"],
+    ["its three great provinces the legislative", "its three great provinces, the legislative"],
+    ["party animosities the disease most incident", "party animosities, the disease most incident"]
+  ]
+}

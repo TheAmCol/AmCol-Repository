@@ -21,6 +21,7 @@
     var main = t.parts.filter(function (p) { return !p.kind; });
     var notes = t.parts.filter(function (p) { return p.kind === "notes"; })[0];
     var sectioned = main.every(function (p) { return p.chapters.length === 1 && !p.chapters[0].label; });
+    if (sectioned && main.length === 1) return main[0].chapters[0].paras.length + " paragraphs";   // a single essay
     var s = sectioned ? main.length + " sections"
       : (main.length > 1 ? main.length + " books, " : "") + main.reduce(function (n, p) { return n + p.chapters.length; }, 0) + " chapters";
     if (notes) s += ", " + notes.chapters.length + " notes";
@@ -68,7 +69,8 @@
       btn("EPUB", "", "downloads/" + id + ".epub", { download: "", title: "Download for e-readers (Kindle, Apple Books, Kobo)" });
       btn("Text file", "", "downloads/" + id + ".txt", { download: "", title: "Download as plain text" });
     }
-    if (t.source && /gutenberg\.org/.test(t.source)) btn("Source: Project Gutenberg", "", t.source, { rel: "noopener", target: "_blank", title: "The source of this text" });
+    var srcName = t.sourceName || (/gutenberg\.org/.test(t.source || "") ? "Project Gutenberg" : "");
+    if (t.source && srcName) btn("Source: " + srcName, "", t.source, { rel: "noopener", target: "_blank", title: "The source of this text" });
   }
 
   function render(t) {
@@ -143,6 +145,7 @@
       text.appendChild(sec);
     });
     header(t, words.length, chapters.length);
+    if (t.parts.length < 2) $("r-toc").hidden = true;   // a single essay needs no contents
     $("r-toc").appendChild(el("h2", null, "Contents"));
     $("r-toc").appendChild(toc);
     if (t.source) {

@@ -41,8 +41,8 @@ window.ENTRIES = [
     date: "January 11, 1788",
     year: 1788,
     kind: "Essay",
-    source: "Avalon Project",
-    url: "https://avalon.law.yale.edu/18th_century/fed37.asp"
+    note: "Madison on why the Convention's task was so hard, and why no plan of government could be faultless. Full text on this site.",
+    onsite: "federalist-37"
   },
   {
     section: "realizing",
