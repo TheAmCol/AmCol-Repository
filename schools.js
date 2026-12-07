@@ -57,7 +57,7 @@ window.SCHOOLS = [
         about: "Defenders of nation, region and inherited culture, wary of foreign intervention and critical of neoconservatism.",
         members: ["taft", "mcdonald", "bradford", "buchanan", "francis"] },
       { id: "neoconservative", name: "Neoconservative",
-        about: "Former liberals and men of the left who turned to conservatism from the 1960s on.",
+        about: "Former liberals and leftists who turned to conservatism from the 1960s on.",
         members: ["kristol", "kirkpatrick", "moynihan"] },
       { id: "straussian", name: "Straussian",
         about: "Leo Strauss and his students: a return to the classical political philosophers against modern relativism and historicism.",
