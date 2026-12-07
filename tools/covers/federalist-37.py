@@ -1,6 +1,7 @@
 """Cover for The Federalist No. 37.
 
-Layers: paper; a map of the thirteen states in 1788, drawn on modern state lines
+Layers: paper; a close-up of a thirteen-star flag, drawn here, as a faded bar behind
+the title; a map of the thirteen states in 1788, drawn on modern state lines
 (approximate: Maine with Massachusetts and West Virginia with Virginia, as then),
 with New York, whose people the essay addresses, and Philadelphia, where the
 Convention met, marked (state lines from us-atlas, tools/data/thirteen-states.json; only
@@ -14,13 +15,58 @@ from PIL import Image, ImageDraw, ImageFilter
 THIRTEEN = ["New Hampshire", "Massachusetts", "Maine", "Rhode Island", "Connecticut", "New York", "New Jersey",
             "Pennsylvania", "Delaware", "Maryland", "Virginia", "West Virginia", "North Carolina", "South Carolina", "Georgia"]
 
+def flag_bar(k, img, top, bottom):
+    """A close-up of a thirteen-star flag (stars in a ring, the 1777 'Betsy Ross' pattern), drawn here,
+    with soft folds; laid across the top of the cover behind the title, faded and light."""
+    W = k.W; H = bottom - top
+    S = 2                                              # draw at double size, then reduce
+    FW, FH = 1900 * S, 1000 * S
+    f = Image.new("RGB", (FW, FH)); d = ImageDraw.Draw(f)
+    red, blue, white = (160, 40, 44), (30, 40, 78), (236, 230, 216)
+    sh = FH / 13
+    for i in range(13):
+        d.rectangle((0, round(i * sh), FW, round((i + 1) * sh)), fill=red if i % 2 == 0 else white)
+    cw, ch = round(FW * 0.42), round(sh * 7)
+    d.rectangle((0, 0, cw, ch), fill=blue)
+    cx, cy, R = cw / 2, ch / 2, ch * 0.34
+    for i in range(13):
+        t = -np.pi / 2 + i * 2 * np.pi / 13
+        sx, sy, r = cx + R * np.cos(t), cy + R * np.sin(t), ch * 0.06
+        pts = []
+        for j in range(10):
+            a = j * np.pi / 5 + t
+            rr = r if j % 2 == 0 else r * 0.4
+            pts.append((sx + rr * np.cos(a - np.pi / 2 + np.pi / 2), sy + rr * np.sin(a - np.pi / 2 + np.pi / 2)))
+        d.polygon(pts, fill=white)
+    # turn it slightly and crop in close, so the ring of stars and the stripes fill the bar
+    f = f.rotate(-14, resample=Image.BICUBIC, expand=True, fillcolor=(236, 230, 216))
+    cwid = int(f.width * 0.80); chei = int(cwid * H / W)
+    cx0, cy0 = int(f.width * 0.06), int(f.height * 0.16)
+    f = f.crop((cx0, cy0, cx0 + cwid, cy0 + chei)).resize((W, H), Image.LANCZOS)
+    a = np.asarray(f).astype(float)
+    # soft folds: broad diagonal light and shadow, plus a fine weave
+    yy, xx = np.mgrid[0:H, 0:W]
+    fold = np.sin((xx * 0.8 + yy * 1.4) / 95.0) * 0.5 + np.sin((xx * 0.5 - yy) / 160.0) * 0.5
+    a *= (1 + 0.16 * fold)[..., None]
+    rng = np.random.default_rng(9)
+    a *= (1 + (rng.random((H, W)) - .5) * 0.06)[..., None]
+    # faded and light: mostly paper, with soft edges all round
+    paper = np.array(k.PAPER, float)
+    a = a * 0.36 + paper * 0.64
+    m = (np.clip(yy / (H * 0.10), 0, 1) * np.clip((H - yy) / (H * 0.30), 0, 1)
+         * np.clip(xx / (W * 0.05), 0, 1) * np.clip((W - xx) / (W * 0.05), 0, 1)) * 0.85
+    layer = Image.fromarray(a.clip(0, 255).astype("uint8")).convert("RGBA")
+    layer.putalpha(Image.fromarray((m * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(6)))
+    img.alpha_composite(layer, (0, top))
+
 def make(k):
     W, H, INK, SEAL, PAPER, F = k.W, k.H, k.INK, k.SEAL, k.PAPER, k.F
     img = k.paper()
+    flag_bar(k, img, 30, 400)
     data = lambda n: json.load(open(os.path.join(k.HERE, "data", n)))
 
     LON, LAT = (-85.5, -66.0), (30.2, 47.8)
-    BOX = (190, 470, 1080, 1412)
+    BOX = (80, 470, 970, 1412)
     kx = np.cos(np.radians(39))
     s = min((BOX[2] - BOX[0]) / ((LON[1] - LON[0]) * kx), (BOX[3] - BOX[1]) / (LAT[1] - LAT[0]))
     def P(lon, lat): return (BOX[0] + (lon - LON[0]) * kx * s, BOX[3] - (lat - LAT[0]) * s)
