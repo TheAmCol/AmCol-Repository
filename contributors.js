@@ -25,6 +25,10 @@ window.CONTRIBUTORS = [
   { id: "cicero",       name: "Cicero",                  born: -106, died: -43,  society: "Roman Republic",                               place: "Arpinum, Latium",                     lat: 41.648, lon: 13.611 },
   { id: "cato-younger", name: "Cato the Younger",        born: -95,  died: -46,  society: "Roman Republic",                               place: "Rome",                                lat: 41.893, lon: 12.483, search: "Cato the Younger" },
   { id: "burke",       name: "Edmund Burke",            born: 1729, died: 1797, society: "Ireland and Great Britain",               place: "Dublin, Ireland",                     lat: 53.347, lon: -6.260 },
+  { id: "carlyle",     name: "Thomas Carlyle",          born: 1795, died: 1881, society: "Scotland and Victorian Britain",          place: "Ecclefechan, Dumfriesshire, Scotland", lat: 55.059, lon: -3.266 },
+  { id: "newman",      name: "John Henry Newman",       born: 1801, died: 1890, society: "England (Oxford and Birmingham)",         place: "City of London, England",             lat: 51.515, lon: -0.085 },
+  { id: "kuehnelt-leddihn", name: "Erik von Kuehnelt-Leddihn", born: 1909, died: 1999, society: "Austria and the United States",    place: "Tobelbad, Styria, Austria",           lat: 46.996, lon: 15.330, search: "Kuehnelt-Leddihn" },
+  { id: "gingrich",    name: "Newt Gingrich",           born: 1943,             society: "United States",                                  place: "Harrisburg, Pennsylvania",       lat: 40.264, lon: -76.884 },
   { id: "madison",     name: "James Madison",           born: 1751, died: 1836, society: "Virginia and the early United States",    place: "Port Conway, Virginia",               lat: 38.180, lon: -77.180 },
   { id: "hamilton",    name: "Alexander Hamilton",      born: 1755, died: 1804, approx: true, society: "British West Indies and the early United States", place: "Charlestown, Nevis",       lat: 17.138, lon: -62.624 },
   { id: "maistre",     name: "Joseph de Maistre",       born: 1753, died: 1821, society: "Savoy, Kingdom of Sardinia",              place: "Chambéry, Savoy",                     lat: 45.564, lon: 5.917, search: "Maistre" },
@@ -85,7 +89,7 @@ window.CONTRIBUTORS.sort(function (a, b) { return a.born - b.born; });
 
 // Every portrait lives at images/painted/<id>.webp. ASSET_VERSION is set by tools/stamp_versions.py
 // so browsers fetch new portraits after an update instead of reusing old copies.
-window.ASSET_VERSION = "b2b677c8";
+window.ASSET_VERSION = "ed60f25a";
 window.CONTRIBUTORS.forEach(function (p) { if (!p.image) p.image = "images/painted/" + p.id + ".webp?v=" + window.ASSET_VERSION; });
 
 // Life dates as shown on the site: "1729–1797", "1938–", "106–43 BC", "c. 470–399 BC"
