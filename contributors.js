@@ -87,7 +87,6 @@ window.CONTRIBUTORS = [
   { id: "xiao-gongqin", name: "Xiao Gongqin",            born: 1945,             society: "China (Shanghai)",                               place: "Xi'an, Shaanxi",                 lat: 34.341, lon: 108.940 },
   { id: "francis",     name: "Dr. Samuel T. Francis",       born: 1947, died: 2005, society: "United States",                           place: "Chattanooga, Tennessee",              lat: 35.046, lon: -85.309 },
   { id: "clarence-thomas", name: "Clarence Thomas",      born: 1948,             society: "United States",                                  place: "Pin Point, Georgia",             lat: 31.987, lon: -81.071, search: "Clarence Thomas" },
-  { id: "torrisi",     name: "Dr. Luke Torrisi",                                society: "Australia (Sydney)",                             place: "Southwestern Sydney, New South Wales", placeLabel: "Grew up", lat: -33.920, lon: 150.924 },
 ];
 
 // Keep everyone in order of birth (people born the same year keep the order above).
@@ -96,7 +95,7 @@ window.CONTRIBUTORS.sort(function (a, b) { return (a.born == null ? Infinity : a
 
 // Every portrait lives at images/painted/<id>.webp. ASSET_VERSION is set by tools/stamp_versions.py
 // so browsers fetch new portraits after an update instead of reusing old copies.
-window.ASSET_VERSION = "5e348a55";
+window.ASSET_VERSION = "ed6546fb";
 window.CONTRIBUTORS.forEach(function (p) { if (!p.image) p.image = "images/painted/" + p.id + ".webp?v=" + window.ASSET_VERSION; });
 
 // Life dates as shown on the site: "1729–1797", "1938–", "106–43 BC", "c. 470–399 BC"
