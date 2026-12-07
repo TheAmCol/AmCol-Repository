@@ -6,8 +6,7 @@ as they stood before the Revolution: trimmed at the Proclamation Line of 1763
 (tools/data/thirteen-colonies-1763.json, made by tools/clip_colonies.py), Maine
 labelled as part of Massachusetts, and Vermont shaded as land claimed by both
 New York and New Hampshire; approximate),
-with New York, whose people the essay addresses, and Philadelphia, where the
-Convention met, marked (state lines from us-atlas, tools/data/thirteen-states.json; only
+with each colony named (state lines from us-atlas, tools/data/thirteen-states.json; only
 the thirteen are drawn); Madison's painted
 portrait over the Atlantic; the title.
 """
@@ -19,8 +18,8 @@ THIRTEEN = ["New Hampshire", "Massachusetts", "Maine", "Rhode Island", "Connecti
             "Pennsylvania", "Delaware", "Maryland", "Virginia", "North Carolina", "South Carolina", "Georgia"]
 # state names as abbreviated on maps of the period, placed by hand (lon, lat)
 LABELS = [("N.H.", (-71.62, 43.75)), ("Maine", (-69.35, 45.35)), ("(Mass.)", (-69.45, 44.95)), ("Mass.", (-72.35, 42.42)),
-          ("R.I.", (-71.0, 41.25)), ("Conn.", (-72.9, 41.62)), ("N.Y.", (-74.75, 42.35)), ("N.J.", (-74.5, 40.32)),
-          ("Penn.", (-76.5, 40.75)), ("Del.", (-75.42, 38.88)), ("Md.", (-77.2, 39.42)), ("Va.", (-78.2, 38.3)),
+          ("R.I.", (-71.0, 41.25)), ("Conn.", (-72.68, 41.68)), ("N.Y.", (-74.75, 42.35)), ("N.J.", (-73.75, 39.75)),
+          ("Penn.", (-76.5, 40.75)), ("Del.", (-74.55, 38.45)), ("Md.", (-77.05, 39.56)), ("Va.", (-78.2, 38.3)),
           ("N.C.", (-79.6, 35.65)), ("S.C.", (-80.9, 33.95)), ("Ga.", (-82.05, 31.55))]
 
 def flag_bar(k, img, top, bottom):
@@ -73,8 +72,8 @@ def make(k):
     flag_bar(k, img, 30, 400)
     data = lambda n: json.load(open(os.path.join(k.HERE, "data", n)))
 
-    LON, LAT = (-85.5, -66.0), (30.2, 47.8)
-    BOX = (80, 470, 970, 1412)
+    LON, LAT = (-84.4, -66.6), (30.25, 47.6)
+    BOX = (14, 405, 1000, 1445)
     kx = np.cos(np.radians(39))
     s = min((BOX[2] - BOX[0]) / ((LON[1] - LON[0]) * kx), (BOX[3] - BOX[1]) / (LAT[1] - LAT[0]))
     def P(lon, lat): return (BOX[0] + (lon - LON[0]) * kx * s, BOX[3] - (lat - LAT[0]) * s)
@@ -97,30 +96,16 @@ def make(k):
             d.line([P(x, y) for x, y in r] + [P(*r[0])], fill=INK + (170,), width=2, joint="curve")
     for r in states["Vermont"]:
         d.line([P(x, y) for x, y in r] + [P(*r[0])], fill=INK + (110,), width=1, joint="curve")
-    sl = F("CaslonText-Italic.ttf", 21)
+    sl = F("CaslonText-Italic.ttf", 27)
     for t, ll in LABELS:
         x, y = P(*ll); w = d.textlength(t, font=sl)
-        d.text((x - w / 2, y - 12), t, font=sl, fill=INK + (165,))
-    vf = F("CaslonText-Italic.ttf", 16)
+        d.text((x - w / 2, y - 15), t, font=sl, fill=INK + (175,))
+    vf = F("CaslonText-Italic.ttf", 21)
     x, y = P(-72.72, 44.0); d.text((x - d.textlength("Vt.", font=vf) / 2, y - 9), "Vt.", font=vf, fill=INK + (150,))
-    for i, t in enumerate(("Vermont: claimed by", "New York and New Hampshire")):   # in the open space to the west
-        x, y = P(-73.75, 44.75); d.text((x - d.textlength(t, font=vf), y - 9 + i * 20), t, font=vf, fill=INK + (150,))
-    lab, big = F("CaslonText-Italic.ttf", 23), F("CaslonText.ttf", 28)
-    for name, ll, (dx, dy), main in (("New York", (-74.006, 40.713), (14, -2), True),
-                                     ("Philadelphia", (-75.165, 39.953), (-176, -34), True),
-                                     ("Boston", (-71.059, 42.36), (12, -12), False),
-                                     ("Richmond", (-77.436, 37.541), (-104, -6), False),
-                                     ("Charleston", (-79.931, 32.776), (-122, -4), False)):
-        x, y = P(*ll); r = 7 if main else 4
-        col = SEAL + (240,) if main else INK + (215,)
-        d.ellipse((x - r, y - r, x + r, y + r), fill=col)
-        d.text((x + dx, y + dy), name, font=big if main else lab, fill=col)
-    x, y = P(-69.6, 41.75); ofont = F("CaslonText-Italic.ttf", 26)
-    d.text((x, y), "Atlantic", font=ofont, fill=(92, 110, 120, 200)); d.text((x + 14, y + 30), "Ocean", font=ofont, fill=(92, 110, 120, 200))
     m = m.filter(ImageFilter.GaussianBlur(0.5))
     a = np.asarray(m.split()[3]).astype(float)
     yy, xx = np.mgrid[0:H, 0:W]
-    a *= np.clip((yy - 470) / 60, 0, 1) * np.clip((1420 - yy) / 20, 0, 1)
+    a *= np.clip((yy - 395) / 40, 0, 1) * np.clip((1452 - yy) / 10, 0, 1)
     m.putalpha(Image.fromarray(a.astype("uint8")))
     img.alpha_composite(m)
 
@@ -140,5 +125,5 @@ def make(k):
     centre("James Madison", F("CaslonText.ttf", 38), 278, INK)
     centre("as Publius, 1788", F("CaslonText-Italic.ttf", 26), 328, INK + (210,))
     small = F("CaslonText-Italic.ttf", 19)
-    d.text((40, H - 46), "The thirteen colonies to the Proclamation Line of 1763 (approximate)", font=small, fill=INK + (190,))
+    d.text((40, H - 46), "The thirteen colonies to the Proclamation Line of 1763", font=small, fill=INK + (190,))
     return img
