@@ -20,13 +20,13 @@ window.SCHOOLS = [
         members: ["burke", "tocqueville", "stephen", "oakeshott", "scruton"] },
       { id: "counter-enlightenment", name: "Counter-Enlightenment",
         about: "Critics of the Enlightenment's faith in abstract reason, and of the revolution it inspired.",
-        members: ["maistre", "dostoevsky", "schmitt"] },
+        members: ["maistre", "dostoevsky", "schmitt", "burke", "carlyle"] },
       { id: "conservative-revolution", name: "Conservative Revolution",
         about: "German thinkers between the wars who sought a new order beyond both liberalism and the old monarchy.",
         members: ["schmitt", "junger"] },
       { id: "one-nation", name: "One-Nation Toryism",
-        about: "British Toryism of national unity and of the duty the governing owe the governed, after Disraeli.",
-        members: ["disraeli", "powell"] },
+        about: "British Toryism of national unity and of the duty the governing owe the governed, named from Disraeli's “two nations” of rich and poor.",
+        members: ["disraeli", "powell", "peel"] },
       { id: "christian-europe", name: "Christian",
         about: "Thinkers for whom the defense of order rests on Christian faith.",
         members: ["maistre", "newman", "dostoevsky", "chesterton", "eliot", "lewis", "kuehnelt-leddihn"] },
@@ -35,10 +35,10 @@ window.SCHOOLS = [
         members: ["cato-elder", "cicero", "cato-younger", "peel", "disraeli", "bismarck", "powell", "thatcher"] },
       { id: "literary-europe", name: "Literary",
         about: "Novelists, poets and essayists who carried the conservative imagination.",
-        members: ["carlyle", "dostoevsky", "chesterton", "eliot", "lewis", "junger"] },
+        members: ["carlyle", "dostoevsky", "chesterton", "eliot", "lewis", "junger", "disraeli", "newman"] },
       { id: "legal-europe", name: "Legal",
         about: "Judges and legal thinkers.",
-        members: ["stephen", "schmitt"] }
+        members: ["stephen", "schmitt", "cicero"] }
     ]
   },
   {
@@ -52,10 +52,10 @@ window.SCHOOLS = [
         members: ["eliot", "voegelin", "weaver", "nisbet", "viereck", "kirk"] },
       { id: "fusionist", name: "Fusionist",
         about: "Frank Meyer's joining of traditional virtue with individual liberty, the creed of National Review's conservatism.",
-        members: ["burnham", "goldwater", "meyer", "reagan", "buckley"] },
+        members: ["burnham", "goldwater", "meyer", "reagan", "buckley", "kuehnelt-leddihn"] },
       { id: "paleoconservative", name: "Paleoconservative",
         about: "Defenders of nation, region and inherited culture, wary of foreign intervention and critical of neoconservatism.",
-        members: ["taft", "mcdonald", "bradford", "buchanan", "francis"] },
+        members: ["taft", "mcdonald", "bradford", "buchanan", "francis", "weaver"] },
       { id: "neoconservative", name: "Neoconservative",
         about: "Former liberals and leftists who turned to conservatism from the 1960s on.",
         members: ["kristol", "kirkpatrick", "moynihan"] },
@@ -67,13 +67,13 @@ window.SCHOOLS = [
         members: ["babbitt", "eliot"] },
       { id: "christian-america", name: "Christian",
         about: "Thinkers for whom the defense of order rests on Christian faith.",
-        members: ["kirk", "schlafly"] },
+        members: ["kirk", "schlafly", "cassius-clay", "buckley"] },
       { id: "statesmen-america", name: "Prudent Statesmen",
         about: "Statesmen who governed with practical wisdom and restraint.",
-        members: ["madison", "hamilton", "roosevelt", "taft", "cassius-clay", "macdonald", "coolidge", "goldwater", "reagan", "gingrich"] },
+        members: ["madison", "hamilton", "roosevelt", "taft", "cassius-clay", "macdonald", "coolidge", "goldwater", "reagan", "gingrich", "kirkpatrick", "moynihan"] },
       { id: "literary-america", name: "Literary",
         about: "Poets, novelists and essayists who carried the conservative imagination.",
-        members: ["santayana", "frost"] },
+        members: ["santayana", "frost", "viereck", "kirk"] },
       { id: "legal-america", name: "Legal",
         about: "Framers, judges and legal thinkers.",
         members: ["madison", "hamilton", "oconnor", "scalia", "clarence-thomas"] }
@@ -125,7 +125,7 @@ window.SCHOOLS = [
         members: ["lee-kuan-yew"] },
       { id: "statesmen-asia", name: "Prudent Statesmen",
         about: "Statesmen who governed with practical wisdom and restraint.",
-        members: ["lee-kuan-yew"] }
+        members: ["lee-kuan-yew", "chiang-kai-shek"] }
     ]
   },
   {
