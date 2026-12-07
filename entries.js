@@ -67,6 +67,17 @@ window.ENTRIES = [
   },
   {
     section: "realizing",
+    title: "Report on the Subject of Manufactures",
+    author: "Alexander Hamilton",
+    date: "December 5, 1791",
+    year: 1791,
+    kind: "Document",
+    note: "Hamilton's report to the House of Representatives as Secretary of the Treasury, making the case for encouraging American manufacturing with duties, bounties and public works.",
+    source: "Founders Online (National Archives)",
+    url: "https://founders.archives.gov/documents/Hamilton/01-10-02-0001-0007"
+  },
+  {
+    section: "realizing",
     title: "Against Rousseau: On the State of Nature and On the Sovereignty of the People",
     book: true,
     author: "Joseph de Maistre",
