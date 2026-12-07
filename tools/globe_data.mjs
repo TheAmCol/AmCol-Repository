@@ -5,7 +5,8 @@
 //   - Russia and Kazakhstan are cut at the Urals and the Ural River: the west is Europe, the east Asia;
 //   - Egypt's Sinai is Asia; Turkish Thrace is Europe; Cyprus is Asia;
 //   - French Guiana is South America; Hawaii is Oceania; New Guinea (with the Aru Islands) is Oceania;
-//   - Mexico is North America; Central America and the Caribbean go with South America.
+//   - Mexico and the Caribbean are North America, except Trinidad and Tobago, Aruba, Bonaire and Curaçao,
+//     which sit on the South American shelf; Central America goes with South America.
 // Each continent's pieces are then joined, so its land shows no inner borders.
 import fs from "fs";
 import { createRequire } from "module";
@@ -24,7 +25,8 @@ function regionOf(c) {
   if (c.cca3 === "MEX") return NA;
   if (c.cca3 === "CYP") return "Asia";
   if (["Europe", "Africa", "Asia", "Oceania"].includes(c.region)) return c.region;
-  if (c.region === "Americas") return ["Central America", "Caribbean", "South America"].includes(c.subregion) ? SCA : NA;
+  if (["TTO", "ABW", "BES", "CUW"].includes(c.cca3)) return SCA;   // on the South American shelf
+  if (c.region === "Americas") return ["Central America", "South America"].includes(c.subregion) ? SCA : NA;
   return null;
 }
 const FIX = { "Kosovo": "Europe", "N. Cyprus": "Asia", "Somaliland": "Africa", "W. Sahara": "Africa", "Fr. S. Antarctic Lands": null };
