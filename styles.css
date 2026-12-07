@@ -465,13 +465,13 @@ main:focus { outline: none; }
   position: absolute; inset: -3%;
   background: center / cover no-repeat;
   opacity: 0; transform: scale(1);
-  filter: sepia(.6) saturate(.75) contrast(.8) brightness(1.1) blur(.5px);
+  filter: sepia(.55) saturate(.8) contrast(.88) brightness(1.06) blur(.3px);
   transition: opacity 2.6s ease, transform 12s linear;
 }
-.hall-slide.is-on { opacity: .5; transform: scale(1.05); }
+.hall-slide.is-on { opacity: .68; transform: scale(1.05); }
 .hall-art::after {
   content: ""; position: absolute; inset: 0;
-  background: radial-gradient(ellipse at 50% 55%, rgba(246,241,231,.1), rgba(246,241,231,.6) 80%),
+  background: radial-gradient(ellipse at 50% 55%, rgba(246,241,231,.05), rgba(246,241,231,.5) 80%),
               linear-gradient(to bottom, rgba(246,241,231,.55), rgba(246,241,231,0) 35%, rgba(246,241,231,0) 70%, rgba(246,241,231,.6));
 }
 .hall-credit { margin: 1.75rem 0 0; text-align: right; font-family: var(--sans); font-size: .78rem; color: var(--muted); min-height: 1.2em; }
