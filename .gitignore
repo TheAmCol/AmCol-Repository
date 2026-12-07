@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 tools/sources/generative-principle/assembled.json
 tools/sources/generative-principle/corrected.json
+tools/sources/letters-on-the-inquisition/swaps.json
+tools/sources/letters-on-the-inquisition/draft.txt

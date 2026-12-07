@@ -105,6 +105,11 @@ Maistre's Essay on the Generative Principle comes from a scanned book (the 1847 
     python3 -I assemble.py && python3 -I corrections.py && python3 -I build_gp.py
     cd ../../.. && python3 -I tools/make_cover.py generative-principle && python3 -I tools/build_downloads.py generative-principle
 
+Maistre's Letters on the Spanish Inquisition (the 1838 London edition, Internet Archive item `lettersonspanis00maisuoft`) was read afresh with Tesseract from the scan's own black-and-white text layer, because the Archive's text drops the book's many dashes. The scripts are in `tools/sources/letters-on-the-inquisition/`: `ocr.py` reads each page, `rules.py` finds the rule above each page's footnotes, `flat.py` and `assemble.py` join the pages into paragraphs and notes (`assembled.json`), and `build_inq.py` writes the text file. It settles letters Tesseract misreads in this typeface (c for e and the like) by checking the Archive's text (`archive.txt`), and applies the hand corrections in `corrections.py`, each checked against the page images. From that folder:
+
+    python3 -I build_inq.py
+    cd ../../.. && python3 -I tools/make_cover.py letters-on-the-inquisition && python3 -I tools/build_downloads.py letters-on-the-inquisition
+
 Texts transcribed by the Text Creation Partnership (Evans, EEBO and ECCO; Phase I texts are CC0) can be read from their TEI XML with `tools/import_tcp.py`, which works the same way, with fills for illegible spots (`gaps`).
 
 The Federalist No. 37 cover map shows the colonies as they stood in 1775: each trimmed at the Proclamation Line of 1763, Maine labelled as part of Massachusetts, and Vermont shaded as land claimed by New York and New Hampshire. To rebuild its data:

@@ -119,6 +119,17 @@ window.ENTRIES = [
   },
   {
     section: "realizing",
+    title: "Letters on the Spanish Inquisition",
+    book: true,
+    author: "Joseph de Maistre",
+    date: "1815 (English version, London, 1838)",
+    year: 1815,
+    kind: "Book",
+    note: "Letters written at Moscow to a Russian nobleman, arguing that the Inquisition was a royal court, not a priestly one, and that it spared Spain the religious wars of its neighbours. Full text of John Fletcher's 1838 English version, with his notes, on this site.",
+    onsite: "letters-on-the-inquisition"
+  },
+  {
+    section: "realizing",
     title: "Democracy in America",
     book: true,
     author: "Alexis de Tocqueville",
