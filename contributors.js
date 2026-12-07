@@ -76,6 +76,7 @@ window.CONTRIBUTORS = [
   { id: "kirkpatrick",  name: "Jeane Kirkpatrick",       born: 1926, died: 2006, society: "United States",                                  place: "Duncan, Oklahoma",               lat: 34.502, lon: -97.958 },
   { id: "moynihan",     name: "Daniel Patrick Moynihan", born: 1927, died: 2003, society: "United States",                                  place: "Tulsa, Oklahoma",                lat: 36.154, lon: -95.993 },
   { id: "buckley",     name: "William F. Buckley Jr.",  born: 1925, died: 2008, society: "United States (New York and Connecticut)", place: "New York City",                     lat: 40.739, lon: -73.990, search: "Buckley" },
+  { id: "getatchew-haile", name: "Getatchew Haile",     born: 1931, died: 2021, society: "Ethiopia and the United States",          place: "Tute, Shenkora, Shewa, Ethiopia",     lat: 9.000, lon: 39.400, search: "Getatchew", short: "Getatchew" },
   { id: "lee-kuan-yew", name: "Lee Kuan Yew",            born: 1923, died: 2015, society: "Singapore",                                      place: "Singapore, Straits Settlements", lat: 1.290, lon: 103.852, search: "Lee Kuan Yew" },
   { id: "mcdonald",    name: "Forrest McDonald",        born: 1927, died: 2016, society: "United States (Texas and Alabama)",       place: "Orange, Texas",                       lat: 30.093, lon: -93.736 },
   { id: "oconnor",      name: "Sandra Day O’Connor",   born: 1930, died: 2023, society: "United States",                                  place: "El Paso, Texas",                 lat: 31.759, lon: -106.487, search: "O'Connor" },
@@ -100,7 +101,7 @@ window.CONTRIBUTORS.sort(function (a, b) { return (a.born == null ? Infinity : a
 
 // Every portrait lives at images/painted/<id>.webp. ASSET_VERSION is set by tools/stamp_versions.py
 // so browsers fetch new portraits after an update instead of reusing old copies.
-window.ASSET_VERSION = "a691094a";
+window.ASSET_VERSION = "79eb266f";
 window.CONTRIBUTORS.forEach(function (p) { if (!p.image) p.image = "images/painted/" + p.id + ".webp?v=" + window.ASSET_VERSION; });
 
 // Life dates as shown on the site: "1729–1797", "1938–", "106–43 BC", "c. 470–399 BC"

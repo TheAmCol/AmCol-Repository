@@ -115,6 +115,14 @@ window.SCHOOLS = [
     ]
   },
   {
+    continent: "Africa", map: "images/continents/africa.webp",
+    schools: [
+      { id: "ethiopian-constitutional-monarchist", name: "Ethiopian Constitutional Monarchist",
+        about: "Defenders of the constitutional order of the Solomonic monarchy and the Ethiopian Orthodox Church, under the constitutions of 1931 and 1955, against the Marxist revolution of 1974.",
+        members: ["getatchew-haile"] }
+    ]
+  },
+  {
     continent: "Asia", map: "images/continents/asia.webp",
     schools: [
       { id: "confucian", name: "Proto-Conservative: Confucian",

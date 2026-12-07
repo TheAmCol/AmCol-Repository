@@ -16,6 +16,7 @@ const CONTINENTS = {   // centre and the box to fit (west, south, east, north)
   "south-central-america":   { c: [-72, -12], box: [-105, -56, -34, 30] },
   "asia":                    { c: [100, 34],  box: [58, -8, 146, 62] },
   "oceania":                 { c: [150, -28], box: [112, -48, 180, -2] },
+  "africa":                  { c: [20, 2],    box: [-20, -36, 53, 38] },
 };
 // project to a list of rings / lines of [x, y]
 function rings(proj, geo) {
