@@ -48,6 +48,7 @@ window.CONTRIBUTORS = [
   { id: "chen-yinke",   name: "Chen Yinke",              born: 1890, died: 1969, society: "China",                                          place: "Changsha, Hunan",                lat: 28.228, lon: 112.939 },
   { id: "junger",       name: "Ernst Jünger",            born: 1895, died: 1998, society: "Germany",                                        place: "Heidelberg, Baden",              lat: 49.398, lon: 8.672, search: "Jünger" },
   { id: "lewis",       name: "C. S. Lewis",             born: 1898, died: 1963, society: "Ireland and England",                     place: "Belfast, Ireland (now Northern Ireland)", lat: 54.597, lon: -5.930 },
+  { id: "strauss",      name: "Leo Strauss",             born: 1899, died: 1973, society: "Germany and the United States",                  place: "Kirchhain, Hesse, Germany",      lat: 50.817, lon: 8.927 },
   { id: "voegelin",    name: "Eric Voegelin",           born: 1901, died: 1985, society: "Germany, Austria and the United States",  place: "Cologne, Germany",                    lat: 50.938, lon: 6.960 },
   { id: "oakeshott",   name: "Michael Oakeshott",       born: 1901, died: 1990, society: "England",                                 place: "Chelsfield, Kent",                    lat: 51.357, lon: 0.131 },
   { id: "burnham",     name: "James Burnham",           born: 1905, died: 1987, society: "United States",                           place: "Chicago, Illinois",                   lat: 41.878, lon: -87.630 },
@@ -57,9 +58,12 @@ window.CONTRIBUTORS = [
   { id: "reagan",      name: "Ronald Reagan",           born: 1911, died: 2004, society: "United States",                           place: "Tampico, Illinois",                   lat: 41.630, lon: -89.786 },
   { id: "powell",       name: "Enoch Powell",            born: 1912, died: 1998, society: "Great Britain",                                  place: "Stechford, Birmingham",          lat: 52.484, lon: -1.808 },
   { id: "gomez-davila", name: "Nicolás Gómez Dávila",    born: 1913, died: 1994, society: "Colombia",                                       place: "Bogotá, Colombia",               lat: 4.711, lon: -74.072, search: "Gómez Dávila" },
+  { id: "kristol",      name: "Irving Kristol",          born: 1920, died: 2009, society: "United States",                                  place: "Brooklyn, New York",             lat: 40.678, lon: -73.944 },
   { id: "nisbet",      name: "Robert Nisbet",           born: 1913, died: 1996, society: "United States",                           place: "Los Angeles, California",             lat: 34.052, lon: -118.244 },
   { id: "viereck",     name: "Peter Viereck",           born: 1916, died: 2006, society: "United States",                           place: "New York City",                       lat: 40.739, lon: -73.990 },
   { id: "kirk",        name: "Russell Kirk",            born: 1918, died: 1994, society: "United States (Michigan)",                place: "Plymouth, Michigan",                  lat: 42.371, lon: -83.470 },
+  { id: "kirkpatrick",  name: "Jeane Kirkpatrick",       born: 1926, died: 2006, society: "United States",                                  place: "Duncan, Oklahoma",               lat: 34.502, lon: -97.958 },
+  { id: "moynihan",     name: "Daniel Patrick Moynihan", born: 1927, died: 2003, society: "United States",                                  place: "Tulsa, Oklahoma",                lat: 36.154, lon: -95.993 },
   { id: "buckley",     name: "William F. Buckley Jr.",  born: 1925, died: 2008, society: "United States (New York and Connecticut)", place: "New York City",                     lat: 40.739, lon: -73.990, search: "Buckley" },
   { id: "lee-kuan-yew", name: "Lee Kuan Yew",            born: 1923, died: 2015, society: "Singapore",                                      place: "Singapore, Straits Settlements", lat: 1.290, lon: 103.852, search: "Lee Kuan Yew" },
   { id: "mcdonald",    name: "Forrest McDonald",        born: 1927, died: 2016, society: "United States (Texas and Alabama)",       place: "Orange, Texas",                       lat: 30.093, lon: -93.736 },
@@ -78,7 +82,7 @@ window.CONTRIBUTORS.sort(function (a, b) { return a.born - b.born; });
 
 // Every portrait lives at images/painted/<id>.webp. ASSET_VERSION is set by tools/stamp_versions.py
 // so browsers fetch new portraits after an update instead of reusing old copies.
-window.ASSET_VERSION = "83562831";
+window.ASSET_VERSION = "31f0a644";
 window.CONTRIBUTORS.forEach(function (p) { if (!p.image) p.image = "images/painted/" + p.id + ".webp?v=" + window.ASSET_VERSION; });
 
 // Life dates as shown on the site: "1729–1797", "1938–", "106–43 BC", "c. 470–399 BC"
