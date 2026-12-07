@@ -13,6 +13,7 @@
     place    birthplace as shown on their page and the map
     lat/lon  birthplace coordinates for the map pin
     search   optional: the word used to find their readings (defaults to last name)
+    short    optional: the name used in sentences on their page (defaults to the search word)
     image    the painted portrait in images/painted/ (see the README)
 */
 
@@ -25,7 +26,7 @@ window.CONTRIBUTORS = [
   { id: "cicero",       name: "Cicero",                  born: -106, died: -43,  society: "Roman Republic",                               place: "Arpinum, Latium",                     lat: 41.648, lon: 13.611 },
   { id: "cato-younger", name: "Cato the Younger",        born: -95,  died: -46,  society: "Roman Republic",                               place: "Rome",                                lat: 41.893, lon: 12.483, search: "Cato the Younger" },
   { id: "burke",       name: "Edmund Burke",            born: 1729, died: 1797, society: "Ireland and Great Britain",               place: "Dublin, Ireland",                     lat: 53.347, lon: -6.260 },
-  { id: "cassius-clay", name: "Cassius Marcellus Clay",  born: 1810, died: 1903, society: "United States (Kentucky)",                place: "White Hall, Madison County, Kentucky", lat: 37.795, lon: -84.338, search: "Cassius" },
+  { id: "cassius-clay", name: "Cassius Marcellus Clay",  born: 1810, died: 1903, society: "United States (Kentucky)",                place: "White Hall, Madison County, Kentucky", lat: 37.795, lon: -84.338, search: "Cassius", short: "Clay" },
   { id: "macdonald",   name: "Sir John A. Macdonald",   born: 1815, died: 1891, society: "Upper Canada and the Dominion of Canada", place: "Glasgow, Scotland",                   lat: 55.861, lon: -4.251 },
   { id: "coolidge",    name: "Calvin Coolidge",         born: 1872, died: 1933, society: "United States (Vermont and Massachusetts)", place: "Plymouth Notch, Vermont",            lat: 43.535, lon: -72.739 },
   { id: "carlyle",     name: "Thomas Carlyle",          born: 1795, died: 1881, society: "Scotland and Victorian Britain",          place: "Ecclefechan, Dumfriesshire, Scotland", lat: 55.059, lon: -3.266 },

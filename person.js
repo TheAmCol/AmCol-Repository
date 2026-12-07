@@ -42,7 +42,7 @@
     $("p-schools-row").hidden = false;
   }
   $("p-map").href = "map.html#" + p.id;
-  Array.prototype.forEach.call(document.querySelectorAll(".p-short"), function (n) { n.textContent = last; });
+  Array.prototype.forEach.call(document.querySelectorAll(".p-short"), function (n) { n.textContent = p.short || last; });
 
   // Readings by them (author), and about them (named in the title or note)
   var word = new RegExp("\\b" + last.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b");
