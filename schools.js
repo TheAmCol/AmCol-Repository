@@ -70,7 +70,7 @@ window.SCHOOLS = [
         members: ["kirk", "schlafly"] },
       { id: "statesmen-america", name: "Prudent Statesmen",
         about: "Statesmen who governed with practical wisdom and restraint.",
-        members: ["madison", "hamilton", "roosevelt", "taft", "goldwater", "reagan", "gingrich"] },
+        members: ["madison", "hamilton", "roosevelt", "taft", "cassius-clay", "macdonald", "coolidge", "goldwater", "reagan", "gingrich"] },
       { id: "literary-america", name: "Literary",
         about: "Poets, novelists and essayists who carried the conservative imagination.",
         members: ["santayana", "frost"] },
