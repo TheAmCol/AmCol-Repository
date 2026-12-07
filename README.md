@@ -88,7 +88,7 @@ The continents are Europe, North America, South & Central America, Asia and Ocea
 
 This writes `images/continents/<continent>.webp`. To add a continent, add it to `CONTINENTS` in `continent_shapes.mjs` and to `schools.js`.
 
-Short single essays (such as Federalist No. 37) use `tools/import_essay.py` with a settings file in `tools/sources/`. Corrections to the source text are listed there as `[wrong, right]` pairs, each of which must match exactly once:
+Short single essays (such as Federalist Nos. 37 and 51) use `tools/import_essay.py` with a settings file in `tools/sources/`. Corrections to the source text are listed there as `[wrong, right]` pairs, each of which must match exactly once:
 
     python3 tools/import_essay.py tools/sources/federalist-37-avalon.txt tools/sources/federalist-37.json texts/federalist-37.js
 
@@ -100,4 +100,6 @@ The Federalist No. 37 cover map shows the colonies as they stood in 1775: each t
     python3 tools/clip_colonies.py                                                   # trim at the line (needs shapely)
 
 The line (`tools/data/proclamation-line-1763.json`) was traced from a reference map and fitted to real coordinates; it is approximate (about 15 km), and is set by hand across the top of New York.
+
+Federalist covers share one design (`tools/covers/federalist_common.py`); each essay's recipe (`federalist-37.py`, `federalist-51.py`) just sets its number. Copy one for the next essay.
 

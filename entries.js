@@ -48,11 +48,11 @@ window.ENTRIES = [
     section: "realizing",
     title: "The Federalist Papers No. 51: The Structure of the Government Must Furnish the Proper Checks and Balances Between the Different Departments",
     author: "James Madison",
-    date: "February 8, 1788",
+    date: "February 6, 1788",
     year: 1788,
     kind: "Essay",
-    source: "Avalon Project",
-    url: "https://avalon.law.yale.edu/18th_century/fed51.asp"
+    note: "Madison on checks and balances: \u201cAmbition must be made to counteract ambition.\u201d Full text on this site.",
+    onsite: "federalist-51"
   },
   {
     section: "realizing",

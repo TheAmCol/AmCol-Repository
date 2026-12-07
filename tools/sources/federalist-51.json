@@ -1,0 +1,22 @@
+{
+  "title": "The Federalist No. 51",
+  "subtitle": "The Structure of the Government Must Furnish the Proper Checks and Balances Between the Different Departments",
+  "author": "James Madison",
+  "language": "English",
+  "written": "first published in the Independent Journal, New York, February 6, 1788",
+  "edition": "Text from the Avalon Project, Yale Law School",
+  "headnote": "Published under the pen name Publius. Madison and Hamilton both later claimed it; it is now generally credited to Madison. Five slips in the online text are corrected against the 1788 printing.",
+  "source": "https://avalon.law.yale.edu/18th_century/fed51.asp",
+  "sourceName": "Avalon Project",
+  "cover": "images/covers/federalist-51.webp",
+  "downloads": true,
+  "skipLines": 4,
+  "part": "Federalist No. 51",
+  "corrections": [
+    ["be gradnally induced", "be gradually induced"],
+    ["a check on the other that the private interest", "a check on the other; that the private interest"],
+    ["independent of the majority that is, of the society itself", "independent of the majority, that is, of the society itself"],
+    ["to the federal Constitution it will be found", "to the federal Constitution, it will be found"],
+    ["Confederacies, or States oppressive combinations", "Confederacies, or States, oppressive combinations"]
+  ]
+}
