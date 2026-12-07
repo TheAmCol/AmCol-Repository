@@ -896,33 +896,39 @@ body.is-reading-aloud .player-tab-dot { display: inline-block; animation: tabpul
 .reader-fn:target { scroll-margin-top: 30vh; }
 .book-subtitle { margin: -.2rem 0 1rem; max-width: 38rem; font-style: italic; font-size: 1.1rem; line-height: 1.45; color: var(--muted); }
 
-/* ---------- Schools of thought (Contributors page) ---------- */
+/* ---------- Schools of thought ---------- */
 
-.schools-section { border-top: 1px solid var(--ink); padding: 3.5rem 0 4.5rem; }
-.schools-section h2 { font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.1; margin: 0 0 .75rem; }
-.schools-section .section-lede { margin-bottom: 1.5rem; }
-.schools-nav { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; font-family: var(--sans); font-size: .95rem; margin-bottom: 2.5rem;
-  padding-bottom: 1rem; border-bottom: 1px solid var(--rule); }
+.schools-page section.schools-section { max-width: 84rem; border-top: 1px solid var(--ink); padding: 2rem 0 4.5rem; }
+.schools-nav { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; font-family: var(--sans); font-size: .95rem; margin-bottom: 1.75rem; }
 .schools-nav a { color: var(--drapery); text-underline-offset: .2em; }
-.continent { scroll-margin-top: 1.5rem; }
-.continent + .continent { margin-top: 3.25rem; }
-.continent-name { font-family: var(--display); font-weight: 400; font-size: clamp(1.6rem, 3vw, 2.1rem); margin: 0 0 1.25rem; }
-.school-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1.1rem; }
-.school { border-top: 2px solid var(--ink); padding: .9rem 0 .4rem; scroll-margin-top: 1.5rem; }
-.school.is-empty { border-top-color: var(--rule); }
-.school.is-target { background: var(--paper-deep); box-shadow: 0 0 0 .6rem var(--paper-deep); }
-.school h4 { font-size: 1.2rem; margin: 0 0 .35rem; }
-.school-about { font-size: .95rem; line-height: 1.5; color: var(--muted); margin: 0 0 .8rem; }
-.school-empty { font-family: var(--sans); font-size: .85rem; font-style: italic; color: var(--muted); margin: 0; }
-.school-members { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem .5rem; }
-.school-members a { display: inline-flex; align-items: center; gap: .45rem; padding: .2rem .7rem .2rem .2rem; border: 1px solid var(--rule);
-  border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; font-family: var(--sans); font-size: .85rem; }
-.school-members a:hover { border-color: var(--ink); }
-.school-members a:focus-visible { outline: 2px solid var(--drapery); outline-offset: 2px; }
-.school-members img { width: 1.9rem; height: 1.9rem; border-radius: 50%; object-fit: cover; object-position: 50% 18%; background: var(--paper-deep); }
+/* one column per continent; on narrow screens the columns scroll sideways */
+.continent-cols { display: grid; grid-template-columns: repeat(5, minmax(12.5rem, 1fr)); gap: 1.6rem; align-items: start;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 0; padding-bottom: .5rem; overscroll-behavior-x: contain; }
+.continent { scroll-snap-align: start; scroll-margin-top: 1rem; min-width: 0; }
+.continent-map { margin: 0 0 .8rem; }
+.continent-map img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--rule);
+  box-shadow: 0 1px 2px rgba(42,30,22,.12), 0 8px 18px -12px rgba(42,30,22,.5); }
+.continent-name { font-family: var(--display); font-weight: 400; font-size: 1.45rem; line-height: 1.15; margin: 0 0 .7rem;
+  padding-bottom: .55rem; border-bottom: 2px solid var(--ink); }
+.school { padding: .55rem 0 .65rem; border-bottom: 1px solid var(--rule); scroll-margin-top: 6rem; }
+.school.is-target { background: var(--paper-deep); box-shadow: 0 0 0 .4rem var(--paper-deep); }
+.school h4 { margin: 0; font-size: 1rem; line-height: 1.3; }
+.school-toggle { all: unset; cursor: pointer; font: inherit; font-weight: 700; color: var(--ink); display: inline; }
+.school-toggle::after { content: "+"; font-family: var(--sans); font-weight: 400; font-size: .8em; color: var(--muted); margin-left: .35em; }
+.school-toggle[aria-expanded="true"]::after { content: "\2212"; }
+.school-toggle:hover { text-decoration: underline; text-underline-offset: .2em; }
+.school-toggle:focus-visible { outline: 2px solid var(--drapery); outline-offset: 2px; }
+.school-about { font-size: .88rem; line-height: 1.45; color: var(--muted); margin: .35rem 0 .1rem; }
+.school-members { list-style: none; margin: .3rem 0 0; padding: 0; font-family: var(--sans); font-size: .84rem; line-height: 1.55; }
+.school-members a { color: var(--ink); text-decoration: none; }
+.school-members a:hover, .school-members a:focus-visible { color: var(--drapery); text-decoration: underline; text-underline-offset: .2em; }
+.school-none, .school-empty { font-family: var(--sans); font-size: .82rem; font-style: italic; color: var(--muted); margin: .25rem 0 0; }
+.school.is-empty .school-toggle { color: var(--muted); }
+@media (max-width: 1100px) { .continent-cols { grid-template-columns: repeat(5, minmax(15rem, 1fr)); } }
+@media (max-width: 560px)  { .continent-cols { grid-template-columns: repeat(5, 82vw); gap: 1.1rem; } }
+@media (prefers-reduced-motion: reduce) { .continent-cols { scroll-behavior: auto; } }
 .p-school-line { display: block; }
 .p-school-line + .p-school-line { margin-top: .25rem; }
 .person-facts dd a { color: var(--drapery); text-underline-offset: .2em; }
-.schools-page .schools-section { border-top: 1px solid var(--ink); padding-top: 2.5rem; }
 .schools-pointer { font-family: var(--sans); font-size: 1rem; border-top: 1px solid var(--rule); padding: 1.1rem 0 2.5rem; margin: 0; }
 .schools-pointer a { color: var(--drapery); text-underline-offset: .2em; }

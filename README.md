@@ -80,3 +80,11 @@ Voices: the device's own voices (free, instant), or a natural AI voice (Kokoro-8
 ## Schools of thought
 
 `schools.js` groups the thinkers by continent and then by school (Burkean, Fusionist, Xueheng School, and so on). To place a thinker, add their id from `contributors.js` to a school's `members`; a thinker can be in several schools, on more than one continent. To add a school, add an entry with an `id`, `name`, one-line `about` and `members` (which can be empty). The Schools tab (`schools.html`, drawn by `schools-view.js`) shows the whole list, and each thinker's page lists their schools with links back to it.
+
+The continents are Europe, North America, South & Central America, Asia and Oceania, shown as side-by-side columns. Each column's map is drawn from Natural Earth data in an engraved-map style:
+
+    node tools/continent_shapes.mjs <path to node_modules with d3-geo, topojson-client and world-atlas> /tmp/continents.json
+    python3 tools/make_continent_maps.py /tmp/continents.json
+
+This writes `images/continents/<continent>.webp`. To add a continent, add it to `CONTINENTS` in `continent_shapes.mjs` and to `schools.js`.
+

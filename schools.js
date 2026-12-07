@@ -4,11 +4,13 @@
 
   To place a thinker in a school, add their id (from contributors.js) to that
   school's "members". A thinker can be in as many schools as fit, on more than
-  one continent. A school with no members shows as "No thinkers added yet."
+  one continent. A school with no members shows as "None yet"; a continent with
+  no schools shows as "No thinkers added yet." Each continent's map is drawn by
+  tools/make_continent_maps.py.
 */
 window.SCHOOLS = [
   {
-    continent: "Europe",
+    continent: "Europe", map: "images/continents/europe.webp",
     schools: [
       { id: "proto-classical", name: "Proto-Conservative: Greece and Rome",
         about: "Ancient philosophers and statesmen whose ideas of virtue, order and the mixed constitution later conservatives drew on.",
@@ -40,7 +42,7 @@ window.SCHOOLS = [
     ]
   },
   {
-    continent: "North America",
+    continent: "North America", map: "images/continents/north-america.webp",
     schools: [
       { id: "burkean-america", name: "Burkean",
         about: "American heirs of Burke's prudence and respect for inherited institutions.",
@@ -75,7 +77,7 @@ window.SCHOOLS = [
     ]
   },
   {
-    continent: "Latin America",
+    continent: "South & Central America", map: "images/continents/south-central-america.webp",
     schools: [
       { id: "burkean-latin-america", name: "Burkean",
         about: "Conservatives who looked to Burke in building order after independence.",
@@ -95,7 +97,7 @@ window.SCHOOLS = [
     ]
   },
   {
-    continent: "Asia",
+    continent: "Asia", map: "images/continents/asia.webp",
     schools: [
       { id: "confucian", name: "Proto-Conservative: Confucian",
         about: "The teaching of ritual, filial piety and government by virtue, the root of the Chinese conservative tradition.",
@@ -122,6 +124,10 @@ window.SCHOOLS = [
         about: "Statesmen who governed with practical wisdom and restraint.",
         members: ["lee-kuan-yew"] }
     ]
+  },
+  {
+    continent: "Oceania", map: "images/continents/oceania.webp",
+    schools: []
   }
 ];
 
