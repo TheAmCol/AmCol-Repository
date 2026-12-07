@@ -94,11 +94,13 @@ Short single essays (such as Federalist Nos. 37 and 51) use `tools/import_essay.
 
 A text's `sourceName` (for example "Avalon Project") labels its source button; Gutenberg texts are named automatically.
 
-Texts transcribed by the Text Creation Partnership (Evans, EEBO and ECCO; Phase I texts are CC0) use `tools/import_tcp.py`, which reads the TEI XML. The settings file adds section breaks and titles, fills for illegible spots (`gaps`) and keying corrections, each of which must match exactly once. Hamilton's Report on Manufactures is built this way from the 1791 printing:
+Documents copied from Founders Online use `tools/import_founders.py`. It keeps the document, strips the editors' note numbers (checking they run in order) and leaves out their notes, drops the editors' brackets, and applies the section breaks, symbol replacements and corrections in the settings file. Hamilton's Report on Manufactures is built this way:
 
-    python3 -I tools/import_tcp.py tools/sources/report-on-manufactures.json tools/sources/hamilton-manufactures-evans-N18443.xml report-on-manufactures
+    python3 -I tools/import_founders.py tools/sources/report-on-manufactures.json tools/sources/hamilton-manufactures-founders.txt report-on-manufactures
     python3 -I tools/make_cover.py report-on-manufactures
     python3 -I tools/build_downloads.py report-on-manufactures
+
+Texts transcribed by the Text Creation Partnership (Evans, EEBO and ECCO; Phase I texts are CC0) can be read from their TEI XML with `tools/import_tcp.py`, which works the same way, with fills for illegible spots (`gaps`).
 
 The Federalist No. 37 cover map shows the colonies as they stood in 1775: each trimmed at the Proclamation Line of 1763, Maine labelled as part of Massachusetts, and Vermont shaded as land claimed by New York and New Hampshire. To rebuild its data:
 

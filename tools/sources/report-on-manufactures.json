@@ -3,38 +3,49 @@
   "author": "Alexander Hamilton",
   "language": "English",
   "written": "presented to the House of Representatives, December 5, 1791",
-  "edition": "Text of the first printing (Philadelphia: Childs and Swaine, 1791), as transcribed by the Evans Text Creation Partnership",
-  "headnote": "Hamilton wrote the report as Secretary of the Treasury, in answer to the House's order of January 15, 1790. He wrote it without chapters; the section breaks and titles are this site's, and his own numbered heads are kept in the text. Fifteen illegible spots in the transcription are filled, and thirteen keying slips corrected, against the version in Founders Online. The long s is printed as s; Hamilton's spelling is kept.",
-  "source": "https://github.com/textcreationpartnership/N18443",
-  "sourceName": "Evans Text Creation Partnership",
+  "edition": "Text of Hamilton's final version, from *The Papers of Alexander Hamilton*, vol. 10, as published by Founders Online (National Archives)",
+  "headnote": "Hamilton wrote the report as Secretary of the Treasury, in answer to the House's order of January 15, 1790. This is the copy sent to Congress, written out by clerks with additions in Hamilton's hand; his additions are given here without the editors' brackets, and a few letters lost from damaged pages are as the editors supplied them. The spelling is the manuscript's. The editors' notes are left out. He wrote the report without chapters; the section breaks and titles are this site's, and the list of established manufactures, set out as a table in the manuscript, is printed as running text. The old per sign is printed as \"per\", and ⅔ as 2/3.",
+  "source": "https://founders.archives.gov/documents/Hamilton/01-10-02-0001-0007",
+  "sourceName": "Founders Online",
   "cover": "images/covers/report-on-manufactures.webp",
   "downloads": true,
-  "front": {
-    "heading": "Letter of transmittal",
-    "paras": [
-      "TREASURY DEPARTMENT, _December 5th, 1791._",
-      "SIR,",
-      "I have the honor to send herewith a Report, on the subject of Manufactures, pursuant to an order of the House of Representatives of the 15th day of January, 1790.",
-      "I have the honor to be, With perfect respect, SIR, Your obedient and Humble servant,",
-      "ALEXANDER HAMILTON, _Secretary of the Treasury._",
-      "_The Honorable the SPEAKER Of the House of Representatives._"
-    ]
+  "start": "The Secretary of the Treasury in obedience",
+  "end": "Secy of the Treasury]",
+  "firstNote": 125,
+  "lastNote": 261,
+  "list": {
+    "from": "I",
+    "to": "XVII\t\tGunpowder"
   },
-  "opening": [
-    "THE SECRETARY OF THE TREASURY, in obedience to the order of the House of Representatives, of the 15th day of January, 1790, has applied his attention, at as early a period as his other duties would permit, to the subject of MANUFACTURES; and particularly to the means of promoting such as will tend to render the UNITED STATES independent on foreign nations, for military and other essential supplies. And he thereupon respectfully submits the following",
-    "REPORT."
+  "symbols": [
+    [
+      "⅌. ",
+      "per "
+    ],
+    [
+      "⅌ ",
+      "per "
+    ],
+    [
+      "⅔¾",
+      "2/3 3/4"
+    ],
+    [
+      "⅔",
+      "2/3"
+    ]
   ],
   "sections": [
     [
-      "THE expediency of encouraging manufactures",
+      "The Secretary of the Treasury in obedience",
       "The objections stated, and whether manufacturing labor is productive"
     ],
     [
-      "II. But without contending",
+      "II But without contending",
       "How manufactures add to the produce of a society"
     ],
     [
-      "III. Previously to a further",
+      "III Previously to a further",
       "The particular situation of the United States"
     ],
     [
@@ -70,196 +81,82 @@
       "The choice of objects"
     ],
     [
-      "HEAD:IRON.",
+      "HEAD:Iron",
       "Iron"
     ],
     [
-      "HEAD:COPPER.",
+      "HEAD:Copper",
       "Copper"
     ],
     [
-      "HEAD:LEAD.",
+      "HEAD:Lead",
       "Lead"
     ],
     [
-      "HEAD:FOSSIL COAL.",
+      "HEAD:Fossil Coal",
       "Fossil coal"
     ],
     [
-      "HEAD:WOOD.",
+      "HEAD:Wood",
       "Wood"
     ],
     [
-      "HEAD:SKINS.",
+      "HEAD:Skins",
       "Skins"
     ],
     [
-      "HEAD:GRAIN.",
+      "HEAD:Grain",
       "Grain"
     ],
     [
-      "HEAD:FLAX AND HEMP.",
+      "HEAD:Flax and Hemp",
       "Flax and hemp"
     ],
     [
-      "HEAD:COTTON.",
+      "HEAD:Cotton",
       "Cotton"
     ],
     [
-      "HEAD:WOOL.",
+      "HEAD:Wool.",
       "Wool"
     ],
     [
-      "HEAD:SILK.",
+      "HEAD:Silk.",
       "Silk"
     ],
     [
-      "HEAD:GLASS.",
+      "HEAD:Glass",
       "Glass"
     ],
     [
-      "HEAD:GUN POWDER.",
+      "HEAD:Gun Powder",
       "Gunpowder"
     ],
     [
-      "HEAD:PAPER.",
+      "HEAD:Paper",
       "Paper"
     ],
     [
-      "HEAD:PRINTED BOOKS.",
+      "HEAD:Printed books",
       "Printed books"
     ],
     [
-      "HEAD:REFINED SUGARS AND CHOCOLATE.",
+      "HEAD:Refined Sugars and Chocolate.",
       "Refined sugars and chocolate"
     ],
     [
-      "THE foregoing heads comprise",
+      "The foregoing heads comprise",
       "Bounties, the revenue, and a fund for improvement"
-    ]
-  ],
-  "gaps": [
-    [
-      "adven{GAP}us",
-      "adventitious"
-    ],
-    [
-      "commen{GAP}s",
-      "comments"
-    ],
-    [
-      "p{GAP}wer",
-      "power"
-    ],
-    [
-      "tu{GAP}s on the proposition",
-      "turns on the proposition"
-    ],
-    [
-      "a re{GAP}ort",
-      "a resort"
-    ],
-    [
-      "experienced in {GAP} external",
-      "experienced in our external"
-    ],
-    [
-      "Tanned and {GAP}awed",
-      "Tanned and tawed"
-    ],
-    [
-      "sati{GAP}factorily",
-      "satisfactorily"
-    ],
-    [
-      "duties, i{GAP}s, and",
-      "duties, imposts, and"
-    ],
-    [
-      "capita{GAP} on",
-      "capitation"
-    ],
-    [
-      "from any sta{GAP}",
-      "from any state."
-    ],
-    [
-      "importation o{GAP} iron",
-      "importation of iron"
-    ],
-    [
-      "perhaps o{GAP} secondary",
-      "perhaps of secondary"
-    ],
-    [
-      "a direct{GAP} {GAP}, on window",
-      "a direct bounty, on window"
     ]
   ],
   "corrections": [
     [
-      "an unseasonble and",
-      "an unseasonable and"
-    ],
-    [
-      "one appplied in",
-      "one applied in"
-    ],
-    [
-      "discriminate mem from",
-      "discriminate men from"
-    ],
-    [
-      "further discusion of",
-      "further discussion of"
-    ],
-    [
-      "And thus is appears",
-      "And thus it appears"
-    ],
-    [
-      "manufacturing und agricultural",
-      "manufacturing and agricultural"
-    ],
-    [
-      "only colterally affect",
-      "only collaterally affect"
-    ],
-    [
-      "the progessive population",
-      "the progressive population"
-    ],
-    [
-      "an additioal inducement",
-      "an additional inducement"
-    ],
-    [
-      "encouragement of now inventions",
-      "encouragement of new inventions"
-    ],
-    [
-      "among she most useful",
-      "among the most useful"
-    ],
-    [
-      "by which she prosperity",
-      "by which the prosperity"
-    ],
-    [
-      "undertakers, thought it is not known",
-      "undertakers, though it is not known"
-    ],
-    [
-      "Secondly._As to",
-      "Secondly. _As to"
+      "and thoough if it be",
+      "and though if it be"
     ],
     [
       "Are among the number of extensive",
-      "REFINED SUGARS AND CHOCOLATE. Are among the number of extensive"
+      "Refined Sugars and Chocolate. Are among the number of extensive"
     ]
-  ],
-  "closing": [
-    "_All which is humbly submitted._",
-    "ALEXANDER HAMILTON, _Secretary of the Treasury._"
   ]
 }
