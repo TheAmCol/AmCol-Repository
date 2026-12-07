@@ -2,7 +2,8 @@
 
 Layers: paper; a close-up of a thirteen-star flag, drawn here, as a faded bar behind
 the title; a map of the thirteen states in 1788, drawn on modern state lines
-(approximate: Maine with Massachusetts and West Virginia with Virginia, as then),
+(approximate: West Virginia joined to Virginia, and Maine labelled as part of
+Massachusetts, as they were then; Vermont, not one of the thirteen, left blank),
 with New York, whose people the essay addresses, and Philadelphia, where the
 Convention met, marked (state lines from us-atlas, tools/data/thirteen-states.json; only
 the thirteen are drawn); Madison's painted
@@ -13,7 +14,12 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 THIRTEEN = ["New Hampshire", "Massachusetts", "Maine", "Rhode Island", "Connecticut", "New York", "New Jersey",
-            "Pennsylvania", "Delaware", "Maryland", "Virginia", "West Virginia", "North Carolina", "South Carolina", "Georgia"]
+            "Pennsylvania", "Delaware", "Maryland", "Virginia", "North Carolina", "South Carolina", "Georgia"]
+# state names as abbreviated on maps of the period, placed by hand (lon, lat)
+LABELS = [("N.H.", (-71.62, 43.75)), ("Maine", (-69.35, 45.35)), ("(Mass.)", (-69.45, 44.95)), ("Mass.", (-72.35, 42.42)),
+          ("R.I.", (-71.0, 41.25)), ("Conn.", (-72.9, 41.62)), ("N.Y.", (-75.4, 42.85)), ("N.J.", (-74.5, 40.32)),
+          ("Penn.", (-77.9, 40.9)), ("Del.", (-75.42, 38.88)), ("Md.", (-77.2, 39.42)), ("Va.", (-80.2, 38.3)),
+          ("N.C.", (-79.6, 35.65)), ("S.C.", (-81.25, 34.15)), ("Ga.", (-83.75, 31.75))]
 
 def flag_bar(k, img, top, bottom):
     """A close-up of a thirteen-star flag (stars in a ring, the 1777 'Betsy Ross' pattern), drawn here,
@@ -79,6 +85,12 @@ def make(k):
     for name in THIRTEEN:
         for r in states[name]:
             d.line([P(x, y) for x, y in r] + [P(*r[0])], fill=INK + (170,), width=2, joint="curve")
+    sl = F("CaslonText-Italic.ttf", 21)
+    for t, ll in LABELS:
+        x, y = P(*ll); w = d.textlength(t, font=sl)
+        d.text((x - w / 2, y - 12), t, font=sl, fill=INK + (165,))
+    x, y = P(-72.75, 44.05); vt = F("CaslonText-Italic.ttf", 17)
+    d.text((x - d.textlength("Vt.", font=vt) / 2, y - 10), "Vt.", font=vt, fill=INK + (105,))
     lab, big = F("CaslonText-Italic.ttf", 23), F("CaslonText.ttf", 28)
     for name, ll, (dx, dy), main in (("New York", (-74.006, 40.713), (14, -2), True),
                                      ("Philadelphia", (-75.165, 39.953), (-176, -34), True),
