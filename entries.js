@@ -289,8 +289,8 @@ window.ENTRIES = [
     date: "April 23, 1910",
     year: 1910,
     kind: "Speech",
-    source: "The American Presidency Project",
-    url: "https://www.presidency.ucsb.edu/documents/address-the-sorbonne-paris-france-citizenship-republic"
+    note: "Roosevelt's address at the Sorbonne, Paris, on the duties of the citizen in a republic; it holds the passage on “the man who is actually in the arena.” Full text on this site.",
+    onsite: "citizenship-in-a-republic"
   },
   {
     section: "realizing",
