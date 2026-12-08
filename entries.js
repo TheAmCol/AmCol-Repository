@@ -36,6 +36,17 @@ window.ENTRIES = [
   },
   {
     section: "realizing",
+    title: "Mencius",
+    book: true,
+    author: "Mencius",
+    date: "compiled about 300 BC (translated by Robert Eno, 2016)",
+    year: -300,
+    kind: "Book",
+    note: "Mencius's conversations with the kings of the Warring States and with his disciples: government by humanity and right, the people as the root of the state, and human nature as good. Full text of Robert Eno's teaching translation on this site, by his terms for not-for-profit educational use.",
+    onsite: "mencius"
+  },
+  {
+    section: "realizing",
     title: "Gorgias",
     book: true,
     author: "Plato",

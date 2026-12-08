@@ -126,14 +126,15 @@
       sec.appendChild(h);
       part.chapters.forEach(function (ch, j) {
         var c = el("div", "reader-chapter"); c.id = anchor + "-" + (j + 1);
-        if (ch.label) c.appendChild(el("h3", null, "Chapter " + ch.label));
+        if (ch.title) c.appendChild(el("h3", null, ch.title));          // a heading shown as it stands (an introduction's sections)
+        else if (ch.label) c.appendChild(el("h3", null, "Chapter " + ch.label));
         if (ch.note) {
           // a note: its number links back to where it is cited
           c.id = "note-" + ch.note; c.classList.add("reader-note");
           var back = el("a", "reader-note-num", ch.note + "."); back.href = "#ref-" + ch.note;
           back.title = "Back to the text"; c.appendChild(back);
         }
-        chapters.push({ start: words.length, part: i, heading: part.heading, sub: ch.note ? "Note " + ch.note : part.sub, label: ch.label, id: c.id });
+        chapters.push({ start: words.length, part: i, heading: part.heading, sub: ch.note ? "Note " + ch.note : part.sub, label: ch.label, title: ch.title, id: c.id });
         ch.paras.forEach(function (p, k) {
           if (typeof p === "string") c.appendChild(prose(p, "p", k === 0 && ch.note));
           else if (p.type === "verse") {

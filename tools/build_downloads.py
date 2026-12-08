@@ -58,7 +58,7 @@ def build_txt():
     for p in T["parts"]:
         L += [part_title(p).upper(), ""]
         for c in p["chapters"]:
-            if c.get("label"): L += ["Chapter " + c["label"], ""]
+            if c.get("title") or c.get("label"): L += [c.get("title") or "Chapter " + c["label"], ""]
             for k, b in enumerate(c["paras"]):
                 L += [txt_block(b, c.get("note") if k == 0 else None), ""]
         L.append("")
@@ -98,7 +98,7 @@ def build_epub():
         for p in MAIN:
             md += ["# " + md_inline(part_title(p)), ""]
             for c in p["chapters"]:
-                if c.get("label"): md += ["## Chapter " + c["label"], ""]
+                if c.get("title") or c.get("label"): md += ["## " + (c.get("title") or "Chapter " + c["label"]), ""]
                 for b in c["paras"]: md += [md_block(b), ""]
         if NOTES:
             for c in NOTES["chapters"]:
@@ -147,6 +147,13 @@ def build_pdf():
                     ("Caslon-Bold", "CaslonText-Bold.ttf"), ("CaslonDisplay", "CaslonDisplay.ttf"), ("Sans", "PublicSans.ttf")):
         pdfmetrics.registerFont(TTFont(name, os.path.join(fd, f)))
     pdfmetrics.registerFont(TTFont("Greek", "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"))   # Caslon has no Greek
+    # Caslon has no Chinese either: a small font of just the characters this text uses (tools/cjk_subset.py)
+    CJK_RE = r"([\u3000-\u303f\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]+)"
+    han = set(re.findall(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]", json.dumps(T, ensure_ascii=False)))
+    if han:
+        import tempfile, sys as _s; _s.path.insert(0, HERE)
+        from cjk_subset import cjk_font
+        pdfmetrics.registerFont(TTFont("CJK", cjk_font("".join(han), os.path.join(tempfile.mkdtemp(), "cjk.ttf"))))
     addMapping("Caslon", 0, 0, "Caslon"); addMapping("Caslon", 0, 1, "Caslon-Italic"); addMapping("Caslon", 1, 0, "Caslon-Bold"); addMapping("Caslon", 1, 1, "Caslon-Bold")
     INK, MUTED = HexColor("#2A1E16"), HexColor("#6F5D4E")
     PW, PH = 5.5 * inch, 8.5 * inch
@@ -169,7 +176,8 @@ def build_pdf():
         s = re.sub(r"_([^_]+)_", r"<i>\1</i>", s).replace("_", "")
         s = re.sub(r"\[(\d+)\]", r'<super><a href="#note-\1" color="#9A4A26">\1</a></super>', s)
         s = re.sub(r"\*([^*]+)\*", r"<i>\1</i>", s)
-        return re.sub(r"([Ͱ-Ͽἀ-῿̀-ͯ]+)", r'<font name="Greek">\1</font>', s)
+        s = re.sub(r"([Ͱ-Ͽἀ-῿̀-ͯ]+)", r'<font name="Greek">\1</font>', s)
+        return re.sub(CJK_RE, r'<font name="CJK">\1</font>', s) if han else s
     def flow(b, style=body, vstyle=verse):
         if isinstance(b, str): return Paragraph(rich(b), style)
         if b["type"] == "verse": return Paragraph("<br/>".join(rich(l) for l in b["lines"]), vstyle)
@@ -223,7 +231,7 @@ def build_pdf():
                 story += [flow(b, note_more, note_verse) for b in rest[1:]]
                 continue
             paras = [flow(x) for x in c["paras"]]
-            if c.get("label"): story.append(KeepTogether([Paragraph("Chapter " + c["label"], ch)] + paras[:1])); story += paras[1:]
+            if c.get("title") or c.get("label"): story.append(KeepTogether([Paragraph(c.get("title") or "Chapter " + c["label"], ch)] + paras[:1])); story += paras[1:]
             else: story += paras
         if i < len(T["parts"]) - 1: story.append(PageBreak())
     doc.multiBuild(story)

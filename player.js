@@ -358,7 +358,7 @@
       }
     }
     var c = CH[chapterIndex(i)];
-    ui.where.textContent = c.heading + (c.sub ? " · " + c.sub : "") + (c.label ? " · Chapter " + c.label : "");
+    ui.where.textContent = c.heading + (c.sub ? " · " + c.sub : "") + (c.title ? " · " + c.title : c.label ? " · Chapter " + c.label : "");
     var total = W.length / (WPS * rate), done = i / (WPS * rate);
     ui.time.textContent = fmt(done) + " / " + fmt(total);
     ui.knob.style.left = (i / (W.length - 1) * 100) + "%";
@@ -436,7 +436,7 @@
     CH.forEach(function (c, k) {
       var t = el("span", "player-tick" + (k === 0 || CH[k - 1].part !== c.part ? " is-book" : "") + (c.part % 2 ? " alt" : ""));
       t.style.left = (c.start / (W.length - 1) * 100) + "%";
-      t.title = c.heading + (c.label ? ", Chapter " + c.label : "");
+      t.title = c.heading + (c.title ? ", " + c.title : c.label ? ", Chapter " + c.label : "");
       track.appendChild(t);
     });
     track.appendChild(knob);
@@ -445,7 +445,7 @@
     track.addEventListener("click", function (e) { var i = idxAt(e); jump(CH[chapterIndex(i)].start <= i && i - CH[chapterIndex(i)].start < 12 ? CH[chapterIndex(i)].start : i); });
     track.addEventListener("mousemove", function (e) {
       var c = CH[chapterIndex(idxAt(e))], r = track.getBoundingClientRect();
-      hoverTip.textContent = c.heading + (c.label ? ", Ch. " + c.label : ""); hoverTip.hidden = false;
+      hoverTip.textContent = c.heading + (c.title ? ", " + c.title : c.label ? ", Ch. " + c.label : ""); hoverTip.hidden = false;
       hoverTip.style.left = Math.max(40, Math.min(r.width - 40, e.clientX - r.left)) + "px";
     });
     track.addEventListener("mouseleave", function () { hoverTip.hidden = true; });
