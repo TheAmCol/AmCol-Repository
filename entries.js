@@ -262,14 +262,25 @@ window.ENTRIES = [
   },
   {
     section: "realizing",
-    title: "Democracy in America",
+    title: "Democracy in America, Volume I",
     book: true,
     author: "Alexis de Tocqueville",
-    date: "April 15, 1840",
+    date: "1835",
+    year: 1835,
+    kind: "Book",
+    note: "The American township, the Constitution, parties, the press, associations and the tyranny of the majority, from Tocqueville's journey of 1831–32. Henry Reeve's translation, full text on this site.",
+    onsite: "democracy-in-america-1"
+  },
+  {
+    section: "realizing",
+    title: "Democracy in America, Volume II",
+    book: true,
+    author: "Alexis de Tocqueville",
+    date: "1840",
     year: 1840,
     kind: "Book",
-    source: "University of Michigan",
-    url: "https://quod.lib.umich.edu/m/moa/AHM4083.0001.001?view=toc"
+    note: "How equality shapes American thought, feeling and manners: individualism, associations, religion, and the mild despotism democratic nations have to fear. Henry Reeve's translation, full text on this site.",
+    onsite: "democracy-in-america-2"
   },
   {
     section: "realizing",
