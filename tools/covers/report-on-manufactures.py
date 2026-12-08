@@ -8,6 +8,8 @@ toned to sepia and hazed into the paper. Then the title.
 """
 import os
 import numpy as np
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from lower_painting import lower_painting
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 
@@ -15,22 +17,13 @@ def make(k):
     W, H, INK, PAPER, F = k.W, k.H, k.INK, k.PAPER, k.F
     img = k.paper()
 
-    # ---- the drawing, in sepia, across the middle of the cover ----
-    art = Image.open(os.path.join(k.HERE, "data", "colonial-cloth-makers.png")).convert("RGB")
-    aw = 1160; ah = round(art.height * aw / art.width)
-    art = art.resize((aw, ah), Image.LANCZOS)
-    g = ImageOps.autocontrast(ImageOps.grayscale(art), cutoff=1)
-    g = np.asarray(g).astype(float) / 255                     # 0 = ink, 1 = paper
-    ink = np.array(INK, float); paper = np.array(PAPER, float)
-    sep = ink + (paper - ink) * (g[..., None] ** 0.85)       # map light to paper, dark to ink
-    art = Image.fromarray(sep.clip(0, 255).astype("uint8")).convert("RGBA")
-    top = 395
-    yy = np.arange(ah)[:, None] / ah; xx = np.arange(aw)[None, :] / aw
-    a = (np.clip(yy / 0.10, 0, 1) * np.clip((1.0 - yy) / 0.22, 0, 1)
-         * np.clip((xx - 0.13) / 0.05, 0, 1) * np.clip((0.995 - xx) / 0.04, 0, 1)) * 0.9
-    art.putalpha(Image.fromarray((a * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(8)))
-    img.alpha_composite(art, (-150, top))
-
+    # ---- the drawing in sepia, from below the title to the foot (see lower_painting.py) ----
+    def sepia(art):
+        g = ImageOps.autocontrast(ImageOps.grayscale(art), cutoff=1)
+        g = np.asarray(g).astype(float) / 255                     # 0 = ink, 1 = paper
+        ink = np.array(INK, float); paper = np.array(PAPER, float)
+        return Image.fromarray((ink + (paper - ink) * (g[..., None] ** 0.85)).clip(0, 255).astype("uint8"))
+    lower_painting(k, img, "colonial-cloth-makers.png", focus=0.5, colour=1.0, haze=0.0, tone=sepia)
 
     # ---- title ----
     d = ImageDraw.Draw(img)

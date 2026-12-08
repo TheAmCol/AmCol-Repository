@@ -141,6 +141,13 @@ Plato's Phaedo comes from Project Gutenberg EBook #1658 (`tools/sources/phaedo/p
     python3 -I tools/sources/phaedo/build_phaedo.py tools/sources/phaedo/pg1658.txt texts/phaedo.js
     python3 -I tools/make_cover.py phaedo && python3 -I tools/build_downloads.py phaedo
 
+Aristotle's Nicomachean Ethics (D. P. Chase's translation), Politics (William Ellis's) and Athenian Constitution (F. G. Kenyon's) come from Project Gutenberg EBooks #8438, #6762 and #26095, kept in `tools/sources/aristotle/` (from the GITenberg copies). One script builds all three, with each book's particular fixes described at its top:
+
+    python3 -I tools/sources/aristotle/build_aristotle.py            # or: ethics, politics, athenian
+    python3 -I tools/make_cover.py ethics && python3 -I tools/build_downloads.py ethics   # and politics, athenian-constitution
+
+The painted covers share one layout, `tools/covers/lower_painting.py`: the painting starts below the title, fills the width and runs to the foot, faded into the paper at its edges. Each recipe only names the painting, the part of it to use and where to centre it. `tools/covers/on-the-soul.py` is ready for Aristotle's On the Soul, whose text is not yet on the site.
+
 Texts transcribed by the Text Creation Partnership (Evans, EEBO and ECCO; Phase I texts are CC0) can be read from their TEI XML with `tools/import_tcp.py`, which works the same way, with fills for illegible spots (`gaps`).
 
 The Federalist No. 37 cover map shows the colonies as they stood in 1775: each trimmed at the Proclamation Line of 1763, Maine labelled as part of Massachusetts, and Vermont shaded as land claimed by New York and New Hampshire. To rebuild its data:

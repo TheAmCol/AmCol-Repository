@@ -7,6 +7,8 @@ on Agathon's guests; the title.
 """
 import os
 import numpy as np
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from lower_painting import lower_painting
 from PIL import Image, ImageDraw, ImageFilter, ImageEnhance
 
 
@@ -14,20 +16,8 @@ def make(k):
     W, H, INK, PAPER, F = k.W, k.H, k.INK, k.PAPER, k.F
     img = k.paper()
 
-    # ---- the painting: the revellers at left and Agathon at centre ----
-    art = Image.open(os.path.join(k.HERE, "data", "feuerbach-symposium.png")).convert("RGB")
-    w0, h0 = art.size
-    art = art.crop((0, 0, int(w0 * 0.70), h0))
-    ah = 860; aw = round(art.width * ah / art.height)
-    art = art.resize((aw, ah), Image.LANCZOS).filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=2))
-    art = ImageEnhance.Brightness(art).enhance(1.12)
-    art = Image.blend(art, Image.new("RGB", (aw, ah), PAPER), 0.10)
-    yy = np.arange(ah)[:, None] / ah; xx = np.arange(aw)[None, :] / aw
-    a = (np.clip((yy - 0.0) / 0.18, 0, 1) ** 1.3 * np.clip((1.0 - yy) / 0.22, 0, 1)
-         * np.clip((xx - 0.0) / 0.05, 0, 1) * np.clip((1.0 - xx) / 0.12, 0, 1))
-    art.putalpha(Image.fromarray((a * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(10)))
-    img.alpha_composite(art.convert("RGBA"), (-60, 420))
-
+    # ---- the painting, from below the title to the foot (see lower_painting.py) ----
+    lower_painting(k, img, "feuerbach-symposium.png", focus=0.36, lift=1.12, sharpen=True)
 
     # ---- title ----
     d = ImageDraw.Draw(img)

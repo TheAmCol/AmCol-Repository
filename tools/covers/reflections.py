@@ -8,6 +8,8 @@ channel-land.json, and Burke's portrait.)
 """
 import json, os
 import numpy as np
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from lower_painting import lower_painting
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 _UNUSED_OPENING = ("Dear Sir,—You are pleased to call again, and with some earnestness, for my thoughts on the late "
@@ -22,18 +24,8 @@ def make(k):
     W, H, INK, SEAL, PAPER, F = k.W, k.H, k.INK, k.SEAL, k.PAPER, k.F
     img = k.paper()
 
-    # ---- the painting: Houël, Prise de la Bastille (1789), filling the lower cover, hazed into the paper ----
-    art = Image.open(os.path.join(k.HERE, "data", "houel-bastille-1789.jpg")).convert("RGB")
-    ah = 1080; aw = round(art.width * ah / art.height)          # taller than the cover is wide: trim the sides evenly
-    art = art.resize((aw, ah), Image.LANCZOS)
-    cut = (aw - W) // 2; art = art.crop((cut, 0, cut + W, ah)); aw = W
-    art = Image.blend(art, Image.new("RGB", (aw, ah), PAPER), 0.12)
-    top = 380
-    yy = np.arange(ah)[:, None] / ah; xx = np.arange(aw)[None, :] / aw
-    a = (np.clip((yy - 0.01) / 0.18, 0, 1) ** 1.4 * np.clip((1.0 - yy) / 0.22, 0, 1)
-         * np.clip(xx / 0.05, 0, 1) * np.clip((1 - xx) / 0.05, 0, 1))
-    art.putalpha(Image.fromarray((a * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(10)))
-    img.alpha_composite(art.convert("RGBA"), (0, top))
+    # ---- the painting, from below the title to the foot (see lower_painting.py) ----
+    lower_painting(k, img, "houel-bastille-1789.jpg", focus=0.5, colour=1.0, haze=0.12)
 
     # ---- title ----
     d = ImageDraw.Draw(img)

@@ -6,6 +6,8 @@ reaching for the cup among his grieving friends; the title.
 """
 import os
 import numpy as np
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from lower_painting import lower_painting
 from PIL import Image, ImageDraw, ImageFilter, ImageEnhance
 
 
@@ -13,20 +15,8 @@ def make(k):
     W, H, INK, PAPER, F = k.W, k.H, k.INK, k.PAPER, k.F
     img = k.paper()
 
-    # ---- the painting: the cup, Socrates and the friends at the bed ----
-    art = Image.open(os.path.join(k.HERE, "data", "david-death-of-socrates.png")).convert("RGB")
-    w0, h0 = art.size
-    art = art.crop((int(w0 * 0.20), int(h0 * 0.22), int(w0 * 0.80), int(h0 * 0.92)))
-    ah = 860; aw = round(art.width * ah / art.height)
-    art = art.resize((aw, ah), Image.LANCZOS)
-    art = ImageEnhance.Brightness(art).enhance(1.35)                    # David's dark cell, lifted
-    art = Image.blend(art, Image.new("RGB", (aw, ah), PAPER), 0.10)
-    yy = np.arange(ah)[:, None] / ah; xx = np.arange(aw)[None, :] / aw
-    a = (np.clip((yy - 0.0) / 0.18, 0, 1) ** 1.3 * np.clip((1.0 - yy) / 0.22, 0, 1)
-         * np.clip((xx - 0.0) / 0.05, 0, 1) * np.clip((1.0 - xx) / 0.12, 0, 1))
-    art.putalpha(Image.fromarray((a * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(10)))
-    img.alpha_composite(art.convert("RGBA"), (-40, 420))
-
+    # ---- the painting, from below the title to the foot (see lower_painting.py) ----
+    lower_painting(k, img, "david-death-of-socrates.png", crop=(0, 0.18, 1, 0.97), focus=0.52, lift=1.35, colour=1.0)
 
     # ---- title ----
     d = ImageDraw.Draw(img)

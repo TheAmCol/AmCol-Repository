@@ -91,6 +91,39 @@ window.ENTRIES = [
   },
   {
     section: "realizing",
+    title: "The Nicomachean Ethics",
+    book: true,
+    author: "Aristotle",
+    date: "c. 340–330 BC (translated by D. P. Chase, 1847)",
+    year: -335,
+    kind: "Book",
+    note: "Aristotle's account of the good life: happiness as activity in accordance with virtue, the virtues as means between extremes, practical wisdom, friendship and contemplation. Full text of Chase's translation on this site.",
+    onsite: "ethics"
+  },
+  {
+    section: "realizing",
+    title: "Politics",
+    book: true,
+    author: "Aristotle",
+    date: "c. 335–322 BC (translated by William Ellis, 1776)",
+    year: -330,
+    kind: "Book",
+    note: "The household and the city, the kinds of constitution and how each is preserved or overthrown, and the best state and the education of its citizens. Full text of Ellis's translation on this site.",
+    onsite: "politics"
+  },
+  {
+    section: "realizing",
+    title: "The Athenian Constitution",
+    book: true,
+    author: "Aristotle",
+    date: "c. 330–322 BC (translated by Frederic G. Kenyon, 1891)",
+    year: -326,
+    kind: "Book",
+    note: "The history of Athens' constitution from the earliest times to the restored democracy, and an account of how its offices and courts worked in Aristotle's day. Full text of Kenyon's translation on this site.",
+    onsite: "athenian-constitution"
+  },
+  {
+    section: "realizing",
     title: "The Federalist Papers No. 9: The Union as a Safeguard Against Domestic Faction and Insurrection",
     author: "Alexander Hamilton",
     date: "November 21, 1787",

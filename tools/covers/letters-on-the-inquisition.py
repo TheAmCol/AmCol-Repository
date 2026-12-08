@@ -7,6 +7,8 @@ paper; the title.
 """
 import os
 import numpy as np
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from lower_painting import lower_painting
 from PIL import Image, ImageDraw, ImageFilter, ImageEnhance
 
 
@@ -14,20 +16,8 @@ def make(k):
     W, H, INK, PAPER, F = k.W, k.H, k.INK, k.PAPER, k.F
     img = k.paper()
 
-    # ---- the painting: the left two-thirds, where the tribunal sits ----
-    art = Image.open(os.path.join(k.HERE, "data", "goya-inquisition-scene.png")).convert("RGB")
-    w0, h0 = art.size
-    art = art.crop((int(w0 * 0.03), int(h0 * 0.12), int(w0 * 0.74), int(h0 * 0.97)))
-    aw = 1240; ah = round(art.height * aw / art.width)
-    art = art.resize((aw, ah), Image.LANCZOS)
-    art = ImageEnhance.Brightness(art).enhance(1.22)                      # Goya's dark panel, lifted a little
-    art = Image.blend(art, Image.new("RGB", (aw, ah), PAPER), 0.12)
-    yy = np.arange(ah)[:, None] / ah; xx = np.arange(aw)[None, :] / aw
-    a = (np.clip((yy - 0.01) / 0.16, 0, 1) ** 1.3 * np.clip((1.0 - yy) / 0.26, 0, 1)
-         * np.clip((xx - 0.12) / 0.08, 0, 1) * np.clip((0.985 - xx) / 0.07, 0, 1))
-    art.putalpha(Image.fromarray((a * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(10)))
-    img.alpha_composite(art.convert("RGBA"), (-150, 440))
-
+    # ---- the painting, from below the title to the foot (see lower_painting.py) ----
+    lower_painting(k, img, "goya-inquisition-scene.png", crop=(0, 0.10, 1, 0.98), focus=0.38, lift=1.22, colour=1.0)
 
     # ---- title ----
     d = ImageDraw.Draw(img)

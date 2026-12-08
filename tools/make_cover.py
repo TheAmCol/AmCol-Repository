@@ -7,12 +7,10 @@ THE ANALECTS
 
 Layers, back to front:
   1. paper
-  2. a Chinese landscape painting, hazed into the paper at the top
+  2. a Chinese landscape painting, from below the title to the foot, hazed into the paper
+     (the map of the Zhou states, draw_map below, is no longer used)
      (Metropolitan Museum of Art, public domain; tools/data/met-landscape-49.jpg)
-  3. an ink map of the Zhou states around 500 BC, in Confucius's lifetime.
-     Coastline from Natural Earth (tools/data/china-coast.json); rivers and
-     capitals are hand-placed and approximate.
-  4. the title, and a red seal reading 論語 ("Analects")
+  3. the title, and a red seal reading 論語 ("Analects")
 """
 import json, os
 import numpy as np
@@ -40,21 +38,11 @@ def paper():
     return Image.fromarray(base.clip(0, 255).astype("uint8")).convert("RGBA")
 
 def painting(img):
-    p = Image.open(os.path.join(HERE, "data", "met-landscape-49.jpg")).convert("RGB")
-    S = 700
-    p = p.resize((S, S), Image.LANCZOS)
-    # keep the painting's own colours, lifted a little toward the paper
-    p = Image.blend(p, Image.new("RGB", (S, S), PAPER), 0.18)
-    top = 330
-    yy = np.arange(S)[:, None] / S
-    xx = np.arange(S)[None, :] / S
-    fade_in = np.clip((yy - 0.0) / 0.2, 0, 1)
-    fade_out = np.clip((0.86 - yy) / 0.36, 0, 1)
-    left = np.clip((xx - 0.02) / 0.3, 0, 1)
-    right = np.clip((1.0 - xx) / 0.12, 0, 1)
-    a = (fade_in * fade_out * left * right * 0.92 * 255).astype("uint8")
-    p.putalpha(Image.fromarray(a).filter(ImageFilter.GaussianBlur(14)))
-    img.alpha_composite(p, (W - S + 10, top))
+    # from below the title to the foot, like the other covers (tools/covers/lower_painting.py)
+    import sys
+    sys.path.insert(0, os.path.join(HERE, "covers"))
+    from lower_painting import lower_painting
+    lower_painting(sys.modules[__name__], img, "met-landscape-49.jpg", focus=0.5, colour=1.0, haze=0.12)
 
 # ---- map ----
 BOX = (218, 700, 903, 1420)            # where the map sits; the rivers run west of it, so it sits right of centre to centre the drawing
@@ -166,7 +154,7 @@ def title(img):
     seal = seal.rotate(-2, expand=True, resample=Image.BICUBIC)
     img.alpha_composite(seal, (W - seal.width - 46, 380))
     small = F("CaslonText-Italic.ttf", 19)
-    note = "The Zhou states, c. 500 BC"
+    note = "Chinese landscape painting, Metropolitan Museum of Art"
     d.text((W - 70 - d.textlength(note, font=small), H - 52), note, font=small, fill=INK + (190,))
 
 def save(img, name):
@@ -178,7 +166,6 @@ def save(img, name):
 def analects():
     img = paper()
     painting(img)
-    draw_map(img)
     title(img)
     save(img, "analects")
 

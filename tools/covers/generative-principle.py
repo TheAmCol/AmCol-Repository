@@ -7,6 +7,8 @@ hazed into the paper; the title.
 """
 import os
 import numpy as np
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from lower_painting import lower_painting
 from PIL import Image, ImageDraw, ImageFilter
 
 
@@ -14,17 +16,8 @@ def make(k):
     W, H, INK, PAPER, F = k.W, k.H, k.INK, k.PAPER, k.F
     img = k.paper()
 
-    # ---- the painting, across the middle, faded at its edges ----
-    art = Image.open(os.path.join(k.HERE, "data", "turner-bonneville-1803.png")).convert("RGB")
-    aw = 1180; ah = round(art.height * aw / art.width)
-    art = art.resize((aw, ah), Image.LANCZOS).filter(ImageFilter.GaussianBlur(0.8))
-    art = Image.blend(art, Image.new("RGB", (aw, ah), PAPER), 0.14)
-    yy = np.arange(ah)[:, None] / ah; xx = np.arange(aw)[None, :] / aw
-    a = (np.clip((yy - 0.01) / 0.18, 0, 1) ** 1.3 * np.clip((1.0 - yy) / 0.30, 0, 1)
-         * np.clip((xx - 0.08) / 0.08, 0, 1) * np.clip((0.99 - xx) / 0.06, 0, 1))
-    art.putalpha(Image.fromarray((a * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(10)))
-    img.alpha_composite(art.convert("RGBA"), (-110, 430))
-
+    # ---- the painting, from below the title to the foot (see lower_painting.py) ----
+    lower_painting(k, img, "turner-bonneville-1803.png", focus=0.5, colour=1.0, haze=0.14)
 
     # ---- title ----
     d = ImageDraw.Draw(img)
