@@ -23,6 +23,7 @@ window.CONTRIBUTORS = [
   { id: "socrates",     name: "Socrates",                born: -470, died: -399, approx: true, society: "Athens",                         place: "Athens, Greece",                      lat: 37.984, lon: 23.728 },
   { id: "plato",        name: "Plato",                   born: -428, died: -348, approx: true, society: "Athens",                         place: "Athens, Greece",                      lat: 37.984, lon: 23.728 },
   { id: "aristotle",    name: "Aristotle",               born: -384, died: -322, society: "Macedonia and Athens",                         place: "Stagira, Chalcidice",                 lat: 40.531, lon: 23.752 },
+  { id: "mencius",      name: "Mencius",                 born: -372, died: -289, approx: true, society: "Zou, Qi and Wei, Warring States China", place: "Zou (near Zoucheng, Shandong)",   lat: 35.405, lon: 116.973 },
   { id: "cato-elder",   name: "Cato the Elder",          born: -234, died: -149, society: "Roman Republic",                               place: "Tusculum, Latium",                    lat: 41.797, lon: 12.709, search: "Cato the Elder" },
   { id: "cicero",       name: "Cicero",                  born: -106, died: -43,  society: "Roman Republic",                               place: "Arpinum, Latium",                     lat: 41.648, lon: 13.611 },
   { id: "cato-younger", name: "Cato the Younger",        born: -95,  died: -46,  society: "Roman Republic",                               place: "Rome",                                lat: 41.893, lon: 12.483, search: "Cato the Younger" },
@@ -102,7 +103,7 @@ window.CONTRIBUTORS.sort(function (a, b) { return (a.born == null ? Infinity : a
 
 // Every portrait lives at images/painted/<id>.webp. ASSET_VERSION is set by tools/stamp_versions.py
 // so browsers fetch new portraits after an update instead of reusing old copies.
-window.ASSET_VERSION = "1203a252";
+window.ASSET_VERSION = "e1c9097d";
 window.CONTRIBUTORS.forEach(function (p) { if (!p.image) p.image = "images/painted/" + p.id + ".webp?v=" + window.ASSET_VERSION; });
 
 // Life dates as shown on the site: "1729–1797", "1938–", "106–43 BC", "c. 470–399 BC"
@@ -126,6 +127,7 @@ window.lifeSpan = function (p) {
 */
 window.ACTIVE_IN = {
   "confucius": ["CHN"],
+  "mencius": ["CHN"],                     // Zou, Qi, Wei (Liang), Song, Teng
   "socrates": ["GRC"],
   "plato": ["GRC", "ITA"],                 // Athens; three stays at Syracuse, Sicily
   "aristotle": ["GRC", "TUR@Asia"],             // Athens, Macedonia, Lesbos; Assos in the Troad

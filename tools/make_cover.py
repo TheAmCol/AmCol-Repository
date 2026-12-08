@@ -9,7 +9,9 @@ Layers, back to front:
   1. paper
   2. a Chinese landscape painting, from below the title to the foot, hazed into the paper
      (the map of the Zhou states, draw_map below, is no longer used)
-     (Metropolitan Museum of Art, public domain; tools/data/met-landscape-49.jpg)
+     Wang Jian, "A canyon stream, a road in the empty mountains", leaf C of Landscapes in the styles of old
+     masters, after Huang Gongwang, 1668 (Metropolitan Museum of Art 1979.439, public domain;
+     tools/data/wang-jian-after-huang-gongwang.png). It replaced an earlier Met landscape (met-landscape-49.jpg).
   3. the title, and a red seal reading 論語 ("Analects")
 """
 import json, os
@@ -42,7 +44,7 @@ def painting(img):
     import sys
     sys.path.insert(0, os.path.join(HERE, "covers"))
     from lower_painting import lower_painting
-    lower_painting(sys.modules[__name__], img, "met-landscape-49.jpg", focus=0.5, colour=1.0, haze=0.12)
+    lower_painting(sys.modules[__name__], img, "wang-jian-after-huang-gongwang.png", crop=(0, 0.1, 1, 1), focus=0.5, colour=1.0, haze=0.08)
 
 # ---- map ----
 BOX = (218, 700, 903, 1420)            # where the map sits; the rivers run west of it, so it sits right of centre to centre the drawing
@@ -154,7 +156,7 @@ def title(img):
     seal = seal.rotate(-2, expand=True, resample=Image.BICUBIC)
     img.alpha_composite(seal, (W - seal.width - 46, 380))
     small = F("CaslonText-Italic.ttf", 19)
-    note = "Chinese landscape painting, Metropolitan Museum of Art"
+    note = "Wang Jian, after Huang Gongwang, 1668. Metropolitan Museum of Art"
     d.text((W - 70 - d.textlength(note, font=small), H - 52), note, font=small, fill=INK + (190,))
 
 def save(img, name):

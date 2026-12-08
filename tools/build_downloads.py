@@ -35,7 +35,7 @@ def source_note():
         bits.append("Translated by " + T["translator"] + (", " + T["edition"] if T.get("edition") else "") + ".")
     elif T.get("edition"):
         bits.append(T["edition"] + ".")
-    bits.append("Public domain.")
+    bits.append(T.get("rights") or "Public domain.")
     if T.get("headnote"): bits.append(T["headnote"])
     name = T.get("sourceName") or ("Project Gutenberg" if "gutenberg.org" in T.get("source", "") else "")
     bits.append("Prepared by " + SITE_NAME + (" from the " + name + " text: " + T["source"] if T.get("source") and name else "."))
@@ -91,7 +91,7 @@ def build_epub():
         if T.get("subtitle"): md.append("subtitle: " + json.dumps(cap(T["subtitle"])))
         md += ["creator:", "- role: author", "  text: " + json.dumps(T["author"])]
         if T.get("translator"): md += ["- role: translator", "  text: " + json.dumps(T["translator"])]
-        md += ["lang: en", "rights: Public domain", "publisher: " + SITE_NAME,
+        md += ["lang: en", "rights: " + json.dumps(T.get("rights") or "Public domain"), "publisher: " + SITE_NAME,
                "description: " + json.dumps(plain(source_note())), "---", ""]
         about = md_inline(source_note()).replace("\\*", "*")
         md += ["# About this edition {.unnumbered}", "", about, ""]

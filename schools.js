@@ -127,7 +127,7 @@ window.SCHOOLS = [
     schools: [
       { id: "confucian", name: "Proto-Conservative: Confucian",
         about: "The teaching of ritual, filial piety and government by virtue, the root of the Chinese conservative tradition.",
-        members: ["confucius"] },
+        members: ["confucius", "mencius"] },
       { id: "late-qing-reform", name: "Late-Qing Reform",
         about: "Reformers who sought constitutional government for China while keeping its cultural inheritance.",
         members: ["liang-qichao"] },
