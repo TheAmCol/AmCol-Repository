@@ -17,13 +17,14 @@
   var READ_WPM = 238, LISTEN_WPM = 156;   // average silent reading; the read-aloud voice at 1x
   function hm(min) { min = Math.round(min); var h = Math.floor(min / 60), m = min % 60; return (h ? h + " h " : "") + (m || !h ? m + " min" : "").trim(); }
   // "20 books, 499 chapters" or, for a work in sections, "13 sections, 57 notes"
+  // a part marked notBook (the Republic's Scipio's Dream and its stray fragments) adds chapters but not a book
   function divisions(t) {
     var main = t.parts.filter(function (p) { return !p.kind; });
     var notes = t.parts.filter(function (p) { return p.kind === "notes"; })[0];
     var sectioned = main.every(function (p) { return p.chapters.length === 1 && !p.chapters[0].label; });
     if (sectioned && main.length === 1) return main[0].chapters[0].paras.length + " paragraphs";   // a single essay
     var s = sectioned ? main.length + " sections"
-      : (main.length > 1 ? main.length + " books, " : "") + main.reduce(function (n, p) { return n + p.chapters.length; }, 0) + " chapters";
+      : (function (b) { return b > 1 ? b + " books, " : ""; })(main.filter(function (p) { return !p.notBook; }).length) + main.reduce(function (n, p) { return n + p.chapters.length; }, 0) + " chapters";
     if (notes) s += ", " + notes.chapters.length + " notes";
     return s;
   }

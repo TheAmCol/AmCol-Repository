@@ -124,6 +124,17 @@ window.ENTRIES = [
   },
   {
     section: "realizing",
+    title: "On the Republic",
+    book: true,
+    author: "Cicero",
+    date: "54–51 BC (translated by Clinton Walker Keyes, 1928)",
+    year: -54,
+    kind: "Book",
+    note: "Scipio Aemilianus and his friends ask what a commonwealth is, and answer: the property of a people, joined by agreement about justice. They judge the best constitution to be a balance of kingship, aristocracy and democracy, as Rome's grew to be, and end with Scipio's Dream. Much of the work survives only in a palimpsest found in 1819. Full text of Keyes's translation on this site.",
+    onsite: "republic-cicero"
+  },
+  {
+    section: "realizing",
     title: "Treatise on the Laws",
     book: true,
     author: "Cicero",
