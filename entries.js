@@ -620,6 +620,17 @@ window.ENTRIES = [
   },
   {
     section: "realizing",
+    title: "Leviathan and Its Enemies: Mass Organization and Managerial Power in Twentieth-Century America",
+    book: true,
+    author: "Samuel T. Francis",
+    date: "completed 1995 (published 2016)",
+    year: 1995,
+    kind: "Book",
+    note: "His reworking of James Burnham's managerial revolution: how a new elite of managers in state, economy and culture displaced the old bourgeois order, and the Middle American resistance it provoked. Found among his papers after his death. Full text on this site.",
+    onsite: "leviathan-and-its-enemies"
+  },
+  {
+    section: "realizing",
     title: "“The Speech”: Maintaining Sanity in an Insane World",
     author: "Forrest McDonald",
     date: "2002 (republished January 6, 2026)",
@@ -668,7 +679,7 @@ window.ENTRIES = [
     date: "1943",
     year: 1943,
     kind: "Book",
-    note: "His first book in America, against mass democracy and its drift toward the total state, published under the pen name Francis Stuart Campbell. Full text on this site.",
+    note: "His first book in America, against mass democracy and its drift toward the total state, published under the pen name F. S. Campbell. Full text on this site.",
     onsite: "menace-of-the-herd"
   },
   {
