@@ -61,7 +61,7 @@ window.SCHOOLS = [
         members: ["burnham", "goldwater", "meyer", "reagan", "buckley"] },
       { id: "paleoconservative", name: "Paleoconservative",
         about: "Defenders of nation, region and inherited culture, wary of foreign intervention and critical of neoconservatism.",
-        members: ["taft", "mcdonald", "bradford", "buchanan", "francis", "weaver"] },
+        members: ["taft", "mcdonald", "bradford", "buchanan", "gottfried", "francis", "weaver"] },
       { id: "populist-conservative", name: "Populist Conservative",
         about: "Conservatives who speak for the ordinary citizen, the farmer, the worker and the small town against concentrated wealth, distant elites and cosmopolitan fashion.",
         members: ["roosevelt", "cather", "buchanan", "charlie-kirk"] },

@@ -86,6 +86,7 @@ window.CONTRIBUTORS = [
   { id: "bradford",    name: "M. E. Bradford",          born: 1934, died: 1993, society: "United States (Texas)",                   place: "Fort Worth, Texas",                   lat: 32.755, lon: -97.331 },
   { id: "scalia",       name: "Antonin Scalia",          born: 1936, died: 2016, society: "United States",                                  place: "Trenton, New Jersey",            lat: 40.217, lon: -74.743 },
   { id: "buchanan",    name: "Pat Buchanan",            born: 1938,             society: "United States",                           place: "Washington, D.C.",                    lat: 38.907, lon: -77.037 },
+  { id: "gottfried",   name: "Paul Gottfried",          born: 1941,             society: "United States",                           place: "The Bronx, New York City",            lat: 40.845, lon: -73.865 },
   { id: "scruton",     name: "Sir Roger Scruton",           born: 1944, died: 2020, society: "England",                                 place: "Buslingthorpe, Lincolnshire",         lat: 53.357, lon: -0.398 },
   { id: "xiao-gongqin", name: "Xiao Gongqin",            born: 1945,             society: "China (Shanghai)",                               place: "Xi'an, Shaanxi",                 lat: 34.341, lon: 108.940 },
   { id: "francis",     name: "Samuel T. Francis",       born: 1947, died: 2005, society: "United States",                           place: "Chattanooga, Tennessee",              lat: 35.046, lon: -85.309 },
@@ -103,7 +104,7 @@ window.CONTRIBUTORS.sort(function (a, b) { return (a.born == null ? Infinity : a
 
 // Every portrait lives at images/painted/<id>.webp. ASSET_VERSION is set by tools/stamp_versions.py
 // so browsers fetch new portraits after an update instead of reusing old copies.
-window.ASSET_VERSION = "dda0f5fb";
+window.ASSET_VERSION = "7474d813";
 window.CONTRIBUTORS.forEach(function (p) { if (!p.image) p.image = "images/painted/" + p.id + ".webp?v=" + window.ASSET_VERSION; });
 
 // Life dates as shown on the site: "1729–1797", "1938–", "106–43 BC", "c. 470–399 BC"
@@ -195,6 +196,7 @@ window.ACTIVE_IN = {
   "bradford": ["USA"],
   "scalia": ["USA"],
   "buchanan": ["USA"],
+  "gottfried": ["USA"],
   "gingrich": ["USA"],
   "scruton": ["GBR"],
   "xiao-gongqin": ["CHN"],
