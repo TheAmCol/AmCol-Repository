@@ -240,17 +240,6 @@ window.ENTRIES = [
   },
   {
     section: "realizing",
-    title: "Against Rousseau: On the State of Nature and On the Sovereignty of the People",
-    book: true,
-    author: "Joseph de Maistre",
-    date: "1795",
-    year: 1795,
-    kind: "Book",
-    source: "Dokumen PUB",
-    url: "https://dokumen.pub/against-rousseau-on-the-state-of-nature-and-on-the-sovereignty-of-the-people-9780773566040.html"
-  },
-  {
-    section: "realizing",
     title: "Essay on the Generative Principle of Political Constitutions",
     book: true,
     author: "Joseph de Maistre",

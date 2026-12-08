@@ -638,6 +638,11 @@ main:focus { outline: none; }
 .person-reading.book { font-style: italic; }
 .person-reading:hover { text-decoration: underline; text-underline-offset: .2em; }
 .person-reading-meta { font-family: var(--sans); font-size: .875rem; color: var(--muted); }
+.reading-tag { display: inline-flex; align-items: center; gap: .3em; margin-right: .55em; padding: .08em .5em .1em;
+  font-family: var(--sans); font-size: .72rem; letter-spacing: .02em; line-height: 1.5; border-radius: 3px; vertical-align: .08em; white-space: nowrap; }
+.reading-tag svg { width: 1.05em; height: 1.05em; }
+.reading-tag.is-here { background: #7A2416; color: var(--paper); }
+.reading-tag.is-away { border: 1px solid #A8957F; color: #5A4636; }
 .person-none, .person-missing { padding-top: 2.5rem; color: var(--muted); }
 .person-nav { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-top: 3rem; font-family: var(--sans); }
 

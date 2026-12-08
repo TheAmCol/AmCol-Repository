@@ -65,7 +65,17 @@
       a.textContent = e.title;
       var meta = document.createElement("span");
       meta.className = "person-reading-meta";
-      meta.textContent = e.author + ", " + e.date + ". " + e.kind + (e.onsite ? ", full text on this site" : ", " + e.source);
+      // a small tag: the full text is here, or the link goes out to the publisher or archive
+      var tag = document.createElement("span");
+      tag.className = "reading-tag " + (e.onsite ? "is-here" : "is-away");
+      if (e.onsite) {
+        tag.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.2c1.9-.7 4-.6 6 .9 2-1.5 4.1-1.6 6-.9v9.6c-1.9-.7-4-.6-6 .9-2-1.5-4.1-1.6-6-.9z M8 4.1v9.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>Read here';
+      } else {
+        tag.textContent = "At the source \u2197";
+        tag.title = "Opens " + e.source + " in a new tab";
+      }
+      meta.appendChild(tag);
+      meta.appendChild(document.createTextNode(e.author + ", " + e.date + ". " + e.kind + (e.onsite ? "" : ". " + e.source)));
       li.appendChild(a);
       li.appendChild(meta);
       ol.appendChild(li);
