@@ -25,7 +25,7 @@
     if (sectioned && main.length === 1) return main[0].chapters[0].paras.length + " paragraphs";   // a single essay
     var s = sectioned ? main.length + " sections"
       : (function (b) { return b > 1 ? b + " books, " : ""; })(main.filter(function (p) { return !p.notBook; }).length) + main.reduce(function (n, p) { return n + p.chapters.length; }, 0) + " chapters";
-    if (notes) s += ", " + notes.chapters.length + " notes";
+    if (notes) s += ", " + notes.chapters.length + (notes.chapters.length === 1 ? " note" : " notes");
     return s;
   }
   function header(t, nWords, nChapters) {

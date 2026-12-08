@@ -284,6 +284,61 @@ window.ENTRIES = [
   },
   {
     section: "realizing",
+    title: "Sartor Resartus",
+    book: true,
+    author: "Thomas Carlyle",
+    date: "1833–34 (in Fraser's Magazine; as a book, 1836)",
+    year: 1833,
+    kind: "Book",
+    note: "The life and \u201cPhilosophy of Clothes\u201d of an imaginary German professor, Diogenes Teufelsdröckh: a satire that becomes Carlyle's own passage from the Everlasting No to the Everlasting Yea. Full text on this site.",
+    onsite: "sartor-resartus"
+  },
+  {
+    section: "realizing",
+    title: "The French Revolution: A History",
+    book: true,
+    author: "Thomas Carlyle",
+    date: "1837",
+    year: 1837,
+    kind: "Book",
+    note: "Carlyle's history of the Revolution in three volumes, The Bastille, The Constitution and The Guillotine, from the death of Louis XV to the whiff of grapeshot in 1795. Full text on this site.",
+    onsite: "french-revolution"
+  },
+  {
+    section: "realizing",
+    title: "On Heroes, Hero-Worship, and the Heroic in History",
+    book: true,
+    author: "Thomas Carlyle",
+    date: "1841 (lectures given in May 1840)",
+    year: 1841,
+    kind: "Book",
+    note: "Six lectures on the great man as divinity, prophet, poet, priest, man of letters and king, from Odin and Mahomet to Cromwell and Napoleon. Full text on this site.",
+    onsite: "heroes"
+  },
+  {
+    section: "realizing",
+    title: "Past and Present",
+    book: true,
+    author: "Thomas Carlyle",
+    date: "1843",
+    year: 1843,
+    kind: "Book",
+    note: "The \u201ccondition of England\u201d in the distress of the early 1840s, set beside the twelfth-century abbey of Bury St Edmunds under Abbot Samson: work, aristocracy and the cash nexus. Full text on this site.",
+    onsite: "past-and-present"
+  },
+  {
+    section: "realizing",
+    title: "Latter-Day Pamphlets",
+    book: true,
+    author: "Thomas Carlyle",
+    date: "1850",
+    year: 1850,
+    kind: "Book",
+    note: "Carlyle's pamphlets of 1850 on the state of England: democracy, model prisons, Downing Street and the stump-orator. The first five of the eight are on this site.",
+    onsite: "latter-day-pamphlets"
+  },
+  {
+    section: "realizing",
     title: "Citizenship in a Republic (The Man in the Arena)",
     author: "Theodore Roosevelt",
     date: "April 23, 1910",
