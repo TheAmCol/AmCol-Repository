@@ -592,8 +592,8 @@ window.ENTRIES = [
     date: "December 15, 1988",
     year: 1988,
     kind: "Speech",
-    source: "Policy Archive",
-    url: "https://www.policyarchive.org/handle/10207/13324"
+    note: "Kirk's Heritage Lecture of October 6, 1988, the last of his four that year on \u201cVarieties of the Conservative Impulse\u201d: a reckoning with the Neoconservatives, their achievements and their infatuation with ideology. Full text on this site.",
+    onsite: "neoconservatives-endangered-species"
   },
   {
     section: "realizing",
