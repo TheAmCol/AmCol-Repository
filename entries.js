@@ -372,6 +372,17 @@ window.ENTRIES = [
   },
   {
     section: "realizing",
+    title: "O Pioneers!",
+    book: true,
+    author: "Willa Cather",
+    date: "1913",
+    year: 1913,
+    kind: "Book",
+    note: "Alexandra Bergson holds her family's land on the Nebraska Divide and makes it flourish, while love and violence run through the next generation. Full text on this site.",
+    onsite: "o-pioneers"
+  },
+  {
+    section: "realizing",
     title: "The Song of the Lark",
     book: true,
     author: "Willa Cather",
@@ -380,6 +391,28 @@ window.ENTRIES = [
     kind: "Book",
     note: "Thea Kronborg, a minister's daughter from a Colorado railroad town, finds her vocation as a singer: Cather's novel of an artist's growing up. Full text on this site.",
     onsite: "song-of-the-lark"
+  },
+  {
+    section: "realizing",
+    title: "My Ántonia",
+    book: true,
+    author: "Willa Cather",
+    date: "1918",
+    year: 1918,
+    kind: "Book",
+    note: "Jim Burden remembers Ántonia Shimerda, a Bohemian immigrant girl, and their childhood on the Nebraska prairie. Full text on this site.",
+    onsite: "my-antonia"
+  },
+  {
+    section: "realizing",
+    title: "Death Comes for the Archbishop",
+    book: true,
+    author: "Willa Cather",
+    date: "1927",
+    year: 1927,
+    kind: "Book",
+    note: "Bishop Jean Marie Latour and his vicar Joseph Vaillant build the Church in New Mexico after 1851, across forty years. Full text on this site.",
+    onsite: "death-comes-for-the-archbishop"
   },
   {
     section: "realizing",
