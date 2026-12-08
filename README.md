@@ -115,6 +115,11 @@ Maistre's Letters on the Spanish Inquisition (the 1838 London edition, Internet 
     python3 -I build_inq.py
     cd ../../.. && python3 -I tools/make_cover.py letters-on-the-inquisition && python3 -I tools/build_downloads.py letters-on-the-inquisition
 
+Plato's Republic is Benjamin Jowett's translation from Project Gutenberg (EBook #1497; the file, `pg1497.txt`, is in `tools/sources/republic/`, taken from the GITenberg copy on GitHub). `build_republic.py` keeps the dialogue (Persons of the Dialogue and Books I–X) and leaves out Jowett's Introduction and Analysis; it keeps every paragraph (each change of speaker), turns double hyphens into dashes, and moves Jowett's twelve footnotes, set in brackets in that edition, into numbered notes. The cover uses Leo von Klenze's *Ideal View of the Acropolis and the Areopagus in Athens* (1846, Neue Pinakothek; `tools/data/klenze-acropolis.png`). From the site folder:
+
+    python3 -I tools/sources/republic/build_republic.py tools/sources/republic/pg1497.txt texts/republic.js
+    python3 -I tools/make_cover.py republic && python3 -I tools/build_downloads.py republic
+
 Texts transcribed by the Text Creation Partnership (Evans, EEBO and ECCO; Phase I texts are CC0) can be read from their TEI XML with `tools/import_tcp.py`, which works the same way, with fills for illegible spots (`gaps`).
 
 The Federalist No. 37 cover map shows the colonies as they stood in 1775: each trimmed at the Proclamation Line of 1763, Maine labelled as part of Massachusetts, and Vermont shaded as land claimed by New York and New Hampshire. To rebuild its data:

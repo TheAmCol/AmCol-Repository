@@ -36,6 +36,17 @@ window.ENTRIES = [
   },
   {
     section: "realizing",
+    title: "The Republic",
+    book: true,
+    author: "Plato",
+    date: "c. 375 BC (translated by Benjamin Jowett, 1871)",
+    year: -375,
+    kind: "Book",
+    note: "Socrates' dialogue on justice: what it is in a city and in a soul, the education of guardians, the philosopher-ruler, and the decline of regimes. Full text of Jowett's translation on this site.",
+    onsite: "republic"
+  },
+  {
+    section: "realizing",
     title: "The Federalist Papers No. 9: The Union as a Safeguard Against Domestic Faction and Insurrection",
     author: "Alexander Hamilton",
     date: "November 21, 1787",
