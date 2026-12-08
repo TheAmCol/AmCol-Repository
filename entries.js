@@ -509,8 +509,8 @@ window.ENTRIES = [
     date: "1960",
     year: 1960,
     kind: "Book",
-    source: "Project MUSE",
-    url: "https://muse.jhu.edu/book/84089"
+    note: "The senator's short case for limited government, states' rights, free labor and markets, and victory over Communism, which made him the conservative movement's standard-bearer. Full text on this site.",
+    onsite: "conscience-of-a-conservative"
   },
   {
     section: "realizing",
