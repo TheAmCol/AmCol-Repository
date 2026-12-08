@@ -105,7 +105,7 @@ def politics():
         "translator": "William Ellis", "written": "written about 335–322 BC",
         "edition": "the Everyman's Library edition of his translation",
         "headnote": ("The text is Project Gutenberg's edition of William Ellis's translation, first published in 1776, "
-                     "from the Everyman's Library edition of 1912. That edition's introduction, bibliography and index "
+                     "from the Everyman's Library edition of 1912. That edition's introduction, bibliography, and index "
                      "are left out. Ellis follows the old order of the books, in which the books on the best state stand "
                      "seventh and eighth."),
         "source": "https://www.gutenberg.org/ebooks/6762", "cover": "images/covers/politics.webp",

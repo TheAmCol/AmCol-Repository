@@ -112,7 +112,7 @@ T = {
     "headnote": ("The text is that of the 1847 edition, from the Internet Archive's scan. The translator's notice and "
                  "notes in square brackets are his own additions, kept as printed. Scanning errors have been corrected "
                  "against the page images and the Greek quotations restored from the print. Italics are not reproduced, "
-                 "and the old spaces before semicolons, colons and question marks are closed up. Notes from the author "
+                 "and the old spaces before semicolons, colons, and question marks are closed up. Notes from the author "
                  "and the translator are numbered together, as their symbols were on each page."),
     "source": "https://archive.org/details/essayongenerativ00mais",
     "sourceName": "Internet Archive",

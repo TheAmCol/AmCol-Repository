@@ -187,7 +187,7 @@ BOOKS = {
     "democracy-in-america-1": (volume1, {
         "title": "Democracy in America", "subtitle": "Volume I",
         "written": "first published in French as De la démocratie en Amérique, 1835; Reeve's translation 1835",
-        "headnote": "Tocqueville's introduction, eighteen chapters and conclusion, with his appendix notes A–R. Gutenberg splits the long chapters into parts; they are joined again here. Tocqueville's footnotes, with Reeve's translator's notes of 1875 inside some of them, are numbered and gathered at the end. The edition's special introductions by John T. Morgan and John J. Ingalls are left out.",
+        "headnote": "Tocqueville's introduction, eighteen chapters, and conclusion, with his appendix notes A–R. Gutenberg splits the long chapters into parts; they are joined again here. Tocqueville's footnotes, with Reeve's translator's notes of 1875 inside some of them, are numbered and gathered at the end. The edition's special introductions by John T. Morgan and John J. Ingalls are left out.",
         "source": "https://www.gutenberg.org/ebooks/815", "cover": "images/covers/democracy-in-america-1.webp", "src": "pg815.txt"}),
     "democracy-in-america-2": (volume2, {
         "title": "Democracy in America", "subtitle": "Volume II",

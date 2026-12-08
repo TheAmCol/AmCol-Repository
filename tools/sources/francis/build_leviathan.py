@@ -222,7 +222,7 @@ def build():
         "edition": "Foreword by Fran Griffin, introduction by Jerry Woodruff, afterword by Paul E. Gottfried; Washington Summit Publishers, 2016",
         "rights": "© 2016 the Fitzgerald Griffin Foundation. All rights reserved; republished.",
         "rightsShort": "© 2016 Fitzgerald Griffin Foundation, republished",
-        "headnote": "Francis’s reworking of James Burnham’s theory of the managerial revolution, found among his papers after his death in 2005 and published from his last draft. The notes of the introduction, the book and the afterword are numbered together here, in reading order.",
+        "headnote": "Francis’s reworking of James Burnham’s theory of the managerial revolution, found among his papers after his death in 2005 and published from his last draft. The notes of the introduction, the book, and the afterword are numbered together here, in reading order.",
         "source": "https://washsummit.com/",
         "sourceName": "Washington Summit Publishers",
         "cover": "images/covers/leviathan-and-its-enemies.webp",

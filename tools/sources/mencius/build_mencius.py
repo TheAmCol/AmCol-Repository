@@ -344,7 +344,7 @@ if __name__ == "__main__":
         "rightsShort": "© 2016 Robert Eno, free for not-for-profit educational and personal use",
         "headnote": ("This not-for-profit archive gives Eno's translation in full under those terms. His margin notes are numbered "
                      "and gathered at the end, each marked in the text beside the line it stood next to; his Introduction, the "
-                     "introductions to the seven books and his Glossary are kept. The indexes of names and places, and the maps, "
+                     "introductions to the seven books, and his Glossary are kept. The indexes of names and places, and the maps, "
                      "are in his own copy, linked below."),
         "source": "https://hdl.handle.net/2022/23421",
         "sourceName": "IU ScholarWorks",

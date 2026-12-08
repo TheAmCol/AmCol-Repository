@@ -7,7 +7,7 @@ dialogue has no books, so it is divided at the speeches in praise of Love (SECTI
 the opening words of its first paragraph; the titles are this site's). Paragraphs are as printed; one
 paragraph the source breaks mid-sentence is joined again. Double hyphens become dashes, and two
 misspelt names in the notes (Sthenoaoea, Hyppolytus) are corrected. Jowett's
-bracketed references, glosses and Greek words become numbered notes at the end (IS_NOTE decides
+bracketed references, glosses, and Greek words become numbered notes at the end (IS_NOTE decides
 which; one sits inside a bracketed aside of the speaker's); the dialogue's own asides stay.
 """
 import json, re, sys
@@ -89,7 +89,7 @@ text = {
     "headnote": ("The text is Project Gutenberg's edition of Jowett's translation. Jowett's Introduction, which comes "
                  "before the dialogue there, is left out; the dialogue itself is complete. Plato did not divide it: the "
                  "parts here follow the speeches in praise of Love, and their titles are this site's. Jowett's "
-                 "references, glosses and Greek words, set in brackets within the text there, are numbered here and "
+                 "references, glosses, and Greek words, set in brackets within the text there, are numbered here and "
                  "gathered at the end; two names misspelt in them there (Stheneboea, Hippolytus) are corrected. Italics are not "
                  "reproduced."),
     "source": "https://www.gutenberg.org/ebooks/1600",

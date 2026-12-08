@@ -76,7 +76,7 @@ def build():
         "edition": "Heritage Lecture, published by The Heritage Foundation, December 15, 1988",
         "rights": "© 1988 The Heritage Foundation. All rights reserved; republished.",
         "rightsShort": "© 1988 The Heritage Foundation, republished",
-        "headnote": "The last of Kirk’s four lectures of 1988 on “Varieties of the Conservative Impulse,” after the Cultural Conservatives, the Libertarians and the Popular Conservatives. Kirk was then a Distinguished Scholar at The Heritage Foundation.",
+        "headnote": "The last of Kirk’s four lectures of 1988 on “Varieties of the Conservative Impulse,” after the Cultural Conservatives, the Libertarians, and the Popular Conservatives. Kirk was then a Distinguished Scholar at The Heritage Foundation.",
         "source": "https://www.heritage.org/political-process/report/the-neoconservatives-endangered-species",
         "sourceName": "The Heritage Foundation",
         "cover": "images/covers/neoconservatives-endangered-species.webp",

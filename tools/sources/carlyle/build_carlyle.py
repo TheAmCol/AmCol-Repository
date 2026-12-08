@@ -227,7 +227,7 @@ BOOKS = {
         "title": "The French Revolution", "subtitle": "A History", "author": "Thomas Carlyle",
         "written": "first published in three volumes, 1837",
         "edition": "Project Gutenberg's text",
-        "headnote": "In three volumes, The Bastille, The Constitution and The Guillotine, each in seven books. Carlyle's references to his sources stand in brackets in the text, as he printed them; the index is left out.",
+        "headnote": "In three volumes, The Bastille, The Constitution, and The Guillotine, each in seven books. Carlyle's references to his sources stand in brackets in the text, as he printed them; the index is left out.",
         "source": "https://www.gutenberg.org/ebooks/1301", "cover": "images/covers/french-revolution.webp", "src": "pg1301.txt"}),
     "heroes": (heroes, {
         "title": "On Heroes, Hero-Worship, and the Heroic in History", "author": "Thomas Carlyle",
@@ -245,7 +245,7 @@ BOOKS = {
         "title": "Latter-Day Pamphlets", "author": "Thomas Carlyle",
         "written": "published in eight monthly numbers, February–August 1850",
         "edition": "Nos. I–V from Project Gutenberg's text; Nos. VI–VIII from the Chapman and Hall edition (London, 1872), read by OCR",
-        "headnote": "All eight pamphlets. Project Gutenberg's edition gives only the first five, so the last three, Parliaments, Hudson's Statue and Jesuitism, were read by OCR from a scan of the Chapman and Hall printing of 1872 in the Digital Library of India and proofread against the page images. A few misreadings may remain in those three. Each pamphlet opens with the date of its publication.",
+        "headnote": "All eight pamphlets. Project Gutenberg's edition gives only the first five, so the last three, Parliaments, Hudson's Statue, and Jesuitism, were read by OCR from a scan of the Chapman and Hall printing of 1872 in the Digital Library of India and proofread against the page images. A few misreadings may remain in those three. Each pamphlet opens with the date of its publication.",
         "source": "https://www.gutenberg.org/ebooks/1140", "cover": "images/covers/latter-day-pamphlets.webp", "src": "pg1140.txt"}),
 }
 

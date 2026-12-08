@@ -7,10 +7,10 @@
   Fields:
     title    the title of the work
     book     true if the title should be italic (books and long works)
-    author   who wrote, said or recorded it
+    author   who wrote, said, or recorded it
     date     the date as it should be shown on the site
     year     the year used to place it on the timeline
-    kind     Book, Essay, Speech, Document, Story or Video
+    kind     Book, Essay, Speech, Document, Story, or Video
     note     optional subtitle or short description
     source   the name of the site the link goes to
     url      the link
@@ -57,7 +57,7 @@ window.ENTRIES = [
     date: "c. 380 BC (translated by Benjamin Jowett, 1871)",
     year: -380,
     kind: "Book",
-    note: "Socrates questions the orator Gorgias, his pupil Polus and the politician Callicles on rhetoric, power and whether it is better to suffer wrong than to do it. Full text of Jowett's translation on this site.",
+    note: "Socrates questions the orator Gorgias, his pupil Polus, and the politician Callicles on rhetoric, power, and whether it is better to suffer wrong than to do it. Full text of Jowett's translation on this site.",
     onsite: "gorgias"
   },
   {
@@ -101,7 +101,7 @@ window.ENTRIES = [
     date: "c. 348 BC (translated by Benjamin Jowett, 1871)",
     year: -348,
     kind: "Book",
-    note: "Plato's last and longest dialogue: an Athenian, a Cretan and a Spartan frame the laws of a new city, from its founding and education to its religion and its guardians. Full text of Jowett's translation on this site.",
+    note: "Plato's last and longest dialogue: an Athenian, a Cretan, and a Spartan frame the laws of a new city, from its founding and education to its religion and its guardians. Full text of Jowett's translation on this site.",
     onsite: "laws"
   },
   {
@@ -112,7 +112,7 @@ window.ENTRIES = [
     date: "c. 340–330 BC (translated by D. P. Chase, 1847)",
     year: -335,
     kind: "Book",
-    note: "Aristotle's account of the good life: happiness as activity in accordance with virtue, the virtues as means between extremes, practical wisdom, friendship and contemplation. Full text of Chase's translation on this site.",
+    note: "Aristotle's account of the good life: happiness as activity in accordance with virtue, the virtues as means between extremes, practical wisdom, friendship, and contemplation. Full text of Chase's translation on this site.",
     onsite: "ethics"
   },
   {
@@ -145,7 +145,7 @@ window.ENTRIES = [
     date: "c. 397–400 (translated by Edward Bouverie Pusey, 1838)",
     year: 397,
     kind: "Book",
-    note: "Augustine's account, addressed to God, of his restless youth, his years among the Manichees and the rhetoricians, his conversion in a garden at Milan, and the death of his mother Monica; then memory, time and creation. Full text of Pusey's translation on this site.",
+    note: "Augustine's account, addressed to God, of his restless youth, his years among the Manichees and the rhetoricians, his conversion in a garden at Milan, and the death of his mother Monica; then memory, time, and creation. Full text of Pusey's translation on this site.",
     onsite: "confessions"
   },
   {
@@ -156,7 +156,7 @@ window.ENTRIES = [
     date: "54–51 BC (translated by Clinton Walker Keyes, 1928)",
     year: -54,
     kind: "Book",
-    note: "Scipio Aemilianus and his friends ask what a commonwealth is, and answer: the property of a people, joined by agreement about justice. They judge the best constitution to be a balance of kingship, aristocracy and democracy, as Rome's grew to be, and end with Scipio's Dream. Much of the work survives only in a palimpsest found in 1819. Full text of Keyes's translation on this site.",
+    note: "Scipio Aemilianus and his friends ask what a commonwealth is, and answer: the property of a people, joined by agreement about justice. They judge the best constitution to be a balance of kingship, aristocracy, and democracy, as Rome's grew to be, and end with Scipio's Dream. Much of the work survives only in a palimpsest found in 1819. Full text of Keyes's translation on this site.",
     onsite: "republic-cicero"
   },
   {
@@ -239,7 +239,7 @@ window.ENTRIES = [
     date: "December 5, 1791",
     year: 1791,
     kind: "Document",
-    note: "Hamilton's report to the House of Representatives as Secretary of the Treasury, making the case for encouraging American manufacturing with duties, bounties and public works. Full text on this site.",
+    note: "Hamilton's report to the House of Representatives as Secretary of the Treasury, making the case for encouraging American manufacturing with duties, bounties, and public works. Full text on this site.",
     onsite: "report-on-manufactures"
   },
   {
@@ -272,7 +272,7 @@ window.ENTRIES = [
     date: "1835",
     year: 1835,
     kind: "Book",
-    note: "The American township, the Constitution, parties, the press, associations and the tyranny of the majority, from Tocqueville's journey of 1831–32. Henry Reeve's translation, full text on this site.",
+    note: "The American township, the Constitution, parties, the press, associations, and the tyranny of the majority, from Tocqueville's journey of 1831–32. Henry Reeve's translation, full text on this site.",
     onsite: "democracy-in-america-1"
   },
   {
@@ -283,7 +283,7 @@ window.ENTRIES = [
     date: "1840",
     year: 1840,
     kind: "Book",
-    note: "How equality shapes American thought, feeling and manners: individualism, associations, religion, and the mild despotism democratic nations have to fear. Henry Reeve's translation, full text on this site.",
+    note: "How equality shapes American thought, feeling, and manners: individualism, associations, religion, and the mild despotism democratic nations have to fear. Henry Reeve's translation, full text on this site.",
     onsite: "democracy-in-america-2"
   },
   {
@@ -316,7 +316,7 @@ window.ENTRIES = [
     date: "1837",
     year: 1837,
     kind: "Book",
-    note: "Carlyle's history of the Revolution in three volumes, The Bastille, The Constitution and The Guillotine, from the death of Louis XV to the whiff of grapeshot in 1795. Full text on this site.",
+    note: "Carlyle's history of the Revolution in three volumes, The Bastille, The Constitution, and The Guillotine, from the death of Louis XV to the whiff of grapeshot in 1795. Full text on this site.",
     onsite: "french-revolution"
   },
   {
@@ -327,7 +327,7 @@ window.ENTRIES = [
     date: "1841 (lectures given in May 1840)",
     year: 1841,
     kind: "Book",
-    note: "Six lectures on the great man as divinity, prophet, poet, priest, man of letters and king, from Odin and Mahomet to Cromwell and Napoleon. Full text on this site.",
+    note: "Six lectures on the great man as divinity, prophet, poet, priest, man of letters, and king, from Odin and Mahomet to Cromwell and Napoleon. Full text on this site.",
     onsite: "heroes"
   },
   {
@@ -338,7 +338,7 @@ window.ENTRIES = [
     date: "1843",
     year: 1843,
     kind: "Book",
-    note: "The \u201ccondition of England\u201d in the distress of the early 1840s, set beside the twelfth-century abbey of Bury St Edmunds under Abbot Samson: work, aristocracy and the cash nexus. Full text on this site.",
+    note: "The \u201ccondition of England\u201d in the distress of the early 1840s, set beside the twelfth-century abbey of Bury St Edmunds under Abbot Samson: work, aristocracy, and the cash nexus. Full text on this site.",
     onsite: "past-and-present"
   },
   {
@@ -349,7 +349,7 @@ window.ENTRIES = [
     date: "1850",
     year: 1850,
     kind: "Book",
-    note: "Carlyle's pamphlets of 1850 on the state of England: democracy, model prisons, Downing Street, the stump-orator, Parliament, Hudson's statue and Jesuitism. All eight are on this site.",
+    note: "Carlyle's pamphlets of 1850 on the state of England: democracy, model prisons, Downing Street, the stump-orator, Parliament, Hudson's statue, and Jesuitism. All eight are on this site.",
     onsite: "latter-day-pamphlets"
   },
   {
@@ -382,7 +382,7 @@ window.ENTRIES = [
     date: "1870",
     year: 1870,
     kind: "Book",
-    note: "How we come to be certain of things we cannot strictly prove: notional and real assent, inference, certitude and the \u201cillative sense,\u201d applied at last to belief in God and in Christianity. Full text on this site.",
+    note: "How we come to be certain of things we cannot strictly prove: notional and real assent, inference, certitude, and the \u201cillative sense,\u201d applied at last to belief in God and in Christianity. Full text on this site.",
     onsite: "grammar-of-assent"
   },
   {
@@ -604,7 +604,7 @@ window.ENTRIES = [
     date: "December 15, 1988",
     year: 1988,
     kind: "Speech",
-    note: "Kirk's Heritage Lecture of October 6, 1988, the last of his four that year on \u201cVarieties of the Conservative Impulse\u201d: a reckoning with the Neoconservatives, their achievements and their infatuation with ideology. Full text on this site.",
+    note: "Kirk's Heritage Lecture of October 6, 1988, the last of his four that year on \u201cVarieties of the Conservative Impulse\u201d: a reckoning with the Neoconservatives, their achievements, and their infatuation with ideology. Full text on this site.",
     onsite: "neoconservatives-endangered-species"
   },
   {
@@ -626,7 +626,7 @@ window.ENTRIES = [
     date: "completed 1995 (published 2016)",
     year: 1995,
     kind: "Book",
-    note: "His reworking of James Burnham's managerial revolution: how a new elite of managers in state, economy and culture displaced the old bourgeois order, and the Middle American resistance it provoked. Found among his papers after his death. Full text on this site.",
+    note: "His reworking of James Burnham's managerial revolution: how a new elite of managers in state, economy, and culture displaced the old bourgeois order, and the Middle American resistance it provoked. Found among his papers after his death. Full text on this site.",
     onsite: "leviathan-and-its-enemies"
   },
   {
@@ -724,7 +724,7 @@ window.ENTRIES = [
     date: "undated (after 2020)",
     year: 2021,
     kind: "Essay",
-    note: "A remembrance of Erik von Kuehnelt-Leddihn, his books and his circle, in the magazine's Remembering the Right series.",
+    note: "A remembrance of Erik von Kuehnelt-Leddihn, his books, and his circle, in the magazine's Remembering the Right series.",
     source: "Chronicles",
     url: "https://chroniclesmagazine.org/remembering-the-right/remembering-erik-von-kuehnelt-leddihn/"
   },
@@ -735,7 +735,7 @@ window.ENTRIES = [
     date: "September 2014",
     year: 2014,
     kind: "Speech",
-    note: "Do you want to live in a world where everyone gets an “A”? His address at the University of Baltimore on envy, orthodoxy and scapegoating, and the case for standards and inherited culture against the tyranny of the majority. Full text on this site, with the recording.",
+    note: "Do you want to live in a world where everyone gets an “A”? His address at the University of Baltimore on envy, orthodoxy, and scapegoating, and the case for standards and inherited culture against the tyranny of the majority. Full text on this site, with the recording.",
     onsite: "in-defense-of-elitism",
     watch: true
   },
@@ -885,6 +885,17 @@ window.ENTRIES = [
     note: "The secretary of defense has too much enthusiasm for something most humans would rather avoid—especially on the historical right.",
     source: "The American Conservative",
     url: "https://www.theamericanconservative.com/conservatives-dont-relish-war/"
+  },
+  {
+    section: "realizing",
+    title: "Joe Sobran, Recovered From the Ashes",
+    author: "Michael Warren Davis",
+    date: "February 8, 2018",
+    year: 2018,
+    kind: "Essay",
+    note: "The conservative great tied himself to a stake and lit a match. Davis argues that Sobran's books still repay reading, above all on abortion and limited government.",
+    source: "The American Conservative",
+    url: "https://www.theamericanconservative.com/joe-sobran-recovered-from-the-ashes/"
   },
   {
     section: "realizing",

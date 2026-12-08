@@ -13,7 +13,7 @@ META = {
                  "English version, which sets the work out as five letters (the French has six) and renders it freely; "
                  "the Preface and the Notes and Illustrations after each letter are Fletcher's own. Scanning errors have "
                  "been corrected against the page images. Italics are not reproduced, and the old spaces before "
-                 "semicolons, colons and question marks are closed up. Pages 2 and 3, missing from the scan, were "
+                 "semicolons, colons, and question marks are closed up. Pages 2 and 3, missing from the scan, were "
                  "transcribed from page images of the same edition."),
     "source": "https://archive.org/details/lettersonspanis00maisuoft",
     "sourceName": "Internet Archive",

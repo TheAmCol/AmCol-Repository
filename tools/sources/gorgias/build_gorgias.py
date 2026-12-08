@@ -6,7 +6,7 @@ Keeps the dialogue only; Jowett's Introduction and his essay on the myths of Pla
 in that edition, are left out. The dialogue has no books, so it is divided where Socrates turns from
 one speaker to the next (SECTIONS below; the titles are this site's). Each speech is its own
 paragraph, as printed. Speakers' names, in capitals in that edition, are given in ordinary case;
-double hyphens become dashes. Jowett's bracketed references, glosses and Greek words become numbered
+double hyphens become dashes. Jowett's bracketed references, glosses, and Greek words become numbered
 notes at the end (IS_NOTE decides which); the dialogue's own bracketed asides stay where they are.
 """
 import json, re, sys
@@ -68,7 +68,7 @@ text = {
                  "essay on the myths of Plato, which come before the dialogue there, are left out; the dialogue itself "
                  "is complete. Plato did not divide it: the three parts here begin where Socrates turns from Gorgias "
                  "to Polus and from Polus to Callicles, and their titles are this site's. The speakers' names, in "
-                 "capitals in that edition, are set in ordinary type. Jowett's references, glosses and Greek words, "
+                 "capitals in that edition, are set in ordinary type. Jowett's references, glosses, and Greek words, "
                  "set in brackets within the text there, are numbered here and gathered at the end. Italics are not "
                  "reproduced."),
     "source": "https://www.gutenberg.org/ebooks/1672",

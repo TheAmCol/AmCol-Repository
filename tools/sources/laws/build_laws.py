@@ -3,7 +3,7 @@
     python3 -I tools/sources/laws/build_laws.py tools/sources/laws/pg1750.txt texts/laws.js
 
 Keeps the dialogue only (Books I-XII); Jowett's Introduction and Analysis and his Excursus on the
-Laws and the institutions of Crete, Sparta and Athens, which come first in that edition, are left
+Laws and the institutions of Crete, Sparta, and Athens, which come first in that edition, are left
 out. Each book is one chapter, with the paragraphs as printed (each speech is its own paragraph).
 Speakers' names, set in capitals in that edition (ATHENIAN:), are given in ordinary case. Double
 hyphens become dashes. Jowett's bracketed references and glosses ("compare Arist. Pol.", "i.e. the
@@ -69,7 +69,7 @@ text = {
     "written": "his last work, written in the years before his death in 348/347 BC",
     "edition": "from his *The Dialogues of Plato*",
     "headnote": ("The text is Project Gutenberg's edition of Jowett's translation. Jowett's Introduction and "
-                 "Analysis and his Excursus on the Laws and the institutions of Crete, Sparta and Athens, which come "
+                 "Analysis and his Excursus on the Laws and the institutions of Crete, Sparta, and Athens, which come "
                  "before the dialogue there, are left out; the dialogue itself is complete. The speakers' names, in "
                  "capitals in that edition, are set in ordinary type. Jowett's references and glosses, set in "
                  "brackets within the text there, are numbered here and gathered at the end; his references to "

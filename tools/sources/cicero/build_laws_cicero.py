@@ -167,7 +167,7 @@ text = {
     "edition": "his *Political Works of Marcus Tullius Cicero*, vol. II (London: Edmund Spettigue, 1842)",
     "headnote": ("The text is Barham's translation of 1842, read from a scan of the book (which has no text of its own) "
                  "and proofread. Barham's short introduction to each book is set in italics at its head. His review of "
-                 "the work's history, his long notes and his addenda, essays of his own on law and politics, are left "
+                 "the work's history, his long notes, and his addenda, essays of his own on law and politics, are left "
                  "out. His Latin, quoted in brackets, is kept as printed, and so are his spellings (expences, "
                  "cotemporary). The fragments at the end are passages from lost parts of the work quoted by later "
                  "writers."),

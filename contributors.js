@@ -1,7 +1,7 @@
 /*
   THE CONTRIBUTORS
   ----------------
-  The portraits on the home page, the pins on the map and each person's page
+  The portraits on the home page, the pins on the map, and each person's page
   all come from this list, in this order.
 
     id       short name used in links, e.g. person.html?id=burke
@@ -23,7 +23,7 @@ window.CONTRIBUTORS = [
   { id: "socrates",     name: "Socrates",                born: -470, died: -399, approx: true, society: "Athens",                         place: "Athens, Greece",                      lat: 37.984, lon: 23.728 },
   { id: "plato",        name: "Plato",                   born: -428, died: -348, approx: true, society: "Athens",                         place: "Athens, Greece",                      lat: 37.984, lon: 23.728 },
   { id: "aristotle",    name: "Aristotle",               born: -384, died: -322, society: "Macedonia and Athens",                         place: "Stagira, Chalcidice",                 lat: 40.531, lon: 23.752 },
-  { id: "mencius",      name: "Mencius",                 born: -372, died: -289, approx: true, society: "Zou, Qi and Wei, Warring States China", place: "Zou (near Zoucheng, Shandong)",   lat: 35.405, lon: 116.973 },
+  { id: "mencius",      name: "Mencius",                 born: -372, died: -289, approx: true, society: "Zou, Qi, and Wei, Warring States China", place: "Zou (near Zoucheng, Shandong)",   lat: 35.405, lon: 116.973 },
   { id: "cato-elder",   name: "Cato the Elder",          born: -234, died: -149, society: "Roman Republic",                               place: "Tusculum, Latium",                    lat: 41.797, lon: 12.709, search: "Cato the Elder" },
   { id: "cicero",       name: "Cicero",                  born: -106, died: -43,  society: "Roman Republic",                               place: "Arpinum, Latium",                     lat: 41.648, lon: 13.611 },
   { id: "cato-younger", name: "Cato the Younger",        born: -95,  died: -46,  society: "Roman Republic",                               place: "Rome",                                lat: 41.893, lon: 12.483, search: "Cato the Younger" },
@@ -47,9 +47,9 @@ window.CONTRIBUTORS = [
   { id: "dostoevsky",   name: "Fyodor Dostoevsky",       born: 1821, died: 1881, society: "Russian Empire",                                 place: "Moscow, Russia",                 lat: 55.756, lon: 37.617 },
   { id: "stephen",     name: "Sir James Fitzjames Stephen", born: 1829, died: 1894, society: "Victorian England",                       place: "Kensington, London",                  lat: 51.499, lon: -0.193 },
   { id: "roosevelt",   name: "Theodore Roosevelt",      born: 1858, died: 1919, society: "United States",                           place: "New York City",                       lat: 40.739, lon: -73.990 },
-  { id: "santayana",   name: "George Santayana",        born: 1863, died: 1952, society: "Spain, the United States and Italy",      place: "Madrid, Spain",                       lat: 40.417, lon: -3.704 },
+  { id: "santayana",   name: "George Santayana",        born: 1863, died: 1952, society: "Spain, the United States, and Italy",      place: "Madrid, Spain",                       lat: 40.417, lon: -3.704 },
   { id: "babbitt",     name: "Irving Babbitt",          born: 1865, died: 1933, society: "United States",                           place: "Dayton, Ohio",                        lat: 39.759, lon: -84.192 },
-  { id: "liang-qichao", name: "Liang Qichao",            born: 1873, died: 1929, society: "Qing China, Japan and the Republic of China",    place: "Xinhui, Guangdong",              lat: 22.459, lon: 113.032 },
+  { id: "liang-qichao", name: "Liang Qichao",            born: 1873, died: 1929, society: "Qing China, Japan, and the Republic of China",    place: "Xinhui, Guangdong",              lat: 22.459, lon: 113.032 },
   { id: "frost",       name: "Robert Frost",            born: 1874, died: 1963, society: "United States (New England)",             place: "San Francisco, California",           lat: 37.775, lon: -122.419 },
   { id: "chesterton",  name: "G. K. Chesterton",        born: 1874, died: 1936, society: "England",                                 place: "Kensington, London",                  lat: 51.499, lon: -0.193 },
   { id: "chiang-kai-shek", name: "Chiang Kai-shek",      born: 1887, died: 1975, society: "Republic of China, on the mainland and in Taiwan", place: "Xikou, Fenghua, Zhejiang",  lat: 29.663, lon: 121.237, search: "Chiang" },
@@ -60,7 +60,7 @@ window.CONTRIBUTORS = [
   { id: "junger",       name: "Ernst Jünger",            born: 1895, died: 1998, society: "Germany",                                        place: "Heidelberg, Baden",              lat: 49.398, lon: 8.672, search: "Jünger" },
   { id: "lewis",       name: "C. S. Lewis",             born: 1898, died: 1963, society: "Ireland and England",                     place: "Belfast, Ireland (now Northern Ireland)", lat: 54.597, lon: -5.930 },
   { id: "strauss",      name: "Leo Strauss",             born: 1899, died: 1973, society: "Germany and the United States",                  place: "Kirchhain, Hesse, Germany",      lat: 50.817, lon: 8.927 },
-  { id: "voegelin",    name: "Eric Voegelin",           born: 1901, died: 1985, society: "Germany, Austria and the United States",  place: "Cologne, Germany",                    lat: 50.938, lon: 6.960 },
+  { id: "voegelin",    name: "Eric Voegelin",           born: 1901, died: 1985, society: "Germany, Austria, and the United States",  place: "Cologne, Germany",                    lat: 50.938, lon: 6.960 },
   { id: "oakeshott",   name: "Michael Oakeshott",       born: 1901, died: 1990, society: "England",                                 place: "Chelsfield, Kent",                    lat: 51.357, lon: 0.131 },
   { id: "burnham",     name: "James Burnham",           born: 1905, died: 1987, society: "United States",                           place: "Chicago, Illinois",                   lat: 41.878, lon: -87.630 },
   { id: "goldwater",   name: "Barry Goldwater",         born: 1909, died: 1998, society: "United States (Arizona)",                 place: "Phoenix, Arizona Territory",          lat: 33.448, lon: -112.074 },
@@ -96,6 +96,10 @@ window.CONTRIBUTORS = [
   { id: "charlie-kirk", name: "Charlie Kirk",           born: 1993, died: 2025, society: "United States",                           place: "Arlington Heights, Illinois",         lat: 42.088, lon: -87.980, search: "Charlie Kirk", short: "Kirk" },
   { id: "mishima",     name: "Yukio Mishima",           born: 1925, died: 1970, society: "Japan",                                   place: "Yotsuya, Tokyo, Japan",               lat: 35.688, lon: 139.729 },
   { id: "horn",        name: "Trent Horn",              born: 1985,             society: "United States",                           place: "San Diego, California",               lat: 32.716, lon: -117.161, search: "Trent Horn", short: "Horn" },
+  { id: "novak",       name: "Robert Novak",            born: 1931, died: 2009, society: "United States",                           place: "Joliet, Illinois",                    lat: 41.525, lon: -88.082 },
+  { id: "will",        name: "George F. Will",          born: 1941,             society: "United States",                           place: "Champaign, Illinois",                 lat: 40.116, lon: -88.243, search: "George Will", short: "Will" },
+  { id: "sobran",      name: "Joseph Sobran",           born: 1946, died: 2010, society: "United States",                           place: "Ypsilanti, Michigan",                 lat: 42.241, lon: -83.613 },
+  { id: "hazony",      name: "Yoram Hazony",            born: 1964,             society: "Israel and the United States",            place: "Rehovot, Israel",                     lat: 31.894, lon: 34.811 },
 ];
 
 // Keep everyone in order of birth (people born the same year keep the order above).
@@ -104,7 +108,7 @@ window.CONTRIBUTORS.sort(function (a, b) { return (a.born == null ? Infinity : a
 
 // Every portrait lives at images/painted/<id>.webp. ASSET_VERSION is set by tools/stamp_versions.py
 // so browsers fetch new portraits after an update instead of reusing old copies.
-window.ASSET_VERSION = "ecd2759b";
+window.ASSET_VERSION = "e0b1c4a2";
 window.CONTRIBUTORS.forEach(function (p) { if (!p.image) p.image = "images/painted/" + p.id + ".webp?v=" + window.ASSET_VERSION; });
 
 // Life dates as shown on the site: "1729–1797", "1938–", "106–43 BC", "c. 470–399 BC"
@@ -203,5 +207,9 @@ window.ACTIVE_IN = {
   "francis": ["USA"],
   "clarence-thomas": ["USA"],
   "horn": ["USA"],
-  "charlie-kirk": ["USA"]
+  "charlie-kirk": ["USA"],
+  "novak": ["USA"],
+  "will": ["USA"],
+  "sobran": ["USA"],
+  "hazony": ["ISR", "USA"]                // raised in Princeton, New Jersey; in Jerusalem since the 1980s
 };
