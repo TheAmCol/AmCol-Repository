@@ -650,6 +650,30 @@ window.ENTRIES = [
   },
   {
     section: "realizing",
+    title: "The Menace of the Herd, or Procrustes at Large",
+    book: true,
+    author: "Erik von Kuehnelt-Leddihn",
+    date: "1943",
+    year: 1943,
+    kind: "Book",
+    note: "His first book in America, against mass democracy and its drift toward the total state, published under the pen name Francis Stuart Campbell. Free to read and download (PDF, EPUB) at the Mises Institute.",
+    source: "Mises Institute",
+    url: "https://mises.org/library/book/menace-herd-or-procrustes-large"
+  },
+  {
+    section: "realizing",
+    title: "Leftism: From de Sade and Marx to Hitler and Marcuse",
+    book: true,
+    author: "Erik von Kuehnelt-Leddihn",
+    date: "1974",
+    year: 1974,
+    kind: "Book",
+    note: "A history of the Left from the French Revolution to the 1970s, by a self-described liberal of the extreme right, edited at Arlington House by Lew Rockwell. Free to read and download (PDF, EPUB) at the Mises Institute.",
+    source: "Mises Institute",
+    url: "https://mises.org/library/book/leftism-de-sade-and-marx-hitler-and-marcuse"
+  },
+  {
+    section: "realizing",
     title: "In Defense of Elitism",
     author: "Sir Roger Scruton",
     date: "September 2014",
