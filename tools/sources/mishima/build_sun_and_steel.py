@@ -64,7 +64,7 @@ def build():
         "language": "Japanese",
         "translator": "John Bester",
         "written": "first published in Japanese as Taiyō to tetsu, 1968; in English, 1970",
-        "edition": "Translated by John Bester; Tokyo: Kodansha International, 1970",
+        "edition": "Tokyo: Kodansha International, 1970",
         "rights": "Copyright © 1970 by Yukio Mishima. English-language copyright © 1970 by Kodansha International Ltd. All rights reserved; republished.",
         "rightsShort": "© 1970 Yukio Mishima and Kodansha International, republished",
         "headnote": "Mishima’s account of how a bookish boy came to the language of the body, through the sun and the weights of the gymnasium, and of the ideal of action and death that follows from it; written two years before his death, with the epilogue “F104” and the poem “Icarus.”",
