@@ -47,6 +47,17 @@ window.ENTRIES = [
   },
   {
     section: "realizing",
+    title: "Laws",
+    book: true,
+    author: "Plato",
+    date: "c. 348 BC (translated by Benjamin Jowett, 1871)",
+    year: -348,
+    kind: "Book",
+    note: "Plato's last and longest dialogue: an Athenian, a Cretan and a Spartan frame the laws of a new city, from its founding and education to its religion and its guardians. Full text of Jowett's translation on this site.",
+    onsite: "laws"
+  },
+  {
+    section: "realizing",
     title: "The Federalist Papers No. 9: The Union as a Safeguard Against Domestic Faction and Insurrection",
     author: "Alexander Hamilton",
     date: "November 21, 1787",
