@@ -159,6 +159,12 @@ def latter_day():
         seg = re.sub(r"\s?\[Footnote: (.+?)\]", fn, seg, flags=re.S)
         paras = ["_" + h.group(3).rstrip(".") + "._"] + paragraphs(seg)
         parts.append({"heading": "No. " + h.group(1), "sub": titlecase(h.group(2)), "chapters": [{"label": "", "paras": paras}]})
+    # Nos. VI-VIII are not in Gutenberg's text: read from the Chapman and Hall printing (ldp_assemble.py)
+    import sys; sys.path.insert(0, HERE)
+    from ldp_assemble import assemble
+    for pm in assemble():
+        parts.append({"heading": "No. " + pm["num"], "sub": pm["title"],
+                      "chapters": [{"label": "", "paras": ["_" + pm["date"] + "._"] + pm["paras"]}]})
     notes_part = number_notes(parts, notes) if notes else None
     return parts, notes_part
 
@@ -238,8 +244,8 @@ BOOKS = {
     "latter-day-pamphlets": (latter_day, {
         "title": "Latter-Day Pamphlets", "author": "Thomas Carlyle",
         "written": "published in eight monthly numbers, February–August 1850",
-        "edition": "Project Gutenberg's text",
-        "headnote": "The first five of the eight pamphlets, all that Project Gutenberg's edition gives: The Present Time, Model Prisons, Downing Street, The New Downing Street and Stump-Orator. The last three, Parliaments, Hudson's Statue and Jesuitism, are not included. Each opens with the date of its publication.",
+        "edition": "Nos. I–V from Project Gutenberg's text; Nos. VI–VIII from the Chapman and Hall edition (London, 1872), read by OCR",
+        "headnote": "All eight pamphlets. Project Gutenberg's edition gives only the first five, so the last three, Parliaments, Hudson's Statue and Jesuitism, were read by OCR from a scan of the Chapman and Hall printing of 1872 in the Digital Library of India and proofread against the page images. A few misreadings may remain in those three. Each pamphlet opens with the date of its publication.",
         "source": "https://www.gutenberg.org/ebooks/1140", "cover": "images/covers/latter-day-pamphlets.webp", "src": "pg1140.txt"}),
 }
 

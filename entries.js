@@ -334,7 +334,7 @@ window.ENTRIES = [
     date: "1850",
     year: 1850,
     kind: "Book",
-    note: "Carlyle's pamphlets of 1850 on the state of England: democracy, model prisons, Downing Street and the stump-orator. The first five of the eight are on this site.",
+    note: "Carlyle's pamphlets of 1850 on the state of England: democracy, model prisons, Downing Street, the stump-orator, Parliament, Hudson's statue and Jesuitism. All eight are on this site.",
     onsite: "latter-day-pamphlets"
   },
   {
