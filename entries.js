@@ -183,6 +183,16 @@ window.ENTRIES = [
   },
   {
     section: "realizing",
+    title: "The Federalist Papers No. 1: General Introduction",
+    author: "Alexander Hamilton",
+    date: "October 27, 1787",
+    year: 1787,
+    kind: "Essay",
+    note: "The opening paper: Hamilton sets out the plan of the series and asks whether societies can establish good government “from reflection and choice,” or must depend on “accident and force.” Full text on this site.",
+    onsite: "federalist-01"
+  },
+  {
+    section: "realizing",
     title: "The Federalist Papers No. 9: The Union as a Safeguard Against Domestic Faction and Insurrection",
     author: "Alexander Hamilton",
     date: "November 21, 1787",
@@ -190,6 +200,36 @@ window.ENTRIES = [
     kind: "Essay",
     note: "Hamilton on how a large, firm Union guards against the faction and upheaval that wrecked the small republics of Greece and Italy, answering Montesquieu with Montesquieu. Full text on this site.",
     onsite: "federalist-09"
+  },
+  {
+    section: "realizing",
+    title: "The Federalist Papers No. 10: The Union as a Safeguard Against Domestic Faction and Insurrection (continued)",
+    author: "James Madison",
+    date: "November 22, 1787",
+    year: 1787,
+    kind: "Essay",
+    note: "Madison's most famous paper: faction is sown in the nature of man, so its causes cannot be removed, only its effects controlled, and a large republic controls them best. Full text on this site.",
+    onsite: "federalist-10"
+  },
+  {
+    section: "realizing",
+    title: "The Federalist Papers No. 14: Objections to the Proposed Constitution From Extent of Territory Answered",
+    author: "James Madison",
+    date: "November 30, 1787",
+    year: 1787,
+    kind: "Essay",
+    note: "Madison answers the claim that a republic cannot govern so wide a country, distinguishing a republic from a democracy and urging Americans not to shrink from novelty. Full text on this site.",
+    onsite: "federalist-14"
+  },
+  {
+    section: "realizing",
+    title: "The Federalist Papers No. 15: The Insufficiency of the Present Confederation to Preserve the Union",
+    author: "Alexander Hamilton",
+    date: "December 1, 1787",
+    year: 1787,
+    kind: "Essay",
+    note: "Hamilton on the failures of the Articles of Confederation, and why a government must reach individuals rather than legislate for states in their collective capacity. Full text on this site.",
+    onsite: "federalist-15"
   },
   {
     section: "realizing",
@@ -203,6 +243,16 @@ window.ENTRIES = [
   },
   {
     section: "realizing",
+    title: "The Federalist Papers No. 39: The Conformity of the Plan to Republican Principles",
+    author: "James Madison",
+    date: "January 16, 1788",
+    year: 1788,
+    kind: "Essay",
+    note: "Madison defines a republic and argues that the proposed Constitution is “neither a national nor a federal” one, but a composition of both. Full text on this site.",
+    onsite: "federalist-39"
+  },
+  {
+    section: "realizing",
     title: "The Federalist Papers No. 51: The Structure of the Government Must Furnish the Proper Checks and Balances Between the Different Departments",
     author: "James Madison",
     date: "February 6, 1788",
@@ -213,6 +263,16 @@ window.ENTRIES = [
   },
   {
     section: "realizing",
+    title: "The Federalist Papers No. 62: The Senate",
+    author: "James Madison",
+    date: "February 27, 1788",
+    year: 1788,
+    kind: "Essay",
+    note: "Madison on the Senate's qualifications, appointment, and equal representation of the states, and on the evils of mutable legislation. Full text on this site.",
+    onsite: "federalist-62"
+  },
+  {
+    section: "realizing",
     title: "The Federalist Papers No. 78: The Judiciary Department",
     author: "Alexander Hamilton",
     date: "May 28, 1788",
@@ -220,6 +280,16 @@ window.ENTRIES = [
     kind: "Essay",
     note: "Hamilton on the courts as \u201cthe least dangerous\u201d branch, judicial review, and judges holding office during good behavior. Full text on this site.",
     onsite: "federalist-78"
+  },
+  {
+    section: "realizing",
+    title: "The Federalist Papers No. 84: Certain General and Miscellaneous Objections to the Constitution Considered and Answered",
+    author: "Alexander Hamilton",
+    date: "May 28, 1788",
+    year: 1788,
+    kind: "Essay",
+    note: "Hamilton's case against adding a bill of rights: the Constitution “is itself, in every rational sense, and to every useful purpose, a bill of rights.” Full text on this site.",
+    onsite: "federalist-84"
   },
   {
     section: "realizing",
@@ -633,11 +703,11 @@ window.ENTRIES = [
     section: "realizing",
     title: "“The Speech”: Maintaining Sanity in an Insane World",
     author: "Forrest McDonald",
-    date: "2002 (republished January 6, 2026)",
+    date: "2002",
     year: 2002,
     kind: "Speech",
-    source: "The Imaginative Conservative",
-    url: "https://theimaginativeconservative.org/2026/01/speech-forrest-mcdonald.html"
+    note: "McDonald’s farewell to his last class at the University of Alabama: four suggestions for staying sane in an insane world, from keeping an open mind and guarding the language to learning to see through the eyes of others and rejoicing in the miracle of existence. Full text on this site.",
+    onsite: "mcdonald-the-speech"
   },
   {
     section: "realizing",
@@ -1070,6 +1140,86 @@ window.ENTRIES = [
     note: "Keisuke Toyoshima’s documentary on Mishima’s debate with a thousand radical students at the University of Tokyo in May 1969, from newly restored footage.",
     source: "Apple TV",
     url: "https://tv.apple.com/us/movie/mishima-the-last-debate/umc.cmc.380hpj3jchci2uj13nlrcx8lq"
+  },
+  {
+    section: "realizing",
+    title: "Five Essays from the National Gazette",
+    author: "James Madison",
+    date: "December 1791 – February 1792",
+    year: 1791,
+    kind: "Essay",
+    note: "Madison’s unsigned essays for Freneau’s paper, gathered in one compilation: “Consolidation,” “Public Opinion,” “Charters,” “Universal Peace,” and “Government of the United States.” Full text on this site.",
+    onsite: "madison-national-gazette"
+  },
+  {
+    section: "realizing",
+    title: "Memorial and Remonstrance Against Religious Assessments",
+    author: "James Madison",
+    date: "1785",
+    year: 1785,
+    kind: "Document",
+    note: "Madison’s fifteen-point petition against Virginia’s proposed tax for teachers of the Christian religion: religion “can be directed only by reason and conviction, not by force or violence.” Full text on this site.",
+    onsite: "memorial-and-remonstrance"
+  },
+  {
+    section: "realizing",
+    title: "Letter to Daniel Webster on Nullification and Secession",
+    author: "James Madison",
+    date: "March 15, 1833",
+    year: 1833,
+    kind: "Letter",
+    note: "The aged Madison thanks Webster for his speech against nullification and separates a claimed right to secede at will from the right of revolution against intolerable oppression. Full text on this site.",
+    onsite: "madison-to-webster"
+  },
+  {
+    section: "realizing",
+    title: "Tocqueville on Socialism",
+    author: "Alexis de Tocqueville",
+    date: "September 12, 1848",
+    year: 1848,
+    kind: "Speech",
+    note: "Tocqueville’s speech to the Constituent Assembly against the “right to work”: socialism, he argues, is “simply a new system of serfdom,” and the February Revolution must be Christian and democratic, not socialist. Translated by Ronald Hamowy. Full text on this site.",
+    onsite: "tocqueville-on-socialism"
+  },
+  {
+    section: "realizing",
+    title: "Tocqueville in the Gutter",
+    author: "Helen Andrews",
+    date: "January 2017",
+    year: 2017,
+    kind: "Review",
+    note: "A review of James Poulos’s The Art of Being Free that asks whether Tocqueville can still speak to an America that has lost the qualities he celebrated. From First Things. Full text on this site.",
+    onsite: "tocqueville-in-the-gutter"
+  },
+  {
+    section: "realizing",
+    title: "Tocqueville in Arabia",
+    author: "Joshua Mitchell",
+    date: "September 17, 2014",
+    year: 2014,
+    kind: "Essay",
+    note: "Why democracy will come to the Middle East only when family and tribe loosen their hold, read through Tocqueville’s account of the passage from the aristocratic to the democratic age. From First Things. Full text on this site.",
+    onsite: "tocqueville-in-arabia"
+  },
+  {
+    section: "realizing",
+    title: "Redeeming Liberty: Tocqueville on the Omnipresent Threat of Democratic Pantheism",
+    author: "Aurelian Craiutu",
+    date: "August 15, 2012",
+    year: 2012,
+    kind: "Essay",
+    note: "Craiutu on Tocqueville’s new science of politics, his rejection of determinism, and the danger that democratic peoples will lose faith in their own freedom. From Law & Liberty. Full text on this site.",
+    onsite: "craiutu-democratic-pantheism"
+  },
+  {
+    section: "realizing",
+    title: "The Relation Between Civic Society and Newspapers in the Writings of Alexis de Tocqueville and Robert Putnam",
+    author: "Steve Hoenisch",
+    date: "1996 (revised 2005)",
+    year: 1996,
+    kind: "Essay",
+    note: "Tests Tocqueville’s observations on associations, newspapers, and equality of condition against Robert Putnam’s studies of civic life in Italy and the United States. Full text on this site.",
+    onsite: "hoenisch-civic-society"
   }
 ];
 

@@ -13,3 +13,7 @@ tools/sources/sowell/*.pdf
 tools/sources/sowell/*.xml
 tools/sources/mishima/*.pdf
 tools/sources/mishima/*.xml
+tools/sources/madison/*.pdf
+tools/sources/essays/*.pdf
+tools/sources/essays/*.xml
+tools/sources/essays/*.docx
