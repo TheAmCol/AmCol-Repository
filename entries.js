@@ -339,6 +339,39 @@ window.ENTRIES = [
   },
   {
     section: "realizing",
+    title: "Loss and Gain: The Story of a Convert",
+    book: true,
+    author: "John Henry Newman",
+    date: "1848",
+    year: 1848,
+    kind: "Book",
+    note: "Newman's novel of Oxford in the 1840s: Charles Reding, an undergraduate, argues and reads his way from the Church of England to Rome. Full text on this site.",
+    onsite: "loss-and-gain"
+  },
+  {
+    section: "realizing",
+    title: "Apologia pro Vita Sua",
+    book: true,
+    author: "John Henry Newman",
+    date: "1864",
+    year: 1864,
+    kind: "Book",
+    note: "Newman's answer to Charles Kingsley's charge of dishonesty: the history of his religious opinions from childhood to his reception into the Catholic Church in 1845. The first edition's text, with the replies to Kingsley. Full text on this site.",
+    onsite: "apologia"
+  },
+  {
+    section: "realizing",
+    title: "An Essay in Aid of a Grammar of Assent",
+    book: true,
+    author: "John Henry Newman",
+    date: "1870",
+    year: 1870,
+    kind: "Book",
+    note: "How we come to be certain of things we cannot strictly prove: notional and real assent, inference, certitude and the \u201cillative sense,\u201d applied at last to belief in God and in Christianity. Full text on this site.",
+    onsite: "grammar-of-assent"
+  },
+  {
+    section: "realizing",
     title: "Citizenship in a Republic (The Man in the Arena)",
     author: "Theodore Roosevelt",
     date: "April 23, 1910",

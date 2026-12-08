@@ -1,4 +1,4 @@
-"""One layout for the Carlyle covers: title (one to three lines), author, and a painting from below the title to
+"""One layout for the Carlyle covers (and others that borrow it, with their own author): title (one to three lines), author, and a painting from below the title to
 the foot (lower_painting), credited at the foot."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -6,7 +6,7 @@ from lower_painting import lower_painting
 from PIL import ImageDraw
 
 
-def carlyle_cover(k, image, lines, credit, size=112, top=None, **paint):
+def carlyle_cover(k, image, lines, credit, size=112, top=None, author="Thomas Carlyle", **paint):
     W, H, INK, F = k.W, k.H, k.INK, k.F
     img = k.paper()
     step = round(size * 1.0)
@@ -20,6 +20,6 @@ def carlyle_cover(k, image, lines, credit, size=112, top=None, **paint):
     T = F("CaslonDisplay.ttf", size)
     for i, line in enumerate(lines):
         centre(line, T, y_title + i * step, INK)
-    centre("Thomas Carlyle", F("CaslonText.ttf", 40), y_author, INK)
+    centre(author, F("CaslonText.ttf", 40), y_author, INK)
     d.text((40, H - 46), credit, font=F("CaslonText-Italic.ttf", 19), fill=INK + (190,))
     return img
