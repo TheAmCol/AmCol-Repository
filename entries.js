@@ -582,8 +582,8 @@ window.ENTRIES = [
     date: "Fall 1981",
     year: 1981,
     kind: "Essay",
-    source: "Modern Age (via ProQuest)",
-    url: "https://www.proquest.com/docview/1301773853"
+    note: "Kirk's case in Modern Age against any alliance of conservatives and libertarians, from Mill's On Liberty and Stephen's reply to Chesterton's \u201cyellow bird.\u201d Full text on this site.",
+    onsite: "chirping-sectaries"
   },
   {
     section: "realizing",
