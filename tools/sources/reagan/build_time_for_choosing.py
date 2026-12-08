@@ -41,8 +41,7 @@ def build():
         "language": "English",
         "written": "delivered on national television, October 27, 1964",
         "edition": "Transcript published by the Ronald Reagan Presidential Library",
-        "rights": "No known copyright: Reagan gave the speech as a private citizen, in a paid campaign broadcast, and the Reagan Library publishes its transcript with no copyright notice.",
-        "rightsShort": "no known copyright",
+        "rights": "",          # no statement on the page (the Library's transcript carries no copyright notice)
         "headnote": "Reagan, then a film and television actor, spoke for the Republican candidate Barry Goldwater a week before the 1964 election; the broadcast made him a national political figure. The Reagan Library’s recording of the broadcast plays above the text. The Library’s bracketed insertions are kept; only the quotation marks and dashes have been set in print style.",
         "source": "https://www.reaganlibrary.gov/reagans/ronald-reagan/time-choosing-speech-october-27-1964",
         "sourceName": "Reagan Library",
@@ -53,7 +52,7 @@ def build():
         "parts": [{"heading": "A Time for Choosing", "chapters": [{"label": "", "paras": paras}]}],
     }
     with open(os.path.join(ROOT, "texts", "time-for-choosing.js"), "w", encoding="utf-8") as f:
-        f.write("/* Built by tools/sources/reagan/build_time_for_choosing.py from the Reagan Library's transcript. No known copyright. */\n")
+        f.write("/* Built by tools/sources/reagan/build_time_for_choosing.py from the Reagan Library's transcript. */\n")
         f.write("window.TEXT = " + json.dumps(t, ensure_ascii=False) + ";\n")
     print(len(paras), "paragraphs,", sum(len(p.split()) for p in paras), "words")
 

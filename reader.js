@@ -38,9 +38,10 @@
     var who = (window.CONTRIBUTORS || []).filter(function (c) { var a = t.author || ""; return c.name === a || c.name.slice(-a.length - 1) === " " + a || a.slice(-c.name.length - 1) === " " + c.name; })[0];
     if (who) { $("r-crumb").href = "person.html?id=" + who.id; $("r-crumb").textContent = who.name; }
     if (t.subtitle) { var st = el("p", "book-subtitle", t.subtitle.charAt(0).toUpperCase() + t.subtitle.slice(1)); $("r-title").after(st); }
-    var n = "", rights = t.rights || "Public domain.";   // rights: for a text still in copyright, its terms of use
+    var n = "", rights = t.rights != null ? t.rights : "Public domain.";   // rights: for a text still in copyright, its terms of use ("" for none said)
     if (t.translator) n = "Translated" + (t.language ? " from the " + t.language : "") + " by " + t.translator + (t.edition ? ", " + t.edition : "") + ". " + rights;
     else if (t.edition) n = t.edition + ". " + rights;
+    n = n.trim();
     if (t.headnote) n += " " + t.headnote;
     if (n) {
       n.split(/\*([^*]+)\*/).forEach(function (bit, k) { $("r-note").appendChild(k % 2 ? el("i", null, bit) : document.createTextNode(bit)); });
@@ -166,10 +167,10 @@
     $("r-toc").appendChild(el("h2", null, "Contents"));
     $("r-toc").appendChild(toc);
     if (t.source) {
-      $("r-source").appendChild(document.createTextNode(t.rights ? "Text: " + (t.rightsShort || "used under its author's terms") : t.translator ? "Text: public-domain translation" : "Text: public domain"));
+      $("r-source").appendChild(document.createTextNode(t.rights === "" ? "Text" : t.rights ? "Text: " + (t.rightsShort || "used under its author's terms") : t.translator ? "Text: public-domain translation" : "Text: public domain"));
       var src = el("a", null, "original source");
       src.href = t.source; src.rel = "noopener";
-      $("r-source").appendChild(document.createTextNode(", from the ")); $("r-source").appendChild(src); $("r-source").appendChild(document.createTextNode("."));
+      $("r-source").appendChild(document.createTextNode(t.rights === "" ? " from the " : ", from the ")); $("r-source").appendChild(src); $("r-source").appendChild(document.createTextNode("."));
     }
     if (window.ReaderPlayer) window.ReaderPlayer.init({ id: id, title: t.title, words: words, chapters: chapters });
     if (location.hash) { var target = document.getElementById(location.hash.slice(1)); if (target) target.scrollIntoView(); }

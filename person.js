@@ -69,7 +69,7 @@
       var tag = document.createElement("span");
       tag.className = "reading-tag " + (e.onsite ? "is-here" : "is-away");
       if (e.onsite) {
-        tag.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.2c1.9-.7 4-.6 6 .9 2-1.5 4.1-1.6 6-.9v9.6c-1.9-.7-4-.6-6 .9-2-1.5-4.1-1.6-6-.9z M8 4.1v9.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>Read here';
+        tag.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.2c1.9-.7 4-.6 6 .9 2-1.5 4.1-1.6 6-.9v9.6c-1.9-.7-4-.6-6 .9-2-1.5-4.1-1.6-6-.9z M8 4.1v9.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>' + (e.watch ? "Read and watch here" : "Read here");
       } else {
         tag.textContent = "See offsite \u2197";
         tag.title = "Opens " + e.source + " in a new tab";

@@ -16,6 +16,8 @@
     url      the link
     onsite   optional: the id of a full text in texts/ (e.g. "analects"); the
              entry then opens on this site instead of an outside link
+    watch    optional: true when that page also has a video of the work; the
+             entry's tag then reads "Read and watch here"
 */
 
 window.SECTIONS = [
@@ -538,7 +540,8 @@ window.ENTRIES = [
     year: 1964,
     kind: "Speech",
     note: "\u201cThe Speech\u201d: Reagan's televised address for Barry Goldwater a week before the 1964 election, which made him a national political figure. Full text on this site, with the Reagan Library's recording.",
-    onsite: "time-for-choosing"
+    onsite: "time-for-choosing",
+    watch: true
   },
   {
     section: "realizing",
