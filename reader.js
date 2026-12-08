@@ -34,7 +34,7 @@
       $("r-cover").hidden = false; $("r-head").classList.add("has-cover");
     }
     // The breadcrumb leads back to the author's page when the author is a contributor.
-    var who = (window.CONTRIBUTORS || []).filter(function (c) { var a = t.author || ""; return c.name === a || c.name.slice(-a.length - 1) === " " + a; })[0];
+    var who = (window.CONTRIBUTORS || []).filter(function (c) { var a = t.author || ""; return c.name === a || c.name.slice(-a.length - 1) === " " + a || a.slice(-c.name.length - 1) === " " + c.name; })[0];
     if (who) { $("r-crumb").href = "person.html?id=" + who.id; $("r-crumb").textContent = who.name; }
     if (t.subtitle) { var st = el("p", "book-subtitle", t.subtitle.charAt(0).toUpperCase() + t.subtitle.slice(1)); $("r-title").after(st); }
     var n = "";
@@ -80,7 +80,8 @@
     document.title = t.title + ": The American Collar Conservative Compendium";
     $("r-title").textContent = t.title;
     var by = $("r-by");
-    var person = (window.CONTRIBUTORS || []).filter(function (p) { return p.name === t.author; })[0];
+    var person = (window.CONTRIBUTORS || []).filter(function (p) {   // "Marcus Tullius Cicero" is the contributor "Cicero"
+      var a = t.author || ""; return p.name === a || a.slice(-p.name.length - 1) === " " + p.name; })[0];
     if (person) { var a = el("a", null, t.author); a.href = "person.html?id=" + person.id; by.appendChild(a); }
     else by.appendChild(document.createTextNode(t.author));
     if (t.written) by.appendChild(document.createTextNode(" · " + t.written));

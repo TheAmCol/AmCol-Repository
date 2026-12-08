@@ -124,6 +124,28 @@ window.ENTRIES = [
   },
   {
     section: "realizing",
+    title: "Treatise on the Laws",
+    book: true,
+    author: "Cicero",
+    date: "c. 52 BC (translated by Francis Barham, 1842)",
+    year: -52,
+    kind: "Book",
+    note: "A dialogue at Cicero's villa at Arpinum with his brother Quintus and Atticus: law as right reason in agreement with nature, then the laws of religion and of the magistrates for the best commonwealth. Full text of Barham's translation on this site.",
+    onsite: "laws-cicero"
+  },
+  {
+    section: "realizing",
+    title: "On Duties",
+    book: true,
+    author: "Cicero",
+    date: "44 BC (translated by Walter Miller, 1913)",
+    year: -44,
+    kind: "Book",
+    note: "Cicero's last philosophical work, written to his son: what is morally right, what is expedient, and why the two never truly conflict. Full text of Miller's translation on this site.",
+    onsite: "on-duties"
+  },
+  {
+    section: "realizing",
     title: "The Federalist Papers No. 9: The Union as a Safeguard Against Domestic Faction and Insurrection",
     author: "Alexander Hamilton",
     date: "November 21, 1787",
