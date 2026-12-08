@@ -372,6 +372,17 @@ window.ENTRIES = [
   },
   {
     section: "realizing",
+    title: "The Song of the Lark",
+    book: true,
+    author: "Willa Cather",
+    date: "1915",
+    year: 1915,
+    kind: "Book",
+    note: "Thea Kronborg, a minister's daughter from a Colorado railroad town, finds her vocation as a singer: Cather's novel of an artist's growing up. Full text on this site.",
+    onsite: "song-of-the-lark"
+  },
+  {
+    section: "realizing",
     title: "Citizenship in a Republic (The Man in the Arena)",
     author: "Theodore Roosevelt",
     date: "April 23, 1910",
