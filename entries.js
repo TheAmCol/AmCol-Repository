@@ -692,9 +692,9 @@ window.ENTRIES = [
     date: "1969",
     year: 1969,
     kind: "Book",
-    note: "Published by the Franciscan Herald Press, Chicago. At the Open Library.",
-    source: "Open Library",
-    url: "https://openlibrary.org/books/OL5444759M"
+    note: "Published by the Franciscan Herald Press, Chicago. To borrow at the Internet Archive.",
+    source: "Internet Archive",
+    url: "https://archive.org/details/timelesschristia0000unse"
   },
   {
     section: "realizing",
