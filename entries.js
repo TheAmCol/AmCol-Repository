@@ -18,6 +18,8 @@
              entry then opens on this site instead of an outside link
     watch    optional: true when that page also has a video of the work; the
              entry's tag then reads "Read and watch here"
+    watchUrl optional: a link to a recording kept elsewhere (watchSource names
+             the site); the entry then shows a second tag, "Watch offsite"
 */
 
 window.SECTIONS = [
@@ -725,6 +727,19 @@ window.ENTRIES = [
     note: "Do you want to live in a world where everyone gets an “A”? His address at the University of Baltimore on envy, orthodoxy and scapegoating, and the case for standards and inherited culture against the tyranny of the majority. Full text on this site, with the recording.",
     onsite: "in-defense-of-elitism",
     watch: true
+  },
+  {
+    section: "realizing",
+    title: "A Thing Called Civilization",
+    author: "Sir Roger Scruton",
+    date: "September 19, 2019",
+    year: 2019,
+    kind: "Speech",
+    note: "His last speech, accepting the Intercollegiate Studies Institute's Defender of Western Civilization award, months before his death.",
+    source: "The Imaginative Conservative",
+    url: "https://theimaginativeconservative.org/2026/02/thing-called-civilization-roger-scruton-timeless.html",
+    watchUrl: "https://youtu.be/IDIeSbxK24g",
+    watchSource: "YouTube"
   },
   {
     section: "realizing",

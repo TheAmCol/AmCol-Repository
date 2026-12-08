@@ -643,6 +643,8 @@ main:focus { outline: none; }
 .reading-tag svg { width: 1.05em; height: 1.05em; }
 .reading-tag.is-here { background: #7A2416; color: var(--paper); }
 .reading-tag.is-away { border: 1px solid #A8957F; color: #5A4636; }
+a.reading-tag { text-decoration: none; }
+a.reading-tag:hover, a.reading-tag:focus-visible { background: #EFE4D2; }
 .person-none, .person-missing { padding-top: 2.5rem; color: var(--muted); }
 .person-nav { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-top: 3rem; font-family: var(--sans); }
 
