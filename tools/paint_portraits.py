@@ -10,6 +10,11 @@ PH = 780                     # portrait height on canvas
 # tools/portrait_zoom.json enlarges those (1.3 = 30% larger); what runs past the canvas
 # at the foot or sides is trimmed and faded.
 ZOOM = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "portrait_zoom.json")))
+# Sources that came out greyer than the rest are warmed toward the usual orange-brown (tools/warm_portrait.py);
+# the originals in images/portraits stay untouched.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from warm_portrait import warm   # noqa: E402
+WARM = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "portrait_warm.json")))
 
 def fractal(h, w, rng, base=6, octaves=5):
     out = np.zeros((h, w), np.float32); amp, tot = 1.0, 0.0
@@ -86,6 +91,7 @@ for i, f in enumerate(sorted(glob.glob(os.path.join(SRC, "*.webp")))):
     rng = np.random.default_rng(sum(map(ord, name)) * 7)
     canvas = wash(rng)
     p = Image.open(f).convert("RGBA")
+    if os.path.basename(f)[:-5] in WARM: p = warm(p, WARM[os.path.basename(f)[:-5]])
     p = p.resize((round(p.width * PH / p.height), PH), Image.LANCZOS)
     pa = np.array(p).astype(np.float32)
     if p.width > CW - 90:

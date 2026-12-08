@@ -36,6 +36,8 @@ The site shows a finished version of each, set into a loose sepia wash, in `imag
 
     python3 tools/paint_portraits.py images/portraits images/painted
 
+A source that comes out greyer than the rest can be warmed toward the usual orange-brown: list it in `tools/portrait_warm.json` with a strength (0.8 is used) and repaint; `tools/warm_portrait.py` does the warming, and the original in `images/portraits/` is left as it is.
+
 If a source shows so much of the figure that the face comes out small next to the others, give it a zoom in `tools/portrait_zoom.json` (for example `"blainey": 1.35`) and repaint. What runs past the canvas at the foot or the sides is trimmed and faded. To repaint only some portraits, copy them into an empty folder and pass that folder as the first argument. The softened edge is kept narrow around the head, so faces in profile (a forehead, a nose, glasses) stay sharp; it widens into a loose, brushy edge from the shoulders down.
 
 ## Rebuilding the map outlines
