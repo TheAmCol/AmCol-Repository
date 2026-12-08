@@ -656,9 +656,8 @@ window.ENTRIES = [
     date: "1943",
     year: 1943,
     kind: "Book",
-    note: "His first book in America, against mass democracy and its drift toward the total state, published under the pen name Francis Stuart Campbell. Free to read and download (PDF, EPUB) at the Mises Institute.",
-    source: "Mises Institute",
-    url: "https://mises.org/library/book/menace-herd-or-procrustes-large"
+    note: "His first book in America, against mass democracy and its drift toward the total state, published under the pen name Francis Stuart Campbell. Full text on this site.",
+    onsite: "menace-of-the-herd"
   },
   {
     section: "realizing",
@@ -680,9 +679,8 @@ window.ENTRIES = [
     date: "1952",
     year: 1952,
     kind: "Book",
-    note: "His argument that democratic equality, not liberty, leads to the total state, and that the old liberal tradition is on the side of liberty against equality. Free to read and download (PDF, EPUB) at the Mises Institute.",
-    source: "Mises Institute",
-    url: "https://mises.org/library/book/liberty-or-equality-challenge-our-time"
+    note: "His argument that democratic equality, not liberty, leads to the total state, and that the old liberal tradition is on the side of liberty against equality. Full text on this site.",
+    onsite: "liberty-or-equality"
   },
   {
     section: "realizing",

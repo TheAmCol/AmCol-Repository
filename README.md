@@ -169,6 +169,10 @@ The Federalist No. 37 cover map shows the colonies as they stood in 1775: each t
 
 The line (`tools/data/proclamation-line-1763.json`) was traced from a reference map and fitted to real coordinates; it is approximate (about 15 km), and is set by hand across the top of New York.
 
+Kuehnelt-Leddihn's The Menace of the Herd (1943) and Liberty or Equality (1952) are read from the Mises Institute's scans (`moh.pdf` and `loe.pdf` in `tools/sources/kuehnelt/`, not kept in the repository). `pages.py` reads each page's words and their sizes from `pdftotext -bbox` (joining letter-spaced words and marking small raised figures as note markers); `build_kuehnelt.py` finds chapters, paragraphs and the asterisked footnotes at each page's foot, reads the endnotes (Liberty or Equality from the same word boxes; The Menace of the Herd's Appendix I from `moh_notes.py`, which reads the `-layout` text and repairs letter-spaced words), and ties the printed figures in the text to the notes by a monotone alignment that tolerates misread figures. Hand fixes — figures the scan's OCR lost, notes run together, chapter initials, and the scraps of charts — are listed in the script, each checked against the page images. From the site folder:
+
+    python3 -I tools/sources/kuehnelt/build_kuehnelt.py            # or: menace-of-the-herd, liberty-or-equality
+
 Federalist covers share one design (`tools/covers/federalist_common.py`); each essay's recipe (`federalist-37.py`, `federalist-51.py`) just sets its number. Copy one for the next essay.
 
 
