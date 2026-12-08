@@ -135,6 +135,17 @@ window.ENTRIES = [
   },
   {
     section: "realizing",
+    title: "The Confessions",
+    book: true,
+    author: "Saint Augustine of Hippo",
+    date: "c. 397–400 (translated by Edward Bouverie Pusey, 1838)",
+    year: 397,
+    kind: "Book",
+    note: "Augustine's account, addressed to God, of his restless youth, his years among the Manichees and the rhetoricians, his conversion in a garden at Milan, and the death of his mother Monica; then memory, time and creation. Full text of Pusey's translation on this site.",
+    onsite: "confessions"
+  },
+  {
+    section: "realizing",
     title: "On the Republic",
     book: true,
     author: "Cicero",
