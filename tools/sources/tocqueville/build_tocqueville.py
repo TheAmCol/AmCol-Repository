@@ -180,7 +180,7 @@ def volume2():
     return parts, notes, log
 
 
-COMMON = {"author": "Alexis de Tocqueville", "translator": "Henry Reeve", "language": "English",
+COMMON = {"author": "Alexis de Tocqueville", "translator": "Henry Reeve", "language": "French",
           "edition": "Henry Reeve's translation, as revised in the Colonial Press edition (New York, 1899–1900)",
           "sourceName": "Project Gutenberg", "downloads": True}
 BOOKS = {

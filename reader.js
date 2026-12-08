@@ -151,6 +151,17 @@
       text.appendChild(sec);
     });
     header(t, words.length, chapters.length);
+    // A recording of the work (a speech, say), set above the text: a YouTube player, privacy-enhanced mode.
+    if (t.video && t.video.youtube) {
+      var fig = el("figure", "reader-video"), frame = el("div", "reader-video-frame"), f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(t.video.youtube) + "?rel=0";
+      f.title = t.video.title || ("Video: " + t.title);
+      f.allow = "accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      f.allowFullscreen = true; f.loading = "lazy"; f.referrerPolicy = "strict-origin-when-cross-origin";
+      frame.appendChild(f); fig.appendChild(frame);
+      if (t.video.credit) fig.appendChild(el("figcaption", null, t.video.credit));
+      $("text").parentNode.insertBefore(fig, $("text"));
+    }
     if (t.parts.length < 2) $("r-toc").hidden = true;   // a single essay needs no contents
     $("r-toc").appendChild(el("h2", null, "Contents"));
     $("r-toc").appendChild(toc);

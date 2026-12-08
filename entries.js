@@ -537,8 +537,8 @@ window.ENTRIES = [
     date: "October 27, 1964",
     year: 1964,
     kind: "Speech",
-    source: "Reagan Library",
-    url: "https://www.reaganlibrary.gov/reagans/ronald-reagan/time-choosing-speech-october-27-1964"
+    note: "\u201cThe Speech\u201d: Reagan's televised address for Barry Goldwater a week before the 1964 election, which made him a national political figure. Full text on this site, with the Reagan Library's recording.",
+    onsite: "time-for-choosing"
   },
   {
     section: "realizing",
