@@ -113,3 +113,91 @@ window.lifeSpan = function (p) {
   if (p.born < 0) return c + (-p.born) + " BC–" + (p.died != null ? "AD " + p.died : "");
   return c + p.born + "–" + (p.died != null ? p.died : "");
 };
+
+/*
+  WHERE THEY WERE ACTIVE
+  ----------------------
+  The countries (by today's borders, ISO 3166 three-letter codes) where each thinker lived and did their
+  public or written work as an adult, for some length of time: not places of birth or schooling alone,
+  nor short visits or tours. On the Schools page, opening a school tints these countries on the globe,
+  within that school's continent (so Tocqueville's American journey, for one, is not listed).
+  A country split between continents can be narrowed to one ("TUR@Asia": Anatolia, not Thrace;
+  "RUS@Europe": west of the Urals), as the globe splits them. A judgment for each person; correct it here.
+*/
+window.ACTIVE_IN = {
+  "confucius": ["CHN"],
+  "socrates": ["GRC"],
+  "plato": ["GRC", "ITA"],                 // Athens; three stays at Syracuse, Sicily
+  "aristotle": ["GRC", "TUR@Asia"],             // Athens, Macedonia, Lesbos; Assos in the Troad
+  "cato-elder": ["ITA", "ESP"],            // Rome; consul in Hispania, 195 BC
+  "cicero": ["ITA", "GRC", "TUR@Asia"],         // Rome; Athens and Rhodes; governor of Cilicia
+  "cato-younger": ["ITA", "GRC", "CYP", "TUN"],   // Rome; Macedonia; the annexation of Cyprus; Utica
+  "augustine": ["DZA", "TUN", "ITA"],      // Thagaste and Hippo; Carthage; Rome and Milan
+  "burke": ["GBR", "IRL"],
+  "madison": ["USA"],
+  "maistre": ["FRA", "ITA", "CHE", "RUS@Europe"], // Savoy (Chambéry); Turin and Cagliari; Lausanne; St Petersburg
+  "hamilton": ["USA"],
+  "peel": ["GBR", "IRL"],                  // Chief Secretary for Ireland, 1812–18
+  "alaman": ["MEX"],
+  "carlyle": ["GBR"],
+  "newman": ["GBR", "IRL"],                // the Catholic University in Dublin, 1854–58
+  "disraeli": ["GBR"],
+  "tocqueville": ["FRA"],
+  "cassius-clay": ["USA", "RUS@Europe"],          // minister to Russia, 1861–69
+  "macdonald": ["CAN"],
+  "bismarck": ["DEU", "RUS@Europe"],              // envoy at St Petersburg, 1859–62
+  "dostoevsky": ["RUS", "KAZ@Asia", "DEU", "CHE"],   // Siberian exile at Semipalatinsk; Dresden and Geneva, 1867–71
+  "stephen": ["GBR", "IND"],               // legal member of the Viceroy's council, 1869–72
+  "roosevelt": ["USA"],
+  "santayana": ["USA", "GBR", "ITA"],      // Harvard; England in the First World War; Rome from 1925
+  "babbitt": ["USA"],
+  "coolidge": ["USA"],
+  "liang-qichao": ["CHN", "JPN"],          // exile in Japan, 1898–1912
+  "cather": ["USA"],
+  "frost": ["USA", "GBR"],                 // England, 1912–15
+  "chesterton": ["GBR"],
+  "chiang-kai-shek": ["CHN", "TWN"],
+  "schmitt": ["DEU"],
+  "eliot": ["GBR", "USA"],
+  "taft": ["USA"],
+  "chen-yinke": ["CHN"],
+  "junger": ["DEU", "FRA"],                // both wars in France; Paris, 1941–44
+  "lewis": ["GBR"],
+  "strauss": ["DEU", "USA"],
+  "voegelin": ["AUT", "USA", "DEU"],       // Vienna to 1938; the United States; Munich, 1958–69
+  "oakeshott": ["GBR"],
+  "burnham": ["USA"],
+  "kuehnelt-leddihn": ["AUT", "USA"],      // taught in the United States, 1937–47
+  "goldwater": ["USA"],
+  "meyer": ["USA"],
+  "weaver": ["USA"],
+  "reagan": ["USA"],
+  "powell": ["GBR", "AUS", "IND"],         // professor at Sydney, 1937–39; India in the war
+  "gomez-davila": ["COL"],
+  "nisbet": ["USA"],
+  "viereck": ["USA"],
+  "kirk": ["USA"],
+  "kristol": ["USA"],
+  "lee-kuan-yew": ["SGP", "MYS"],          // and Malaysia during the merger, 1963–65
+  "schlafly": ["USA"],
+  "thatcher": ["GBR"],
+  "buckley": ["USA"],
+  "mishima": ["JPN"],
+  "kirkpatrick": ["USA"],
+  "moynihan": ["USA", "IND"],              // ambassador to India, 1973–75
+  "mcdonald": ["USA"],
+  "oconnor": ["USA"],
+  "sowell": ["USA"],
+  "blainey": ["AUS"],
+  "getatchew-haile": ["ETH", "USA"],       // Minnesota after 1975
+  "bradford": ["USA"],
+  "scalia": ["USA"],
+  "buchanan": ["USA"],
+  "gingrich": ["USA"],
+  "scruton": ["GBR"],
+  "xiao-gongqin": ["CHN"],
+  "francis": ["USA"],
+  "clarence-thomas": ["USA"],
+  "horn": ["USA"],
+  "charlie-kirk": ["USA"]
+};

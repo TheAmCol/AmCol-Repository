@@ -159,3 +159,6 @@ The line (`tools/data/proclamation-line-1763.json`) was traced from a reference 
 
 Federalist covers share one design (`tools/covers/federalist_common.py`); each essay's recipe (`federalist-37.py`, `federalist-51.py`) just sets its number. Copy one for the next essay.
 
+
+
+Opening a school in the globe's panel tints, in a deeper red, the countries where its thinkers were active, on that school's continent. Those countries are listed for each thinker in `window.ACTIVE_IN` at the end of `contributors.js` (ISO three-letter codes, by today's borders; a country split between continents can be narrowed, as `TUR@Asia`). The country outlines come from `globe-data.js`, which `tools/globe_data.mjs` now builds with each country's share of each continent as well as the joined continents. Only one school is open at a time in the panel; the lists below the globe open freely and do not tint.

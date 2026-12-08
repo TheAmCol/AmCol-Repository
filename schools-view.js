@@ -11,15 +11,23 @@
   var born = function (p) { return p.born == null ? Infinity : p.born; };
 
   // One school: its name opens its description; then its members, oldest first.
-  function schoolBox(s, withId) {
+  function schoolBox(s, withId, onToggle, continent) {
     var box = el("div", "school" + (s.members.length ? "" : " is-empty"));
     if (withId) box.id = s.id;
     var h = el("h4"), btn = el("button", "school-toggle", s.name);
     btn.type = "button"; btn.setAttribute("aria-expanded", "false");
     var about = el("p", "school-about", s.about); about.id = (withId ? "" : "panel-") + s.id + "-about"; about.hidden = true;
     btn.setAttribute("aria-controls", about.id);
-    btn.addEventListener("click", function () { var open = about.hidden; about.hidden = !open; btn.setAttribute("aria-expanded", String(open)); });
+    btn.addEventListener("click", function () {
+      var open = about.hidden; about.hidden = !open; btn.setAttribute("aria-expanded", String(open));
+      if (onToggle) onToggle(s, open, box);
+    });
     h.appendChild(btn); box.appendChild(h); box.appendChild(about);
+    if (continent) {   // in the panel: where its thinkers worked, the countries the globe tints
+      var names = countriesOf(s, continent).map(function (k) { return countryName(k); })
+        .sort(function (a, b) { return a.replace(/^the /, "").localeCompare(b.replace(/^the /, "")); });
+      if (names.length) about.appendChild(el("span", "school-where", "Its thinkers were active in " + list(names) + "."));
+    }
     if (!s.members.length) box.appendChild(el("p", "school-none", "None yet"));
     else {
       var ul = el("ul", "school-members");
@@ -34,6 +42,22 @@
     }
     return box;
   }
+  // Where a school's thinkers worked (ACTIVE_IN, in contributors.js), as "Continent|ISO3" keys of the
+  // globe's country shapes on that school's continent.
+  var G0 = window.GLOBE || {};
+  function countriesOf(s, continent) {
+    var seen = {}, act = window.ACTIVE_IN || {}, shapes = G0.countries || {};
+    s.members.forEach(function (m) { (act[m] || []).forEach(function (c) {
+      var part = c.split("@"); if (part[1] && part[1] !== continent) return;    // "TUR@Asia": only on that continent
+      var k = continent + "|" + part[0]; if (shapes[k]) seen[k] = 1;
+    }); });
+    return Object.keys(seen);
+  }
+  function countryName(k) {
+    var c = k.split("|")[1], n = (G0.names || {})[c] || c;
+    return /^(United |Netherlands|Czech Republic|Philippines|Bahamas)/.test(n) ? "the " + n : n;
+  }
+  function list(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + (a.length > 2 ? "," : "") + " and " + a[a.length - 1]; }
   function thinkers(c) {
     var seen = {};
     c.schools.forEach(function (s) { s.members.forEach(function (m) { seen[m] = 1; }); });
@@ -65,6 +89,7 @@
 
   function fillPanel(name) {
     panel.innerHTML = "";
+    if (tint) tint([]);     // (not yet defined on the first call, before the globe is set up)
     panel.classList.toggle("is-open", !!name);
     if (!name) {
       panel.appendChild(el("p", "panel-kicker", "Explore by continent"));
@@ -81,10 +106,15 @@
     panel.appendChild(head);
     var n = c.schools.length, t = thinkers(c);
     panel.appendChild(el("p", "panel-count", n + (n === 1 ? " school, " : " schools, ") + t + (t === 1 ? " thinker" : " thinkers")));
-    var list = el("div", "panel-schools");
-    if (!n) list.appendChild(el("p", "school-empty", "No thinkers added yet."));
-    c.schools.forEach(function (s) { list.appendChild(schoolBox(s, false)); });
-    panel.appendChild(list);
+    var box = el("div", "panel-schools");
+    if (!n) box.appendChild(el("p", "school-empty", "No thinkers added yet."));
+    c.schools.forEach(function (s) {
+      box.appendChild(schoolBox(s, false, function (school, open, one) {
+        if (open) box.querySelectorAll(".school-toggle[aria-expanded='true']").forEach(function (b) { if (!one.contains(b)) b.click(); });
+        if (open) tint(countriesOf(school, name)); else if (!box.querySelector(".school-toggle[aria-expanded='true']")) tint([]);
+      }, name));
+    });
+    panel.appendChild(box);
   }
   fillPanel(null);
 
@@ -104,6 +134,11 @@
   var d3 = window.d3, G = window.GLOBE;
   var selected = null, hovered = null;
   var draw = function () {};
+  var tinted = {};          // "Continent|ISO3" -> { target 0/1, a: the current strength }
+  var tint = function (keys) {
+    Object.keys(tinted).forEach(function (k) { tinted[k].target = 0; });
+    keys.forEach(function (k) { (tinted[k] = tinted[k] || { a: 0 }).target = 1; });
+  };
   var spinTo = function () {};
   if (d3 && d3.geoOrthographic && G && canvas.getContext) {
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -113,6 +148,9 @@
     var shapes = Object.keys(G.continents).map(function (k) { return { name: k, geo: { type: "MultiPolygon", coordinates: G.continents[k] } }; });
     var antarctica = { type: "MultiPolygon", coordinates: G.antarctica };
     var borders = { type: "MultiLineString", coordinates: G.borders };
+    var countryGeo = {};
+    Object.keys(G.countries || {}).forEach(function (k) { countryGeo[k] = { type: "MultiPolygon", coordinates: G.countries[k] }; });
+    var TINT = [122, 28, 18];   // a deeper red than the chosen continent's
     var graticule = d3.geoGraticule10();
     var sphere = { type: "Sphere" };
     var proj = d3.geoOrthographic().clipAngle(90).precision(0.4);
@@ -149,6 +187,12 @@
         ctx.fillStyle = s.name === selected ? "rgba(154,74,38,.42)" : s.name === hovered ? "#D8C397" : LAND;
         ctx.fill(s.p2d);
       });
+      // where the open school's thinkers worked
+      Object.keys(tinted).forEach(function (k) {
+        var t = tinted[k]; if (t.a < 0.01 || !countryGeo[k]) return;
+        ctx.fillStyle = "rgba(" + TINT.join(",") + "," + (0.78 * t.a).toFixed(3) + ")";
+        ctx.fill(new Path2D(pathString(countryGeo[k]) || ""));
+      });
       ctx.beginPath(); path(borders); ctx.setLineDash([2, 2]); ctx.strokeStyle = "rgba(42,30,22,.28)"; ctx.lineWidth = 0.5; ctx.stroke(); ctx.setLineDash([]);
       shapes.forEach(function (s) {
         ctx.strokeStyle = s.name === selected ? DRAPERY : "rgba(42,30,22,.75)";
@@ -172,6 +216,14 @@
     var prevT = now();
     function frame(t) {
       var dt = Math.min(0.05, (t - prevT) / 1000); prevT = t;
+      var fading = false;
+      Object.keys(tinted).forEach(function (k) {
+        var x = tinted[k], d = x.target - x.a;
+        if (Math.abs(d) < 0.005) { x.a = x.target; if (!x.target) delete tinted[k]; return; }
+        x.a = reduce ? x.target : x.a + d * Math.min(1, dt * 5);   // about half a second
+        fading = true;
+      });
+      if (fading && !anim) draw();
       if (anim) {
         var k = Math.min(1, (t - anim.t0) / anim.dur), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
         rot = [anim.from[0] + (anim.to[0] - anim.from[0]) * e, anim.from[1] + (anim.to[1] - anim.from[1]) * e];
@@ -258,6 +310,8 @@
     if (col) {
       var name = col.querySelector(".continent-name").textContent;
       select(name, true);
+      var want = t.querySelector(".school-toggle");
+      panel.querySelectorAll(".school-toggle").forEach(function (b) { if (want && b.textContent === want.textContent && b.getAttribute("aria-expanded") === "false") b.click(); });
       cols.scrollTo({ left: col.offsetLeft - cols.offsetLeft, behavior: "smooth" });
     }
     t.scrollIntoView({ block: "center" });

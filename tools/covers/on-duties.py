@@ -1,7 +1,7 @@
 """Cover for Cicero's On Duties.
 
 Layers: paper; Jacques-Louis David's The Oath of the Horatii (oil on canvas, 1784; Louvre, Paris; public domain,
-David died in 1825; tools/data/david-oath-horatii.png, a small copy, 330 pixels wide): the brothers swear
+David died in 1825; tools/data/david-oath-horatii.png, a full-size copy): the brothers swear
 to fight for Rome; the title.
 """
 import os

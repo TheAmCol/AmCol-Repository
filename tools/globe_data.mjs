@@ -46,13 +46,19 @@ function centre(poly) { const r = poly[0]; let x = 0, y = 0; r.forEach((p) => { 
 const DETAILED = ["Fiji", "Vanuatu", "Solomon Is.", "New Caledonia"];
 const other = [], islands = {};   // islands: kept apart from the union, which they do not touch
 const pieces = {};   // continent -> list of polygons
-const add = (cont, multi) => { if (cont) for (const p of multi) (pieces[cont] = pieces[cont] || []).push(p); };
+const add = (cont, multi) => { if (cont) for (const p of multi) { (pieces[cont] = pieces[cont] || []).push(p); if (cur) (byCountry[cont + "|" + cur] = byCountry[cont + "|" + cur] || []).push(p); } };
+// Each country's share of each continent too ("Europe|RUS"), for the Schools page to tint where a school's thinkers worked.
+const byCountry = {}, names = {};
+let cur = null;   // the country being added
+const islandOnly = {}, all10 = {};
+const codeOf = (g, name) => { const c = byNum[g.id] || byName[name]; return c ? c.cca3 : ({ "Kosovo": "XKX", "N. Cyprus": "CYP", "Somaliland": "SOM" })[name] || null; };
 
 for (const g of world.objects.countries.geometries) {
   const name = g.properties.name;
   if (name === "Antarctica") continue;
   const base = name in FIX ? FIX[name] : regionOf(byNum[g.id] || byName[name]);
   if (!base) console.log("no continent:", name);
+  cur = codeOf(g, name); if (cur && byNum[g.id]) names[cur] = byNum[g.id].name.common;
   const geom = feature(world, g).geometry;
   const polys = geom.type === "Polygon" ? [geom.coordinates] : geom.coordinates;
   for (let poly of polys) {
@@ -137,6 +143,7 @@ function continentOf(name, base, x, y) {
     const geom = feature(small, g).geometry;
     if (!geom) continue;
     const polys = geom.type === "Polygon" ? [geom.coordinates] : geom.coordinates;
+    { const code = codeOf(g, name); if (code && base) all10[code] = { base, polys, name: (byNum[g.id] || {}).name }; }
     for (let poly of polys) {
       if (poly[0].length < 4) continue;
       const ls = poly[0].map((q) => q[0]);
@@ -154,11 +161,25 @@ function continentOf(name, base, x, y) {
         .filter((p, k, a) => k === 0 || p[0] !== a[k - 1][0] || p[1] !== a[k - 1][1])).filter((r) => r.length >= 4);
       if (!q.length) continue;
       if (cont === "other") console.log("  on no continent:", name, x.toFixed(1), y.toFixed(1));
-      if (cont === "other") other.push(q); else (islands[cont] = islands[cont] || []).push(q);
+      if (cont === "other") other.push(q); else {
+        (islands[cont] = islands[cont] || []).push(q);
+        // a country's islands are kept for tinting only where it has no land on the coarse map (Singapore, the Pacific states)
+        const code = codeOf(g, name), key = cont + "|" + code;
+        if (code && (!byCountry[key] || islandOnly[key])) { (byCountry[key] = byCountry[key] || []).push(q); islandOnly[key] = 1; }
+        if (code && !names[code] && byNum[g.id]) names[code] = byNum[g.id].name.common;
+      }
       count[cont] = (count[cont] || 0) + 1;
     }
   }
   console.log("small islands added:", count);
+  // countries with no shape of their own at this scale (Singapore inside Malaysia's coarse outline, Malta, the microstates):
+  // their 1:10m outlines, for tinting only
+  const have = new Set(Object.keys(byCountry).map((k) => k.split("|")[1]));
+  for (const [code, { base, polys, name }] of Object.entries(all10)) {
+    if (have.has(code)) continue;
+    const q = polys.map((poly) => poly.map((r) => r.map((p) => [Math.round(p[0] * 100) / 100, Math.round(p[1] * 100) / 100]))).filter((p) => p[0].length >= 4);
+    if (q.length) { byCountry[base + "|" + code] = q; if (name) names[code] = name.common; }
+  }
 }
 // d3-geo reads a ring's winding to tell inside from outside: a polygon that comes out covering more than
 // half the sphere is wound the wrong way, so turn its rings round.
@@ -178,6 +199,17 @@ for (const [k, list] of Object.entries(islands))
     const q = geoArea({ type: "Polygon", coordinates: poly }) > 2 * Math.PI ? poly.map((r) => r.slice().reverse()) : poly;
     out.continents[k].push(q);
   }
+// countries: each one's pieces on each continent, joined, wound as d3 wants
+out.countries = {};
+for (const [k, list] of Object.entries(byCountry)) {
+  const u = pc.union(...list.map((p) => [p]));
+  out.countries[k] = u.map((poly) => {
+    let q = poly.map(round).filter((r) => r.length >= 4);
+    if (q.length && geoArea({ type: "Polygon", coordinates: q }) > 2 * Math.PI) q = q.map((ring) => ring.slice().reverse());
+    return q;
+  }).filter((q) => q.length);
+}
+out.names = names;
 const ant = world.objects.countries.geometries.filter((g) => g.properties.name === "Antarctica");
 out.antarctica = feature(world, ant[0]).geometry.coordinates.map((poly) => poly.map(round)).concat(other);   // with other land on no continent
 out.borders = mesh(world, world.objects.countries, (a, b) => a !== b).coordinates.map(round);
