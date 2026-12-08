@@ -1009,9 +1009,8 @@ window.ENTRIES = [
     date: "1968",
     year: 1968,
     kind: "Book",
-    note: "His testament on words and the body, art and action, and the ideal of a beautiful death, with the epilogue “F104” and a closing poem. Translated by John Bester.",
-    source: "Internet Archive",
-    url: "https://archive.org/details/sunsteel0000mish_g1s2"
+    note: "His testament on words and the body, art and action, and the ideal of a beautiful death, with the epilogue “F104” and the poem “Icarus.” Translated by John Bester. Full text on this site.",
+    onsite: "sun-and-steel"
   },
   {
     section: "realizing",
