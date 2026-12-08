@@ -938,9 +938,8 @@ window.ENTRIES = [
     date: "2000",
     year: 2000,
     kind: "Book",
-    note: "Economics for the general reader, in plain English and without graphs or equations: prices, markets, money, trade, and the costs of ignoring them.",
-    source: "Open Library",
-    url: "https://openlibrary.org/works/OL1935800W"
+    note: "Economics for the general reader, in plain English and without graphs or equations: prices, markets, money, trade, and the costs of ignoring them. Full text on this site.",
+    onsite: "basic-economics"
   },
   {
     section: "realizing",
