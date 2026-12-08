@@ -639,6 +639,17 @@ window.ENTRIES = [
   },
   {
     section: "realizing",
+    title: "Society: A Community of Souls",
+    author: "Frank Filocomo",
+    date: "November 27, 2022",
+    year: 2022,
+    kind: "Essay",
+    note: "On Russell Kirk's understanding of society as a community of souls, and why it cannot be reconciled with libertarianism.",
+    source: "The University Bookman (Russell Kirk Center)",
+    url: "https://kirkcenter.org/essays/society-a-community-of-souls/"
+  },
+  {
+    section: "realizing",
     title: "In Defense of Elitism",
     author: "Sir Roger Scruton",
     date: "September 2014",

@@ -102,8 +102,8 @@ def build():
         "language": "English",
         "written": "published in Modern Age, Fall 1981",
         "edition": "*Modern Age*, vol. 25, no. 4 (Fall 1981), pp. 345–351",
-        "rights": "© Modern Age. All rights reserved; republished here with permission.",
-        "rightsShort": "© Modern Age, republished with permission",
+        "rights": "© Modern Age. All rights reserved; republished.",
+        "rightsShort": "© Modern Age, republished",
         "headnote": "Kirk’s case against an alliance of conservatives and libertarians, in two parts. Its title borrows T. S. Eliot’s phrase “chirping sect”; the canary in Chesterton’s story “The Yellow Bird” appears in the first part.",
         "source": "https://www.proquest.com/docview/1301773853",
         "sourceName": "Modern Age (via ProQuest)",
@@ -113,7 +113,7 @@ def build():
                   {"heading": "II", "sub": "Why This Breed Must Not Be Indulged", "chapters": [{"label": "", "paras": sec2}]}],
     }
     with open(os.path.join(ROOT, "texts", "chirping-sectaries.js"), "w", encoding="utf-8") as f:
-        f.write("/* Built by tools/sources/kirk/build_libertarians.py from Modern Age (Fall 1981). (c) Modern Age; republished with permission. */\n")
+        f.write("/* Built by tools/sources/kirk/build_libertarians.py from Modern Age (Fall 1981). (c) Modern Age; republished. */\n")
         f.write("window.TEXT = " + json.dumps(t, ensure_ascii=False) + ";\n")
     print(len(sec1), "+", len(sec2), "paragraphs,", sum(len(p.split()) for p in sec1 + sec2), "words")
 
