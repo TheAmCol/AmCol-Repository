@@ -662,15 +662,50 @@ window.ENTRIES = [
   },
   {
     section: "realizing",
-    title: "Leftism: From de Sade and Marx to Hitler and Marcuse",
+    title: "Leftism Revisited: From de Sade and Marx to Hitler and Pol Pot",
     book: true,
     author: "Erik von Kuehnelt-Leddihn",
-    date: "1974",
-    year: 1974,
+    date: "1990",
+    year: 1990,
     kind: "Book",
-    note: "A history of the Left from the French Revolution to the 1970s, by a self-described liberal of the extreme right, edited at Arlington House by Lew Rockwell. Free to read and download (PDF, EPUB) at the Mises Institute.",
+    note: "The enlarged and revised version of his Leftism (1974): a history of the Left from the French Revolution on, by a self-described liberal of the extreme right. At the Internet Archive.",
+    source: "Internet Archive",
+    url: "https://archive.org/details/leftismrevisited00kueh"
+  },
+  {
+    section: "realizing",
+    title: "Liberty or Equality: The Challenge of Our Time",
+    book: true,
+    author: "Erik von Kuehnelt-Leddihn",
+    date: "1952",
+    year: 1952,
+    kind: "Book",
+    note: "His argument that democratic equality, not liberty, leads to the total state, and that the old liberal tradition is on the side of liberty against equality. Free to read and download (PDF, EPUB) at the Mises Institute.",
     source: "Mises Institute",
-    url: "https://mises.org/library/book/leftism-de-sade-and-marx-hitler-and-marcuse"
+    url: "https://mises.org/library/book/liberty-or-equality-challenge-our-time"
+  },
+  {
+    section: "realizing",
+    title: "The Timeless Christian",
+    book: true,
+    author: "Erik von Kuehnelt-Leddihn",
+    date: "1969",
+    year: 1969,
+    kind: "Book",
+    note: "Published by the Franciscan Herald Press, Chicago. At the Open Library.",
+    source: "Open Library",
+    url: "https://openlibrary.org/books/OL5444759M"
+  },
+  {
+    section: "realizing",
+    title: "Remembering Erik von Kuehnelt-Leddihn",
+    author: "F. Cooper Adamo",
+    date: "undated (after 2020)",
+    year: 2021,
+    kind: "Essay",
+    note: "A remembrance of Erik von Kuehnelt-Leddihn, his books and his circle, in the magazine's Remembering the Right series.",
+    source: "Chronicles",
+    url: "https://chroniclesmagazine.org/remembering-the-right/remembering-erik-von-kuehnelt-leddihn/"
   },
   {
     section: "realizing",
