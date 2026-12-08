@@ -12,7 +12,7 @@ Layers, back to front:
      Wang Jian, "A canyon stream, a road in the empty mountains", leaf C of Landscapes in the styles of old
      masters, after Huang Gongwang, 1668 (Metropolitan Museum of Art 1979.439, public domain;
      tools/data/wang-jian-after-huang-gongwang.png). It replaced an earlier Met landscape (met-landscape-49.jpg).
-  3. the title, and a red seal reading 論語 ("Analects")
+  3. the title (the red seal reading 論語 that once sat at the right was not part of the painting, and is gone)
 """
 import json, os
 import numpy as np
@@ -143,18 +143,6 @@ def title(img):
     centre("The Analects", F("CaslonDisplay.ttf", 118), 70, INK)
     centre("Confucius", F("CaslonText.ttf", 40), 222, INK)
     centre("translated by James Legge", F("CaslonText-Italic.ttf", 27), 276, INK + (210,))
-    # seal: 論語 cut in white from red, slightly rough
-    s = 120; seal = Image.new("RGBA", (s, s * 2 - 20), SEAL + (255,))
-    sd = ImageDraw.Draw(seal); f = ImageFont.truetype(CJK, 92, index=1)
-    for k, ch in enumerate("論語"):
-        sd.text((14, 4 + k * 100), ch, font=f, fill=PAPER + (255,))
-    rng = np.random.default_rng(3)
-    a = np.asarray(seal.split()[3]).astype(float)
-    noise = rng.random(a.shape)
-    a[noise < 0.06] *= 0.5
-    seal.putalpha(Image.fromarray(a.astype("uint8")).filter(ImageFilter.GaussianBlur(0.7)))
-    seal = seal.rotate(-2, expand=True, resample=Image.BICUBIC)
-    img.alpha_composite(seal, (W - seal.width - 46, 380))
     small = F("CaslonText-Italic.ttf", 19)
     note = "Wang Jian, after Huang Gongwang, 1668. Metropolitan Museum of Art"
     d.text((W - 70 - d.textlength(note, font=small), H - 52), note, font=small, fill=INK + (190,))
