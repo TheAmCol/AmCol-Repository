@@ -2,7 +2,7 @@
 
 Layers: paper; Jacques-Louis David's The Death of Socrates (oil on canvas, 1787; Metropolitan Museum of
 Art, New York; public domain, David died in 1825; tools/data/david-death-of-socrates.png): Socrates
-reaching for the cup among his grieving friends; Plato's painted portrait, lower right; the title.
+reaching for the cup among his grieving friends; the title.
 """
 import os
 import numpy as np
@@ -27,13 +27,6 @@ def make(k):
     art.putalpha(Image.fromarray((a * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(10)))
     img.alpha_composite(art.convert("RGBA"), (-40, 420))
 
-    # ---- portrait, lower right, fading at the foot ----
-    p = Image.open(os.path.join(k.SITE, "images", "painted", "plato.webp")).convert("RGBA")
-    w = 520; h = round(p.height * w / p.width); p = p.resize((w, h), Image.LANCZOS)
-    a = np.asarray(p.split()[3]).astype(float)
-    a *= np.clip((1.0 - np.arange(h)[:, None] / h) / 0.22, 0, 1)
-    p.putalpha(Image.fromarray(a.astype("uint8")))
-    img.alpha_composite(p, (W - w + 50, H - h - 20))
 
     # ---- title ----
     d = ImageDraw.Draw(img)

@@ -7,8 +7,7 @@ as they stood before the Revolution: trimmed at the Proclamation Line of 1763
 labelled as part of Massachusetts, and Vermont shaded as land claimed by both
 New York and New Hampshire; approximate),
 with each colony named (state lines from us-atlas, tools/data/thirteen-states.json; only
-the thirteen are drawn); the author's painted
-portrait over the Atlantic; the title.
+the thirteen are drawn), centred on the cover; the title.
 """
 import json, os
 import numpy as np
@@ -76,10 +75,13 @@ def make_federalist(k, number, author="James Madison", portrait="madison", year=
     BOX = (14, 405, 1000, 1445)
     kx = np.cos(np.radians(39))
     s = min((BOX[2] - BOX[0]) / ((LON[1] - LON[0]) * kx), (BOX[3] - BOX[1]) / (LAT[1] - LAT[0]))
-    def P(lon, lat): return (BOX[0] + (lon - LON[0]) * kx * s, BOX[3] - (lat - LAT[0]) * s)
+    def P0(lon, lat): return (BOX[0] + (lon - LON[0]) * kx * s, BOX[3] - (lat - LAT[0]) * s)
+    states = data("thirteen-colonies-1763.json")
+    xs = [P0(x, y)[0] for name in THIRTEEN + ["Vermont"] for r in states[name] for x, y in r]
+    dx = W / 2 - (min(xs) + max(xs)) / 2                       # the thirteen centred across the cover
+    def P(lon, lat): x, y = P0(lon, lat); return (x + dx, y)
 
     m = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(m)
-    states = data("thirteen-colonies-1763.json")
     vt = Image.new("RGBA", (W, H), (0, 0, 0, 0)); vd = ImageDraw.Draw(vt)   # Vermont: claimed by N.Y. and N.H.
     for r in states["Vermont"]:
         vd.polygon([P(x, y) for x, y in r], fill=(150, 138, 120, 120))
@@ -109,13 +111,6 @@ def make_federalist(k, number, author="James Madison", portrait="madison", year=
     m.putalpha(Image.fromarray(a.astype("uint8")))
     img.alpha_composite(m)
 
-    # portrait over the Atlantic, fading into the sea
-    p = Image.open(os.path.join(k.SITE, "images", "painted", portrait + ".webp")).convert("RGBA")
-    w = 600; h = round(p.height * w / p.width); p = p.resize((w, h), Image.LANCZOS)
-    a = np.asarray(p.split()[3]).astype(float)
-    a *= np.clip((1.0 - np.arange(h)[:, None] / h) / 0.22, 0, 1)
-    p.putalpha(Image.fromarray(a.astype("uint8")))
-    img.alpha_composite(p, (W - w + 60, H - h - 20))
 
     d = ImageDraw.Draw(img)
     def centre(text, font, y, fill):

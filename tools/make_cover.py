@@ -12,8 +12,7 @@ Layers, back to front:
   3. an ink map of the Zhou states around 500 BC, in Confucius's lifetime.
      Coastline from Natural Earth (tools/data/china-coast.json); rivers and
      capitals are hand-placed and approximate.
-  4. the painted portrait of Confucius (images/painted/confucius.webp)
-  5. the title, and a red seal reading 論語 ("Analects")
+  4. the title, and a red seal reading 論語 ("Analects")
 """
 import json, os
 import numpy as np
@@ -58,7 +57,7 @@ def painting(img):
     img.alpha_composite(p, (W - S + 10, top))
 
 # ---- map ----
-BOX = (300, 700, 985, 1420)            # where the map sits on the cover
+BOX = (218, 700, 903, 1420)            # where the map sits; the rivers run west of it, so it sits right of centre to centre the drawing
 LON, LAT = (106.5, 123.6), (29.2, 41.2)
 def proj(lon, lat):
     x0, y0, x1, y1 = BOX
@@ -132,7 +131,7 @@ def draw_map(img):
     layer = layer.filter(ImageFilter.GaussianBlur(0.6))
     a = np.asarray(layer.split()[3]).astype(float)
     yy, xx = np.mgrid[0:H, 0:W]
-    m = np.clip((yy - 660) / 120, 0, 1) * np.clip((1470 - yy) / 90, 0, 1) * np.clip((xx - 280) / 120, 0, 1) * np.clip((995 - xx) / 30, 0, 1)
+    m = np.clip((yy - 660) / 120, 0, 1) * np.clip((1470 - yy) / 90, 0, 1) * np.clip((xx - 60) / 90, 0, 1) * np.clip((960 - xx) / 60, 0, 1)
     layer.putalpha(Image.fromarray((a * m).astype("uint8")))
     img.alpha_composite(layer)
 
@@ -180,7 +179,6 @@ def analects():
     img = paper()
     painting(img)
     draw_map(img)
-    portrait(img)
     title(img)
     save(img, "analects")
 

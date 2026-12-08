@@ -3,7 +3,7 @@
 Layers: paper; Anselm Feuerbach's Das Gastmahl des Platon (oil on canvas, 1869; Staatliche Kunsthalle
 Karlsruhe; public domain, Feuerbach died in 1880; tools/data/feuerbach-symposium.png, a small copy,
 500 pixels wide, enlarged here and softened into the paper): Alcibiades and the revellers bursting in
-on Agathon's guests; Plato's painted portrait, lower right; the title.
+on Agathon's guests; the title.
 """
 import os
 import numpy as np
@@ -26,15 +26,8 @@ def make(k):
     a = (np.clip((yy - 0.0) / 0.18, 0, 1) ** 1.3 * np.clip((1.0 - yy) / 0.22, 0, 1)
          * np.clip((xx - 0.0) / 0.05, 0, 1) * np.clip((1.0 - xx) / 0.12, 0, 1))
     art.putalpha(Image.fromarray((a * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(10)))
-    img.alpha_composite(art.convert("RGBA"), (-190, 420))   # Agathon, in white, kept clear of the portrait
+    img.alpha_composite(art.convert("RGBA"), (-60, 420))
 
-    # ---- portrait, lower right, fading at the foot ----
-    p = Image.open(os.path.join(k.SITE, "images", "painted", "plato.webp")).convert("RGBA")
-    w = 520; h = round(p.height * w / p.width); p = p.resize((w, h), Image.LANCZOS)
-    a = np.asarray(p.split()[3]).astype(float)
-    a *= np.clip((1.0 - np.arange(h)[:, None] / h) / 0.22, 0, 1)
-    p.putalpha(Image.fromarray(a.astype("uint8")))
-    img.alpha_composite(p, (W - w + 50, H - h - 20))
 
     # ---- title ----
     d = ImageDraw.Draw(img)

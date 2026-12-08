@@ -1,10 +1,10 @@
 """Cover for Burke's Reflections on the Revolution in France.
 
 Layers: paper; Jean-Pierre Houël's watercolour Prise de la Bastille (1789,
-Bibliothèque nationale de France; public domain; tools/data/houel-bastille-1789.jpg);
-a map of the letter's road from London to Paris (coastline from Natural Earth,
-tools/data/channel-coast.json and channel-land.json; towns placed by hand);
-Burke's painted portrait; the title.
+Bibliothèque nationale de France; public domain; tools/data/houel-bastille-1789.jpg),
+filling the lower cover; the title. (An earlier version also had a map of the
+letter's road from London to Paris, from tools/data/channel-coast.json and
+channel-land.json, and Burke's portrait.)
 """
 import json, os
 import numpy as np
@@ -22,62 +22,18 @@ def make(k):
     W, H, INK, SEAL, PAPER, F = k.W, k.H, k.INK, k.SEAL, k.PAPER, k.F
     img = k.paper()
 
-    # ---- the painting: Houël, Prise de la Bastille (1789), hazed into the paper ----
+    # ---- the painting: Houël, Prise de la Bastille (1789), filling the lower cover, hazed into the paper ----
     art = Image.open(os.path.join(k.HERE, "data", "houel-bastille-1789.jpg")).convert("RGB")
-    aw = W; ah = round(art.height * aw / art.width)
+    ah = 1080; aw = round(art.width * ah / art.height)          # taller than the cover is wide: trim the sides evenly
     art = art.resize((aw, ah), Image.LANCZOS)
+    cut = (aw - W) // 2; art = art.crop((cut, 0, cut + W, ah)); aw = W
     art = Image.blend(art, Image.new("RGB", (aw, ah), PAPER), 0.12)
-    top = 370
+    top = 380
     yy = np.arange(ah)[:, None] / ah; xx = np.arange(aw)[None, :] / aw
-    a = np.clip((yy - 0.02) / 0.2, 0, 1) ** 1.4 * np.clip((0.80 - yy) / 0.30, 0, 1) * np.clip(xx / 0.06, 0, 1) * np.clip((1 - xx) / 0.06, 0, 1)
+    a = (np.clip((yy - 0.01) / 0.18, 0, 1) ** 1.4 * np.clip((1.0 - yy) / 0.22, 0, 1)
+         * np.clip(xx / 0.05, 0, 1) * np.clip((1 - xx) / 0.05, 0, 1))
     art.putalpha(Image.fromarray((a * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(10)))
     img.alpha_composite(art.convert("RGBA"), (0, top))
-
-    # ---- map: London to Paris ----
-    BOX = (400, 880, 990, 1440)
-    LON, LAT = (-1.0, 3.9), (48.5, 51.95)
-    kx = np.cos(np.radians(50.3))
-    s = min((BOX[2] - BOX[0]) / ((LON[1] - LON[0]) * kx), (BOX[3] - BOX[1]) / (LAT[1] - LAT[0]))
-    def P(lon, lat): return (BOX[0] + (lon - LON[0]) * kx * s, BOX[3] - (lat - LAT[0]) * s)
-    m = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(m)
-    for ring in json.load(open(os.path.join(k.HERE, "data", "channel-land.json"))):   # land, lightly shaded
-        d.polygon([P(x, y) for x, y in ring], fill=(190, 160, 115, 105))
-    for line in json.load(open(os.path.join(k.HERE, "data", "channel-coast.json"))):
-        seg = [P(x, y) for x, y in line if LON[0] - .5 < x < LON[1] + .5 and LAT[0] - .5 < y < LAT[1] + .5]
-        if len(seg) > 1: d.line(seg, fill=INK + (165,), width=2, joint="curve")
-    thames = [(-0.95, 51.47), (-0.6, 51.48), (-0.3, 51.47), (-0.1276, 51.507), (0.1, 51.49), (0.35, 51.46), (0.6, 51.5), (0.85, 51.5)]
-    seine = [(2.25, 48.84), (2.35, 48.857), (2.1, 48.95), (1.9, 49.0), (1.6, 49.08), (1.3, 49.2), (1.08, 49.4), (0.75, 49.45), (0.4, 49.45), (0.15, 49.46)]
-    for r in (thames, seine): d.line(k.smooth([P(*q) for q in r]), fill=(92, 110, 120, 170), width=2, joint="curve")
-    route = [(-0.1276, 51.5072), (0.52, 51.39), (1.08, 51.28), (1.31, 51.13), (1.858, 50.95), (1.9, 50.4), (2.30, 49.89), (2.45, 49.3), (2.3522, 48.8566)]
-    pts = k.smooth([P(*q) for q in route], 14)
-    for i in range(0, len(pts) - 1, 2):   # dashed
-        d.line([pts[i], pts[i + 1]], fill=SEAL + (210,), width=3)
-    lab = F("CaslonText-Italic.ttf", 22); big = F("CaslonText.ttf", 26)
-    towns = [("London", (-0.1276, 51.5072), (12, -30), True), ("Dover", (1.31, 51.13), (12, -10), False), ("Calais", (1.858, 50.95), (12, -6), False),
-             ("Paris", (2.3522, 48.8566), (14, -14), True), ("Versailles", (2.13, 48.80), (-104, 4), False)]
-    for name, ll, (dx, dy), main in towns:
-        x, y = P(*ll); r = 6 if main else 4
-        col = SEAL + (240,) if main else INK + (215,)
-        d.ellipse((x - r, y - r, x + r, y + r), fill=col)
-        d.text((x + dx, y + dy), name, font=big if main else lab, fill=col)
-    sea = F("CaslonText-Italic.ttf", 24)
-    x, y = P(-0.2, 50.55); d.text((x, y), "The  Channel", font=sea, fill=(92, 110, 120, 200))
-    for word, ll in (("ENGLAND", (-0.75, 51.2)), ("FRANCE", (0.9, 49.7))):
-        x, y = P(*ll); d.text((x, y), "  ".join(word), font=F("CaslonText.ttf", 18), fill=INK + (150,))
-    m = m.filter(ImageFilter.GaussianBlur(0.5))
-    a = np.asarray(m.split()[3]).astype(float)
-    yy, xx = np.mgrid[0:H, 0:W]
-    a *= np.clip((yy - 845) / 85, 0, 1) * np.clip((1480 - yy) / 60, 0, 1) * np.clip((xx - 380) / 60, 0, 1)
-    m.putalpha(Image.fromarray(a.astype("uint8")))
-    img.alpha_composite(m)
-
-    # ---- portrait ----
-    p = Image.open(os.path.join(k.SITE, "images", "painted", "burke.webp")).convert("RGBA")
-    w = 660; h = round(p.height * w / p.width); p = p.resize((w, h), Image.LANCZOS)
-    a = np.asarray(p.split()[3]).astype(float)
-    a *= np.clip((1.0 - np.arange(h)[:, None] / h) / 0.22, 0, 1)
-    p.putalpha(Image.fromarray(a.astype("uint8")))
-    img.alpha_composite(p, (-70, H - h - 20))
 
     # ---- title ----
     d = ImageDraw.Draw(img)

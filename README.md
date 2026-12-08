@@ -69,7 +69,8 @@ Long works without chapters (letters, essays), such as Burke's *Reflections*, us
 
 The settings file (`tools/sources/reflections.json`) holds the title, header details and a title for each section. Source files are kept in `tools/sources/`.
 
-- **Cover:** `python3 tools/make_cover.py analects` (or `reflections`). The Analects recipe is in `make_cover.py`; others are in `tools/covers/<name>.py`. The Analects cover draws `images/covers/analects.webp` from the portrait, a public-domain painting (`tools/data/met-landscape-49.jpg`, Metropolitan Museum of Art, via the Chinese Landscape Painting Dataset), and a map of the Zhou states (coastline from Natural Earth in `tools/data/china-coast.json`; rivers and capitals hand-placed and approximate). Fonts for it are in `tools/fonts/`.
+- **Cover:** `python3 tools/make_cover.py analects` (or `reflections`). The Analects recipe is in `make_cover.py`; others are in `tools/covers/<name>.py`. The Analects cover draws `images/covers/analects.webp` from a public-domain painting (`tools/data/met-landscape-49.jpg`, Metropolitan Museum of Art, via the Chinese Landscape Painting Dataset), and a map of the Zhou states (coastline from Natural Earth in `tools/data/china-coast.json`; rivers and capitals hand-placed and approximate). Fonts for it are in `tools/fonts/`.
+- **No portraits on covers:** the covers carry a painting (or, for the Analects and the Federalist essays, a map, centred) and the title, but no contributor portraits.
 - **Downloads:** `python3 tools/build_downloads.py analects` (or `reflections`) writes `downloads/<id>.pdf`, `.epub` and `.txt` from the same text, with notes linked in the PDF and EPUB. It needs pandoc for the EPUB. Run it again whenever the text or cover changes.
 
 ## Reading aloud
@@ -130,12 +131,12 @@ Plato's Gorgias comes from Project Gutenberg EBook #1672 (`tools/sources/gorgias
     python3 -I tools/sources/gorgias/build_gorgias.py tools/sources/gorgias/pg1672.txt texts/gorgias.js
     python3 -I tools/make_cover.py gorgias && python3 -I tools/build_downloads.py gorgias
 
-Plato's Symposium comes from Project Gutenberg EBook #1600 (`tools/sources/symposium/pg1600.txt`, from the GITenberg copy). `build_symposium.py` divides it at the speeches in praise of Love (titles the site's own), joins one paragraph the source breaks mid-sentence, makes Jowett's bracketed notes into numbered notes and corrects two misspelt names in them. The cover uses Anselm Feuerbach's *Das Gastmahl des Platon* (1869, Staatliche Kunsthalle Karlsruhe; `tools/data/feuerbach-symposium.png`, a small copy, 500 pixels wide) with Plato's portrait.
+Plato's Symposium comes from Project Gutenberg EBook #1600 (`tools/sources/symposium/pg1600.txt`, from the GITenberg copy). `build_symposium.py` divides it at the speeches in praise of Love (titles the site's own), joins one paragraph the source breaks mid-sentence, makes Jowett's bracketed notes into numbered notes and corrects two misspelt names in them. The cover uses Anselm Feuerbach's *Das Gastmahl des Platon* (1869, Staatliche Kunsthalle Karlsruhe; `tools/data/feuerbach-symposium.png`, a small copy, 500 pixels wide).
 
     python3 -I tools/sources/symposium/build_symposium.py tools/sources/symposium/pg1600.txt texts/symposium.js
     python3 -I tools/make_cover.py symposium && python3 -I tools/build_downloads.py symposium
 
-Plato's Phaedo comes from Project Gutenberg EBook #1658 (`tools/sources/phaedo/pg1658.txt`, from the GITenberg copy). `build_phaedo.py` works like `build_symposium.py`, dividing the dialogue at its main turns (titles the site's own); Jowett's note quoting Milton's *Comus* runs over blank lines in the source, so it is lifted out whole and kept as verse. The cover uses Jacques-Louis David's *The Death of Socrates* (1787, Metropolitan Museum of Art; `tools/data/david-death-of-socrates.png`) with Plato's portrait.
+Plato's Phaedo comes from Project Gutenberg EBook #1658 (`tools/sources/phaedo/pg1658.txt`, from the GITenberg copy). `build_phaedo.py` works like `build_symposium.py`, dividing the dialogue at its main turns (titles the site's own); Jowett's note quoting Milton's *Comus* runs over blank lines in the source, so it is lifted out whole and kept as verse. The cover uses Jacques-Louis David's *The Death of Socrates* (1787, Metropolitan Museum of Art; `tools/data/david-death-of-socrates.png`).
 
     python3 -I tools/sources/phaedo/build_phaedo.py tools/sources/phaedo/pg1658.txt texts/phaedo.js
     python3 -I tools/make_cover.py phaedo && python3 -I tools/build_downloads.py phaedo

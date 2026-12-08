@@ -4,8 +4,7 @@ Layers: paper; "Colonial cloth makers", a 19th-century drawing of carding,
 spinning and weaving in an 18th-century American household (public domain;
 tools/data/colonial-cloth-makers.png). The copy we have is hand-coloured, and
 the colouring may be later than the drawing, so only its line work is used,
-toned to sepia and hazed into the paper. Then Hamilton's painted portrait, and
-the title.
+toned to sepia and hazed into the paper. Then the title.
 """
 import os
 import numpy as np
@@ -32,13 +31,6 @@ def make(k):
     art.putalpha(Image.fromarray((a * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(8)))
     img.alpha_composite(art, (-150, top))
 
-    # ---- portrait, lower right, fading at the foot ----
-    p = Image.open(os.path.join(k.SITE, "images", "painted", "hamilton.webp")).convert("RGBA")
-    w = 600; h = round(p.height * w / p.width); p = p.resize((w, h), Image.LANCZOS)
-    a = np.asarray(p.split()[3]).astype(float)
-    a *= np.clip((1.0 - np.arange(h)[:, None] / h) / 0.22, 0, 1)
-    p.putalpha(Image.fromarray(a.astype("uint8")))
-    img.alpha_composite(p, (W - w + 60, H - h - 20))
 
     # ---- title ----
     d = ImageDraw.Draw(img)

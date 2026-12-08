@@ -3,7 +3,7 @@
 Layers: paper; Francisco de Goya's Escena de Inquisición (oil on panel, about 1808-1812 by its owner's
 dating; Real Academia de Bellas Artes de San Fernando, Madrid; public domain, Goya died in 1828;
 tools/data/goya-inquisition-scene.png), cropped to the tribunal and its accused and hazed into the
-paper; Maistre's painted portrait, lower right; the title.
+paper; the title.
 """
 import os
 import numpy as np
@@ -28,13 +28,6 @@ def make(k):
     art.putalpha(Image.fromarray((a * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(10)))
     img.alpha_composite(art.convert("RGBA"), (-150, 440))
 
-    # ---- portrait, lower right, fading at the foot ----
-    p = Image.open(os.path.join(k.SITE, "images", "painted", "maistre.webp")).convert("RGBA")
-    w = 520; h = round(p.height * w / p.width); p = p.resize((w, h), Image.LANCZOS)
-    a = np.asarray(p.split()[3]).astype(float)
-    a *= np.clip((1.0 - np.arange(h)[:, None] / h) / 0.22, 0, 1)
-    p.putalpha(Image.fromarray(a.astype("uint8")))
-    img.alpha_composite(p, (W - w + 50, H - h - 20))
 
     # ---- title ----
     d = ImageDraw.Draw(img)
