@@ -47,6 +47,17 @@ window.ENTRIES = [
   },
   {
     section: "realizing",
+    title: "Symposium",
+    book: true,
+    author: "Plato",
+    date: "c. 385–370 BC (translated by Benjamin Jowett, 1871)",
+    year: -378,
+    kind: "Book",
+    note: "Speeches in praise of Love at the poet Agathon's banquet, up to Socrates' account of Diotima's teaching and the drunken Alcibiades' praise of Socrates. Full text of Jowett's translation on this site.",
+    onsite: "symposium"
+  },
+  {
+    section: "realizing",
     title: "The Republic",
     book: true,
     author: "Plato",

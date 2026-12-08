@@ -130,6 +130,11 @@ Plato's Gorgias comes from Project Gutenberg EBook #1672 (`tools/sources/gorgias
     python3 -I tools/sources/gorgias/build_gorgias.py tools/sources/gorgias/pg1672.txt texts/gorgias.js
     python3 -I tools/make_cover.py gorgias && python3 -I tools/build_downloads.py gorgias
 
+Plato's Symposium comes from Project Gutenberg EBook #1600 (`tools/sources/symposium/pg1600.txt`, from the GITenberg copy). `build_symposium.py` divides it at the speeches in praise of Love (titles the site's own), joins one paragraph the source breaks mid-sentence, makes Jowett's bracketed notes into numbered notes and corrects two misspelt names in them. The cover uses Anselm Feuerbach's *Das Gastmahl des Platon* (1869, Staatliche Kunsthalle Karlsruhe; `tools/data/feuerbach-symposium.png`, a small copy, 500 pixels wide) with Plato's portrait.
+
+    python3 -I tools/sources/symposium/build_symposium.py tools/sources/symposium/pg1600.txt texts/symposium.js
+    python3 -I tools/make_cover.py symposium && python3 -I tools/build_downloads.py symposium
+
 Texts transcribed by the Text Creation Partnership (Evans, EEBO and ECCO; Phase I texts are CC0) can be read from their TEI XML with `tools/import_tcp.py`, which works the same way, with fills for illegible spots (`gaps`).
 
 The Federalist No. 37 cover map shows the colonies as they stood in 1775: each trimmed at the Proclamation Line of 1763, Maine labelled as part of Massachusetts, and Vermont shaded as land claimed by New York and New Hampshire. To rebuild its data:
