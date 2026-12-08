@@ -9,3 +9,5 @@ tools/sources/kuehnelt/*.pdf
 tools/sources/kuehnelt/*.bbox.html
 tools/sources/francis/*.pdf
 tools/sources/francis/*.xml
+tools/sources/sowell/*.pdf
+tools/sources/sowell/*.xml

@@ -906,6 +906,65 @@ window.ENTRIES = [
     kind: "Essay",
     source: "Compact",
     url: "https://www.compactmag.com/article/why-conservatism-failed/"
+  },
+  {
+    section: "realizing",
+    title: "Knowledge and Decisions",
+    book: true,
+    author: "Thomas Sowell",
+    date: "1980",
+    year: 1980,
+    kind: "Book",
+    note: "How knowledge scattered among millions of people is brought to bear on decisions through prices, traditions, and institutions, and what is lost when the decisions are moved to those who lack it.",
+    source: "Internet Archive",
+    url: "https://archive.org/details/knowledgedecisio00sowe_0"
+  },
+  {
+    section: "realizing",
+    title: "A Conflict of Visions: Ideological Origins of Political Struggles",
+    book: true,
+    author: "Thomas Sowell",
+    date: "1987 (revised 2007)",
+    year: 1987,
+    kind: "Book",
+    note: "The constrained and the unconstrained visions of human nature, and how they divide thinkers from Burke and Smith to Godwin and Rousseau on equality, power, and justice. Full text on this site.",
+    onsite: "conflict-of-visions"
+  },
+  {
+    section: "realizing",
+    title: "Basic Economics: A Common Sense Guide to the Economy",
+    book: true,
+    author: "Thomas Sowell",
+    date: "2000",
+    year: 2000,
+    kind: "Book",
+    note: "Economics for the general reader, in plain English and without graphs or equations: prices, markets, money, trade, and the costs of ignoring them.",
+    source: "Open Library",
+    url: "https://openlibrary.org/works/OL1935800W"
+  },
+  {
+    section: "realizing",
+    title: "Black Rednecks and White Liberals",
+    book: true,
+    author: "Thomas Sowell",
+    date: "2005",
+    year: 2005,
+    kind: "Book",
+    note: "Essays tracing ghetto culture to the cracker culture of the British borderlands and the American South, alongside essays on middleman minorities, slavery, and German and Jewish history.",
+    source: "Internet Archive",
+    url: "https://archive.org/details/blackredneckswhi0000sowe"
+  },
+  {
+    section: "realizing",
+    title: "Economic Facts and Fallacies",
+    book: true,
+    author: "Thomas Sowell",
+    date: "2008",
+    year: 2008,
+    kind: "Book",
+    note: "Common beliefs about cities, income, gender, academia, race, and the Third World, tested against the evidence.",
+    source: "Internet Archive",
+    url: "https://archive.org/details/economicfactsfal0000sowe"
   }
 ];
 
