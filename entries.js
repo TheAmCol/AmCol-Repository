@@ -721,10 +721,10 @@ window.ENTRIES = [
     author: "Sir Roger Scruton",
     date: "September 2014",
     year: 2014,
-    kind: "Essay",
-    note: "Do you want to live in a world where everyone gets an “A”?",
-    source: "Comment",
-    url: "https://comment.org/in-defense-of-elitism/"
+    kind: "Speech",
+    note: "Do you want to live in a world where everyone gets an “A”? His address at the University of Baltimore on envy, orthodoxy and scapegoating, and the case for standards and inherited culture against the tyranny of the majority. Full text on this site, with the recording.",
+    onsite: "in-defense-of-elitism",
+    watch: true
   },
   {
     section: "realizing",
