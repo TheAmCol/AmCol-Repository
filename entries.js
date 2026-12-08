@@ -964,6 +964,113 @@ window.ENTRIES = [
     note: "Common beliefs about cities, income, gender, academia, race, and the Third World, tested against the evidence.",
     source: "Internet Archive",
     url: "https://archive.org/details/economicfactsfal0000sowe"
+  },
+  {
+    section: "realizing",
+    title: "Confessions of a Mask",
+    book: true,
+    author: "Yukio Mishima",
+    date: "1949",
+    year: 1949,
+    kind: "Book",
+    note: "His second novel, which made his name: a young man in wartime Japan learns to live behind a mask of propriety. Translated by Meredith Weatherby.",
+    source: "Internet Archive",
+    url: "https://archive.org/details/confessionsofmas00mish"
+  },
+  {
+    section: "realizing",
+    title: "The Temple of the Golden Pavilion",
+    book: true,
+    author: "Yukio Mishima",
+    date: "1956",
+    year: 1956,
+    kind: "Book",
+    note: "A stammering acolyte, obsessed with the beauty of Kyoto’s Golden Pavilion, comes to believe he must burn it; drawn from the arson of 1950. Translated by Ivan Morris.",
+    source: "Internet Archive",
+    url: "https://archive.org/details/templeofgoldenp00mish"
+  },
+  {
+    section: "realizing",
+    title: "The Sailor Who Fell from Grace with the Sea",
+    book: true,
+    author: "Yukio Mishima",
+    date: "1963",
+    year: 1963,
+    kind: "Book",
+    note: "A band of boys who scorn the adult world turn on the sailor who gives up the sea to marry one boy’s mother. Translated by John Nathan.",
+    source: "Internet Archive",
+    url: "https://archive.org/details/sailorwhofellfro0000mish"
+  },
+  {
+    section: "realizing",
+    title: "Sun and Steel",
+    book: true,
+    author: "Yukio Mishima",
+    date: "1968",
+    year: 1968,
+    kind: "Book",
+    note: "His testament on words and the body, art and action, and the ideal of a beautiful death, with the epilogue “F104” and a closing poem. Translated by John Bester.",
+    source: "Internet Archive",
+    url: "https://archive.org/details/sunsteel0000mish_g1s2"
+  },
+  {
+    section: "realizing",
+    title: "Spring Snow",
+    book: true,
+    author: "Yukio Mishima",
+    date: "1969",
+    year: 1969,
+    kind: "Book",
+    note: "The first novel of The Sea of Fertility: a doomed love among the aristocracy of Tokyo in 1912, watched by the hero’s friend Honda. Translated by Michael Gallagher.",
+    source: "Internet Archive",
+    url: "https://archive.org/details/springsnowtransl00mish"
+  },
+  {
+    section: "realizing",
+    title: "Runaway Horses",
+    book: true,
+    author: "Yukio Mishima",
+    date: "1969",
+    year: 1969,
+    kind: "Book",
+    note: "The second novel of The Sea of Fertility: in the 1930s a young rightist, perhaps his friend reborn, plots a rising against the corrupt. Translated by Michael Gallagher.",
+    source: "Internet Archive",
+    url: "https://archive.org/details/runawayhorses00mish_0"
+  },
+  {
+    section: "realizing",
+    title: "The Temple of Dawn",
+    book: true,
+    author: "Yukio Mishima",
+    date: "1970",
+    year: 1970,
+    kind: "Book",
+    note: "The third novel of The Sea of Fertility: Honda, now a wealthy lawyer, follows the reincarnation through Thailand and India and into postwar Japan. Translated by E. Dale Saunders and Cecilia Segawa Seigle.",
+    source: "Internet Archive",
+    url: "https://archive.org/details/templeofdawn0000mish_z0h8"
+  },
+  {
+    section: "realizing",
+    title: "The Decay of the Angel",
+    book: true,
+    author: "Yukio Mishima",
+    date: "1971",
+    year: 1971,
+    kind: "Book",
+    note: "The last novel of The Sea of Fertility, finished on the day of his death: the aged Honda adopts an orphan he believes to be the soul’s latest incarnation. Translated by Edward G. Seidensticker.",
+    source: "Internet Archive",
+    url: "https://archive.org/details/decayofangel00yuki"
+  },
+  {
+    section: "realizing",
+    title: "Mishima: The Last Debate",
+    author: "Keisuke Toyoshima",
+    date: "2020",
+    year: 2020,
+    kind: "Video",
+    note: "Keisuke Toyoshima’s documentary on Mishima’s debate with a thousand radical students at the University of Tokyo in May 1969, from newly restored footage.",
+    source: "Apple TV",
+    url: "https://tv.apple.com/us/movie/mishima-the-last-debate/umc.cmc.380hpj3jchci2uj13nlrcx8lq"
   }
 ];
 
