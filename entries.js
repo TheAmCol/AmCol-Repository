@@ -550,9 +550,8 @@ window.ENTRIES = [
     date: "April 20, 1968",
     year: 1968,
     kind: "Speech",
-    note: "Delivered to a Conservative Association meeting in Birmingham, on Commonwealth immigration and the Race Relations Bill then before Parliament. The text is still in copyright (Powell died in 1998), so it is linked here rather than reprinted.",
-    source: "The Telegraph",
-    url: "https://www.telegraph.co.uk/comment/3643823/Enoch-Powells-Rivers-of-Blood-speech.html"
+    note: "Delivered to a Conservative meeting in Birmingham, on Commonwealth immigration and the Race Relations Bill then before Parliament. Full text on this site.",
+    onsite: "rivers-of-blood"
   },
   {
     section: "realizing",
