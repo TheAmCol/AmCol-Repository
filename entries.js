@@ -545,6 +545,17 @@ window.ENTRIES = [
   },
   {
     section: "realizing",
+    title: "\u201cRivers of Blood\u201d speech",
+    author: "Enoch Powell",
+    date: "April 20, 1968",
+    year: 1968,
+    kind: "Speech",
+    note: "Delivered to a Conservative Association meeting in Birmingham, on Commonwealth immigration and the Race Relations Bill then before Parliament. The text is still in copyright (Powell died in 1998), so it is linked here rather than reprinted.",
+    source: "The Telegraph",
+    url: "https://www.telegraph.co.uk/comment/3643823/Enoch-Powells-Rivers-of-Blood-speech.html"
+  },
+  {
+    section: "realizing",
     title: "Richard M. Weaver: An Appreciation",
     author: "Frank S. Meyer",
     date: "Summer–Fall 1970 (republished September 18, 2026)",
