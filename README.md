@@ -135,6 +135,11 @@ Plato's Symposium comes from Project Gutenberg EBook #1600 (`tools/sources/sympo
     python3 -I tools/sources/symposium/build_symposium.py tools/sources/symposium/pg1600.txt texts/symposium.js
     python3 -I tools/make_cover.py symposium && python3 -I tools/build_downloads.py symposium
 
+Plato's Phaedo comes from Project Gutenberg EBook #1658 (`tools/sources/phaedo/pg1658.txt`, from the GITenberg copy). `build_phaedo.py` works like `build_symposium.py`, dividing the dialogue at its main turns (titles the site's own); Jowett's note quoting Milton's *Comus* runs over blank lines in the source, so it is lifted out whole and kept as verse. The cover uses Jacques-Louis David's *The Death of Socrates* (1787, Metropolitan Museum of Art; `tools/data/david-death-of-socrates.png`) with Plato's portrait.
+
+    python3 -I tools/sources/phaedo/build_phaedo.py tools/sources/phaedo/pg1658.txt texts/phaedo.js
+    python3 -I tools/make_cover.py phaedo && python3 -I tools/build_downloads.py phaedo
+
 Texts transcribed by the Text Creation Partnership (Evans, EEBO and ECCO; Phase I texts are CC0) can be read from their TEI XML with `tools/import_tcp.py`, which works the same way, with fills for illegible spots (`gaps`).
 
 The Federalist No. 37 cover map shows the colonies as they stood in 1775: each trimmed at the Proclamation Line of 1763, Maine labelled as part of Massachusetts, and Vermont shaded as land claimed by New York and New Hampshire. To rebuild its data:

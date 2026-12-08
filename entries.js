@@ -58,6 +58,17 @@ window.ENTRIES = [
   },
   {
     section: "realizing",
+    title: "Phaedo",
+    book: true,
+    author: "Plato",
+    date: "c. 380–360 BC (translated by Benjamin Jowett, 1871)",
+    year: -377,
+    kind: "Book",
+    note: "Phaedo tells how Socrates spent his last day in prison arguing for the immortality of the soul, and how he died. Full text of Jowett's translation on this site.",
+    onsite: "phaedo"
+  },
+  {
+    section: "realizing",
     title: "The Republic",
     book: true,
     author: "Plato",
