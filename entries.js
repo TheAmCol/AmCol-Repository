@@ -36,6 +36,17 @@ window.ENTRIES = [
   },
   {
     section: "realizing",
+    title: "Gorgias",
+    book: true,
+    author: "Plato",
+    date: "c. 380 BC (translated by Benjamin Jowett, 1871)",
+    year: -380,
+    kind: "Book",
+    note: "Socrates questions the orator Gorgias, his pupil Polus and the politician Callicles on rhetoric, power and whether it is better to suffer wrong than to do it. Full text of Jowett's translation on this site.",
+    onsite: "gorgias"
+  },
+  {
+    section: "realizing",
     title: "The Republic",
     book: true,
     author: "Plato",

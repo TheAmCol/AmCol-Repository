@@ -125,6 +125,11 @@ Plato's Laws is built the same way from Project Gutenberg EBook #1750 (`tools/so
     python3 -I tools/sources/laws/build_laws.py tools/sources/laws/pg1750.txt texts/laws.js
     python3 -I tools/make_cover.py laws && python3 -I tools/build_downloads.py laws
 
+Plato's Gorgias comes from Project Gutenberg EBook #1672 (`tools/sources/gorgias/pg1672.txt`, from the GITenberg copy). It has no books, so `build_gorgias.py` divides it where Socrates turns from Gorgias to Polus and from Polus to Callicles (titles the site's own); otherwise it works like `build_laws.py`. The cover uses *St Paul Preaching at Athens* after Raphael's tapestry cartoon of about 1515–16 (`tools/data/raphael-paul-athens.png`, a small copy, 600 pixels wide).
+
+    python3 -I tools/sources/gorgias/build_gorgias.py tools/sources/gorgias/pg1672.txt texts/gorgias.js
+    python3 -I tools/make_cover.py gorgias && python3 -I tools/build_downloads.py gorgias
+
 Texts transcribed by the Text Creation Partnership (Evans, EEBO and ECCO; Phase I texts are CC0) can be read from their TEI XML with `tools/import_tcp.py`, which works the same way, with fills for illegible spots (`gaps`).
 
 The Federalist No. 37 cover map shows the colonies as they stood in 1775: each trimmed at the Proclamation Line of 1763, Maine labelled as part of Massachusetts, and Vermont shaded as land claimed by New York and New Hampshire. To rebuild its data:
