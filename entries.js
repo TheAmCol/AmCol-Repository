@@ -514,6 +514,16 @@ window.ENTRIES = [
   },
   {
     section: "realizing",
+    title: "A Normal Country in a Normal Time",
+    author: "Jeane Kirkpatrick",
+    date: "Fall 1990",
+    year: 1990,
+    kind: "Essay",
+    note: "Her case, as the Cold War ended, for an America that puts its own people first, keeps foreign policy under democratic control, and gives up the burdens of a superpower. Full text on this site.",
+    onsite: "normal-country"
+  },
+  {
+    section: "realizing",
     title: "The Sharon Statement",
     author: "Young Americans for Freedom (about 100 young conservatives)",
     date: "September 11, 1960",
