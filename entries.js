@@ -1572,6 +1572,27 @@ window.ENTRIES = [
       "note": "Chaves finds in Confucius and his tradition the marks of Kirk’s conservatism: a transcendent moral order, reverence for inherited custom, and social order grounded in personal cultivation. First published in the Intercollegiate Review (2003).",
       "source": "The Imaginative Conservative",
       "url": "https://theimaginativeconservative.org/2021/08/confucianism-conservatism-east-jonathan-chaves.html"
+  },
+  {
+      "section": "realizing",
+      "title": "The Life of Cato the Younger",
+      "author": "Plutarch",
+      "date": "c. A.D. 100",
+      "year": 100,
+      "kind": "Biography",
+      "note": "Plutarch’s life of Cato the Younger from the Parallel Lives, in Bernadotte Perrin’s Loeb translation (1919): the Stoic senator who stood against Pompey and Caesar and died at Utica rather than accept Caesar’s mercy. Full text on this site.",
+      "onsite": "plutarch-cato-the-younger"
+  },
+  {
+      "section": "realizing",
+      "title": "The Danger of Philosophy",
+      "author": "Daniel McCarthy",
+      "date": "February 20, 2024",
+      "year": 2024,
+      "kind": "Essay",
+      "note": "McCarthy on philosophy’s threat to a republic when it turns to endless questioning, with Cato the Elder’s warning against the Greek philosophers and Cato the Younger’s stand against Caesar as Roman touchstones, and Burke’s grounding in history as the remedy.",
+      "source": "Modern Age",
+      "url": "https://modernagejournal.com/the-danger-of-philosophy/235773/"
   }
 ];
 
