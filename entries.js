@@ -1528,6 +1528,29 @@ window.ENTRIES = [
       "kind": "Essay",
       "note": "Kristol on how the United States slid, almost absent-mindedly, into an “imperium” over Europe, Latin America, and Southeast Asia, and on its thin moral substance. Full text on this site.",
       "onsite": "kristol-emerging-american-imperium"
+  },
+  {
+      "section": "realizing",
+      "title": "A Choice Not an Echo: The Inside Story of How American Presidents Are Chosen",
+      "book": true,
+      "author": "Phyllis Schlafly",
+      "date": "1964",
+      "year": 1964,
+      "kind": "Book",
+      "note": "Schlafly’s self-published case that a few “secret kingmakers” chose the Republican nominee from 1936 to 1960, and her call for a real choice in Barry Goldwater. Millions of copies circulated before the 1964 convention. Full text on this site.",
+      "onsite": "a-choice-not-an-echo"
+  },
+  {
+      "section": "realizing",
+      "title": "The Power of the Positive Woman",
+      "book": true,
+      "author": "Phyllis Schlafly",
+      "date": "1977",
+      "year": 1977,
+      "kind": "Book",
+      "note": "Schlafly’s answer to the women’s liberation movement, written during her campaign against the Equal Rights Amendment: a defense of marriage, motherhood, and the differences between the sexes.",
+      "source": "Internet Archive",
+      "url": "https://archive.org/details/powerofpositive00schl"
   }
 ];
 
