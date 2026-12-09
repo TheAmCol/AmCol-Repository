@@ -1615,6 +1615,17 @@ window.ENTRIES = [
     "kind": "Book",
     "note": "The two cities, the earthly founded on love of self and the heavenly on love of God, traced from Cain and Abel through Israel and Rome to their ends: the peace each seeks, the last judgment, hell, and the eternal Sabbath of the saints. Books XIV–XXII, full text of Dods's translation on this site.",
     "onsite": "city-of-god-2"
+},
+{
+    "section": "realizing",
+    "title": "First Principles: Selections from the Speeches and Writings of Edmund Burke",
+    "book": true,
+    "author": "Edmund Burke",
+    "date": "1756–1797 (selections 1911; ed. William H. Gross, 2024)",
+    "year": 1911,
+    "kind": "Book",
+    "note": "Some three hundred short passages from Burke's speeches, letters, and writings, from taste and the sublime to party, the colonies, India, and the French Revolution, with an introductory essay. Lightly modernized and annotated by William H. Gross; full text on this site.",
+    "onsite": "burke-first-principles"
 }
 ];
 

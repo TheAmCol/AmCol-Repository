@@ -19,6 +19,7 @@
   // "20 books, 499 chapters" or, for a work in sections, "13 sections, 57 notes"
   // a part marked notBook (the Republic's Scipio's Dream and its stray fragments) adds chapters but not a book
   function divisions(t) {
+    if (t.divisions) return t.divisions;          // a text that says how to count itself (an anthology of selections)
     var main = t.parts.filter(function (p) { return !p.kind; });
     var notes = t.parts.filter(function (p) { return p.kind === "notes"; })[0];
     var sectioned = main.every(function (p) { return p.chapters.length === 1 && !p.chapters[0].label; });
