@@ -1250,6 +1250,54 @@ window.ENTRIES = [
     kind: "Essay",
     note: "Tests Tocqueville’s observations on associations, newspapers, and equality of condition against Robert Putnam’s studies of civic life in Italy and the United States. Full text on this site.",
     onsite: "hoenisch-civic-society"
+  },
+  {
+    section: "realizing",
+    title: "We the People: The Economic Origins of the Constitution",
+    book: true,
+    author: "Forrest McDonald",
+    date: "1958",
+    year: 1958,
+    kind: "Book",
+    note: "McDonald’s state-by-state test of Charles Beard’s economic interpretation of the Constitution, which finds that the evidence does not bear Beard out.",
+    source: "Internet Archive",
+    url: "https://archive.org/details/wepeopleeconomic0000mcdo_z0q3"
+  },
+  {
+    section: "realizing",
+    title: "E Pluribus Unum: The Formation of the American Republic, 1776–1790",
+    book: true,
+    author: "Forrest McDonald",
+    date: "1965",
+    year: 1965,
+    kind: "Book",
+    note: "A narrative of the years from Independence to the new federal government, told through the interests, rivalries, and bargains of the states and the men who led them.",
+    source: "Internet Archive",
+    url: "https://archive.org/details/epluribusunumfor00mcdo"
+  },
+  {
+    section: "realizing",
+    title: "Novus Ordo Seclorum: The Intellectual Origins of the Constitution",
+    book: true,
+    author: "Forrest McDonald",
+    date: "1985",
+    year: 1985,
+    kind: "Book",
+    note: "The ideas the Framers brought to Philadelphia, from English law and political economy to classical republicanism, and how they shaped the Constitution.",
+    source: "Internet Archive",
+    url: "https://archive.org/details/novusordosecloru0000mcdo"
+  },
+  {
+    section: "realizing",
+    title: "The American Presidency: An Intellectual History",
+    book: true,
+    author: "Forrest McDonald",
+    date: "1994",
+    year: 1994,
+    kind: "Book",
+    note: "A history of the presidency from its English and colonial roots through the Framers’ design to the modern office.",
+    source: "Internet Archive",
+    url: "https://archive.org/details/americanpresiden00forr"
   }
 ];
 
