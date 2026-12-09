@@ -1298,6 +1298,30 @@ window.ENTRIES = [
     note: "A history of the presidency from its English and colonial roots through the Framers’ design to the modern office.",
     source: "Internet Archive",
     url: "https://archive.org/details/americanpresiden00forr"
+  },
+  {
+    section: "realizing",
+    title: "The Virtue of Nationalism",
+    book: true,
+    author: "Yoram Hazony",
+    date: "September 4, 2018",
+    year: 2018,
+    kind: "Book",
+    note: "Hazony’s case for a world of independent, self-governing nations against the imperial ambition of universal political orders, from the Hebrew Bible and the Protestant nations of early modern Europe to the European Union. Winner of ISI’s Paolucci Book Award.",
+    source: "Basic Books",
+    url: "https://www.hachettebookgroup.com/titles/yoram-hazony/the-virtue-of-nationalism/9781541645370/"
+  },
+  {
+    section: "realizing",
+    title: "Conservatism: A Rediscovery",
+    book: true,
+    author: "Yoram Hazony",
+    date: "May 17, 2022",
+    year: 2022,
+    kind: "Book",
+    note: "Hazony argues that Anglo-American conservatism is not classical liberalism but a distinct tradition, traced from English common law through the American Founding, and sets out the principles of national conservatism.",
+    source: "Regnery Gateway",
+    url: "https://www.simonandschuster.com/books/Conservatism/Yoram-Hazony/9781684511105"
   }
 ];
 
