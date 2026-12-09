@@ -212,6 +212,6 @@ window.ACTIVE_IN = {
   "novak": ["USA"],
   "will": ["USA"],
   "sobran": ["USA"],
-  "ryn": ["SWE", "USA"],                  // born and educated in Sweden; Catholic University of America, Washington
+  "ryn": ["SWE", "USA"],                  // Sweden; Catholic University of America, Washington
   "hazony": ["ISR", "USA"]                // raised in Princeton, New Jersey; in Jerusalem since the 1980s
 };

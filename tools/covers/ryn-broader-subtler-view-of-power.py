@@ -7,4 +7,4 @@ from carlyle_common import carlyle_cover
 def make(k):
     return carlyle_cover(k, 'village-schoolroom.png', ['A Broader, Subtler', 'View of Power'],
                          'A village schoolroom, nineteenth century. Oil painting',
-                         size=96, author='Claes G. Ryn', note='Humanitas, 2001', focus=0.12, colour=1.0, haze=0.03)
+                         size=96, author='Claes G. Ryn', note='Humanitas, 2001', crop=(0, 0.04, 0.58, 1), focus=0.5, colour=1.0, haze=0.03)
