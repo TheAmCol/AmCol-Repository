@@ -2,7 +2,7 @@
   WHY EACH CONTRIBUTOR MATTERS
   ----------------------------
   A short note shown on each person's page, below the portrait and facts and above
-  "Content from" and "Content about". Keyed by the id in contributors.js.
+  "Content from" and "Content about or referencing". Keyed by the id in contributors.js.
   For writers who were not political conservatives, the note says what in their work
   conservatives have valued.
 */

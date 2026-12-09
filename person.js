@@ -55,7 +55,7 @@
   }
   Array.prototype.forEach.call(document.querySelectorAll(".p-short"), function (n) { n.textContent = p.short || last; });
 
-  // Content from them (author), and about them (named in the title or note)
+  // Content from them (author), and about or referencing them (named in the title or note)
   var word = new RegExp("\\b" + last.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b");
   var by = [], about = [];
   entries.forEach(function (e) {

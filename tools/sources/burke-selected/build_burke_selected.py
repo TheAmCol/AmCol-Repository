@@ -242,6 +242,12 @@ def main():
             t = re.sub(r"^\d+\s*", "", t) if False else t
             out.append(t)
         nparts[n] = out
+    # Gross's note 19 takes Lord Chatham for Pitt the Younger: Chatham was William Pitt the Elder (1708-1778),
+    # Prime Minister 1766-68 (Burke speaks of his ministry of 1766); the dates in the note are his son's.
+    n19 = nparts[19][0]
+    assert "William Pitt the Younger" in n19, n19
+    nparts[19][-1] = nparts[19][-1] + (" [Correction: Lord Chatham was William Pitt _the Elder_ (1708-1778), Prime Minister"
+        " 1766-1768, whose ministry Burke describes here; the dates above belong to his son, William Pitt the Younger.]")
     # bullets: "• text" (the bullet glyph and tab)
     blob = json.dumps(parts, ensure_ascii=False)
     blob = re.sub(r"•\s+", "• ", blob)
