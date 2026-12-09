@@ -99,6 +99,7 @@ window.CONTRIBUTORS = [
   { id: "novak",       name: "Robert Novak",            born: 1931, died: 2009, society: "United States",                           place: "Joliet, Illinois",                    lat: 41.525, lon: -88.082 },
   { id: "will",        name: "George F. Will",          born: 1941,             society: "United States",                           place: "Champaign, Illinois",                 lat: 40.116, lon: -88.243, search: "George Will", short: "Will" },
   { id: "sobran",      name: "Joseph Sobran",           born: 1946, died: 2010, society: "United States",                           place: "Ypsilanti, Michigan",                 lat: 42.241, lon: -83.613 },
+  { id: "ryn",         name: "Claes G. Ryn",            born: 1943,             society: "Sweden and the United States",            place: "Norrköping, Sweden",                  lat: 58.588, lon: 16.192, search: "Ryn" },
   { id: "hazony",      name: "Yoram Hazony",            born: 1964,             society: "Israel and the United States",            place: "Rehovot, Israel",                     lat: 31.894, lon: 34.811 },
 ];
 
@@ -108,7 +109,7 @@ window.CONTRIBUTORS.sort(function (a, b) { return (a.born == null ? Infinity : a
 
 // Every portrait lives at images/painted/<id>.webp. ASSET_VERSION is set by tools/stamp_versions.py
 // so browsers fetch new portraits after an update instead of reusing old copies.
-window.ASSET_VERSION = "8221d8bb";
+window.ASSET_VERSION = "05756db8";
 window.CONTRIBUTORS.forEach(function (p) { if (!p.image) p.image = "images/painted/" + p.id + ".webp?v=" + window.ASSET_VERSION; });
 
 // Life dates as shown on the site: "1729–1797", "1938–", "106–43 BC", "c. 470–399 BC"
@@ -211,5 +212,6 @@ window.ACTIVE_IN = {
   "novak": ["USA"],
   "will": ["USA"],
   "sobran": ["USA"],
+  "ryn": ["SWE", "USA"],                  // born and educated in Sweden; Catholic University of America, Washington
   "hazony": ["ISR", "USA"]                // raised in Princeton, New Jersey; in Jerusalem since the 1980s
 };

@@ -1339,6 +1339,98 @@ window.ENTRIES = [
     kind: "Document",
     note: "The founding creed of Young Americans for Freedom, drafted by M. Stanton Evans and adopted by about one hundred young conservatives at William F. Buckley Jr.’s family home in Sharon, Connecticut: free will, limited constitutional government, the market economy, and victory over Communism. Full text on this site.",
     onsite: "sharon-statement"
+  },
+  {
+    section: "realizing",
+    title: "Democracy and the Ethical Life: A Philosophy of Politics and Community",
+    book: true,
+    author: "Claes G. Ryn",
+    date: "1978 (second edition, 1990)",
+    year: 1978,
+    kind: "Book",
+    note: "Ryn distinguishes constitutional democracy, resting on moral restraint and community, from plebiscitary democracy, which follows the momentary will of the majority, with a critique of Rousseau’s general will.",
+    source: "Internet Archive",
+    url: "https://archive.org/details/democracyethical00rync"
+  },
+  {
+    section: "realizing",
+    title: "How Conservatives Failed ‘The Culture’",
+    author: "Claes G. Ryn",
+    date: "Winter 1996",
+    year: 1996,
+    kind: "Essay",
+    note: "From Modern Age: many intellectual conservatives, Ryn argues, have a thinly veiled disdain for philosophy and the arts, and so left the culture that shapes society to their opponents.",
+    source: "National Humanities Institute",
+    url: "https://nhinet.org/failed-mob-new.htm"
+  },
+  {
+    section: "realizing",
+    title: "Will, Imagination, and Reason: Babbitt, Croce and the Problem of Reality",
+    book: true,
+    author: "Claes G. Ryn",
+    date: "1997 (first edition, 1986)",
+    year: 1997,
+    kind: "Book",
+    note: "Ryn’s account of how will and imagination together shape our basic outlook on life, and how reason draws on them, drawing on Irving Babbitt and Benedetto Croce.",
+    source: "Routledge",
+    url: "https://www.routledge.com/Will-Imagination-and-Reason-Babbitt-Croce-and-the-Problem-of-Reality/Ryn/p/book/9781560009184"
+  },
+  {
+    section: "realizing",
+    title: "The Politics of Transcendence: The Pretentious Passivity of Platonic Idealism",
+    author: "Claes G. Ryn",
+    date: "1999",
+    year: 1999,
+    kind: "Essay",
+    note: "From Humanitas: Ryn argues that Plato’s political idealism, which measures politics against an unattainable perfection, has fostered a lasting misunderstanding of moral good in politics.",
+    source: "National Humanities Institute",
+    url: "https://nhinet.org/ryn12-2-mob-new.htm"
+  },
+  {
+    section: "realizing",
+    title: "A Broader, Subtler View of Power",
+    author: "Claes G. Ryn",
+    date: "2001",
+    year: 2001,
+    kind: "Essay",
+    note: "Ryn’s reply to Paul Gottfried in Humanitas, arguing that power is more than government coercion and that culture and ideas shape a society more deeply than political elites do.",
+    source: "National Humanities Institute",
+    url: "https://nhinet.org/ryn14-1.pdf"
+  },
+  {
+    section: "realizing",
+    title: "America the Virtuous: The Crisis of Democracy and the Quest for Empire",
+    book: true,
+    author: "Claes G. Ryn",
+    date: "2003",
+    year: 2003,
+    kind: "Book",
+    note: "Ryn traces the drive to remake the world in America’s image to a ‘new Jacobinism’ reminiscent of revolutionary France, and calls for a moral realism in its place.",
+    source: "Routledge",
+    url: "https://www.routledge.com/America-the-Virtuous-The-Crisis-of-Democracy-and-the-Quest-for-Empire/Ryn/p/book/9781412813310"
+  },
+  {
+    section: "realizing",
+    title: "A Common Human Ground: Universality and Particularity in a Multicultural World",
+    book: true,
+    author: "Claes G. Ryn",
+    date: "2003",
+    year: 2003,
+    kind: "Book",
+    note: "Based on Ryn’s lectures at Beijing University in 2000: peace between peoples and cultures has moral and cultural preconditions, and universality and particularity can strengthen each other.",
+    source: "Project MUSE",
+    url: "https://muse.jhu.edu/book/66910"
+  },
+  {
+    section: "realizing",
+    title: "The Failure of American Conservatism: And the Road Not Taken",
+    author: "Claes G. Ryn",
+    date: "March 2023",
+    year: 2023,
+    kind: "Essay",
+    note: "Ryn on why the postwar conservative movement, preoccupied with politics, neglected philosophy, the arts, and culture, and the road it might have taken with Irving Babbitt.",
+    source: "The Imaginative Conservative",
+    url: "https://theimaginativeconservative.org/2023/03/failure-american-conservatism-road-not-taken-claes-ryn.html"
   }
 ];
 
