@@ -1353,9 +1353,8 @@ window.ENTRIES = [
     date: "2002",
     year: 2002,
     kind: "Book",
-    note: "Buchanan on falling birthrates in the Western nations, mass immigration, and the cultural revolution of the 1960s, and what he sees as the threat they pose to Western civilization.",
-    source: "Internet Archive",
-    url: "https://archive.org/details/deathofwesthowdy00buch"
+    note: "Buchanan on falling birthrates in the Western nations, mass immigration, and the cultural revolution of the 1960s, and what he sees as the threat they pose to Western civilization. Full text on this site.",
+    onsite: "death-of-the-west"
   },
   {
     section: "realizing",
