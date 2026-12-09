@@ -109,7 +109,7 @@ window.CONTRIBUTORS.sort(function (a, b) { return (a.born == null ? Infinity : a
 
 // Every portrait lives at images/painted/<id>.webp. ASSET_VERSION is set by tools/stamp_versions.py
 // so browsers fetch new portraits after an update instead of reusing old copies.
-window.ASSET_VERSION = "5a06f00c";
+window.ASSET_VERSION = "006c170b";
 window.CONTRIBUTORS.forEach(function (p) { if (!p.image) p.image = "images/painted/" + p.id + ".webp?v=" + window.ASSET_VERSION; });
 
 // Life dates as shown on the site: "1729–1797", "1938–", "106–43 BC", "c. 470–399 BC"
@@ -124,8 +124,9 @@ window.lifeSpan = function (p) {
 /*
   WHERE THEY WERE ACTIVE
   ----------------------
-  The countries (by today's borders, ISO 3166 three-letter codes) where each thinker lived and did their
-  public or written work as an adult, for some length of time: not places of birth or schooling alone,
+  The countries (by today's borders, ISO 3166 three-letter codes) to which each thinker's thought is tied: where
+  it was formed or done, or where they were notable for it (writing, teaching, lecturing, influence). Not places of
+  birth alone, nor a posting or stay that left no mark on the thinking,
   nor short visits or tours. On the Schools page, opening a school tints these countries on the globe,
   within that school's continent (so Tocqueville's American journey, for one, is not listed).
   A country split between continents can be narrowed to one ("TUR@Asia": Anatolia, not Thrace;
@@ -136,10 +137,10 @@ window.ACTIVE_IN = {
   "mencius": ["CHN"],                     // Zou, Qi, Wei (Liang), Song, Teng
   "socrates": ["GRC"],
   "plato": ["GRC", "ITA"],                 // Athens; three stays at Syracuse, Sicily
-  "aristotle": ["GRC", "TUR@Asia"],             // Athens, Macedonia, Lesbos; Assos in the Troad
-  "cato-elder": ["ITA", "ESP"],            // Rome; consul in Hispania, 195 BC
-  "cicero": ["ITA", "GRC", "TUR@Asia"],         // Rome; Athens and Rhodes; governor of Cilicia
-  "cato-younger": ["ITA", "GRC", "CYP", "TUN"],   // Rome; Macedonia; the annexation of Cyprus; Utica
+  "aristotle": ["GRC"],                    // Athens, Macedonia, Lesbos
+  "cato-elder": ["ITA"],
+  "cicero": ["ITA", "GRC"],                // Rome; philosophy at Athens and Rhodes
+  "cato-younger": ["ITA"],
   "augustine": ["DZA", "TUN", "ITA"],      // Thagaste and Hippo; Carthage; Rome and Milan
   "burke": ["GBR", "IRL"],
   "madison": ["USA"],
@@ -150,11 +151,11 @@ window.ACTIVE_IN = {
   "carlyle": ["GBR"],
   "newman": ["GBR", "IRL"],                // the Catholic University in Dublin, 1854–58
   "disraeli": ["GBR"],
-  "tocqueville": ["FRA"],
-  "cassius-clay": ["USA", "RUS@Europe"],          // minister to Russia, 1861–69
+  "tocqueville": ["FRA", "USA"],           // Democracy in America
+  "cassius-clay": ["USA"],
   "macdonald": ["CAN"],
-  "bismarck": ["DEU", "RUS@Europe"],              // envoy at St Petersburg, 1859–62
-  "dostoevsky": ["RUS", "KAZ@Asia", "DEU", "CHE"],   // Siberian exile at Semipalatinsk; Dresden and Geneva, 1867–71
+  "bismarck": ["DEU"],
+  "dostoevsky": ["RUS@Europe", "DEU", "CHE"],   // Dresden and Geneva, 1867–71 (The Idiot, Demons)
   "stephen": ["GBR", "IND"],               // legal member of the Viceroy's council, 1869–72
   "roosevelt": ["USA"],
   "santayana": ["USA", "GBR", "ITA"],      // Harvard; England in the First World War; Rome from 1925
@@ -180,11 +181,11 @@ window.ACTIVE_IN = {
   "meyer": ["USA"],
   "weaver": ["USA"],
   "reagan": ["USA"],
-  "powell": ["GBR", "AUS", "IND"],         // professor at Sydney, 1937–39; India in the war
+  "powell": ["GBR"],
   "gomez-davila": ["COL"],
   "nisbet": ["USA"],
   "viereck": ["USA"],
-  "kirk": ["USA"],
+  "kirk": ["USA", "GBR"],                 // St Andrews: The Conservative Mind began as his thesis there
   "kristol": ["USA"],
   "lee-kuan-yew": ["SGP", "MYS"],          // and Malaysia during the merger, 1963–65
   "schlafly": ["USA"],
@@ -192,7 +193,7 @@ window.ACTIVE_IN = {
   "buckley": ["USA"],
   "mishima": ["JPN"],
   "kirkpatrick": ["USA"],
-  "moynihan": ["USA", "IND"],              // ambassador to India, 1973–75
+  "moynihan": ["USA"],
   "mcdonald": ["USA"],
   "oconnor": ["USA"],
   "sowell": ["USA"],
@@ -213,5 +214,5 @@ window.ACTIVE_IN = {
   "will": ["USA"],
   "sobran": ["USA"],
   "ryn": ["SWE", "USA"],                  // Sweden; Catholic University of America, Washington
-  "hazony": ["ISR", "USA"]                // raised in Princeton, New Jersey; in Jerusalem since the 1980s
+  "hazony": ["ISR", "USA"]                // raised in New Jersey; Jerusalem; the National Conservatism conferences
 };

@@ -1428,6 +1428,50 @@ window.ENTRIES = [
     note: "Ryn on why the postwar conservative movement, preoccupied with politics, neglected philosophy, the arts, and culture, and the road it might have taken with Irving Babbitt.",
     source: "The Imaginative Conservative",
     url: "https://theimaginativeconservative.org/2023/03/failure-american-conservatism-road-not-taken-claes-ryn.html"
+  },
+  {
+      "section": "realizing",
+      "title": "Literature and the American College: Essays in Defense of the Humanities",
+      "book": true,
+      "author": "Irving Babbitt",
+      "date": "1908",
+      "year": 1908,
+      "kind": "Book",
+      "note": "Babbitt’s first book and the manifesto of the New Humanism: humanism as a discipline of balance and selection, set against the humanitarianism of Bacon and Rousseau, with a defense of the classics and the old college ideal. Full text on this site.",
+      "onsite": "literature-and-the-american-college"
+  },
+  {
+      "section": "realizing",
+      "title": "The New Laokoon: An Essay on the Confusion of the Arts",
+      "book": true,
+      "author": "Irving Babbitt",
+      "date": "1910",
+      "year": 1910,
+      "kind": "Book",
+      "note": "Babbitt on the romantic confusion of the arts since Lessing’s Laokoon: poetry that tries to paint, prose that tries to be music, and the loss of standards and form. Full text on this site.",
+      "onsite": "new-laokoon"
+  },
+  {
+      "section": "realizing",
+      "title": "Rousseau and Romanticism",
+      "book": true,
+      "author": "Irving Babbitt",
+      "date": "1919",
+      "year": 1919,
+      "kind": "Book",
+      "note": "Babbitt’s fullest attack on the romantic movement from Rousseau on, its cult of genius, feeling, and revery, and his case for a positive and critical humanism built on the ‘inner check.’ Full text on this site.",
+      "onsite": "rousseau-and-romanticism"
+  },
+  {
+      "section": "realizing",
+      "title": "Democracy and Leadership",
+      "book": true,
+      "author": "Irving Babbitt",
+      "date": "1924",
+      "year": 1924,
+      "kind": "Book",
+      "note": "Babbitt’s political book: a free society depends on leaders and citizens who practice the ‘inner check,’ and without it democracy drifts toward imperialism. Includes his chapter on Burke and the moral imagination. Full text on this site.",
+      "onsite": "democracy-and-leadership"
   }
 ];
 

@@ -5,8 +5,10 @@
   To place a thinker in a school, add their id (from contributors.js) to that
   school's "members". A thinker can be in as many schools as fit, on more than
   one continent. The standard: a thinker belongs on every continent where they
-  produced works as an adult (the countries listed for them in ACTIVE_IN, in
-  contributors.js), in the school there that fits them best. A school with no members shows as "None yet"; a continent with
+  their thought is tied to: where it was formed or done, or where they were
+  notable for it (the countries listed for them in ACTIVE_IN, in contributors.js),
+  in the school there that fits them best. A posting or stay that left no mark on
+  the thinking does not count. A school with no members shows as "None yet"; a continent with
   no schools shows as "No thinkers added yet." Each continent's map is drawn by
   tools/make_continent_maps.py.
 */
@@ -19,13 +21,13 @@ window.SCHOOLS = [
         members: ["socrates", "plato", "aristotle", "cato-elder", "cicero", "cato-younger"] },
       { id: "burkean-europe", name: "Burkean",
         about: "Reform by continuity: prudence, prescription, and the inherited constitution, after Edmund Burke.",
-        members: ["burke", "stephen", "oakeshott", "scruton", "ryn"] },
+        members: ["burke", "stephen", "oakeshott", "scruton", "ryn", "kirk"] },
       { id: "liberal-conservative", name: "Liberal Conservative",
         about: "Friends of liberty who held that it survives only with religion, custom, local institutions, and limits on majority rule.",
         members: ["tocqueville", "kuehnelt-leddihn", "oakeshott", "peel"] },
       { id: "counter-enlightenment", name: "Counter-Enlightenment",
         about: "Critics of the Enlightenment's faith in abstract reason, and of the revolution it inspired.",
-        members: ["maistre", "dostoevsky", "schmitt", "carlyle"] },
+        members: ["maistre", "dostoevsky", "schmitt", "carlyle", "strauss", "voegelin"] },
       { id: "conservative-revolution", name: "Conservative Revolution",
         about: "German thinkers between the wars who sought a new order beyond both liberalism and the old monarchy.",
         members: ["schmitt", "junger"] },
@@ -54,7 +56,10 @@ window.SCHOOLS = [
     schools: [
       { id: "burkean-america", name: "Burkean",
         about: "North American heirs of Burke's prudence and respect for inherited institutions.",
-        members: ["alaman", "nisbet", "viereck", "kirk", "sowell"] },
+        members: ["alaman", "nisbet", "viereck", "kirk", "sowell", "hazony"] },
+      { id: "liberal-conservative-america", name: "Liberal Conservative",
+        about: "Friends of liberty who found in America both its promise and its danger: that equality and majority rule, without religion, mores, and local self-government, lead to a soft despotism.",
+        members: ["tocqueville", "kuehnelt-leddihn"] },
       { id: "traditionalist", name: "Traditionalist",
         about: "The post-war revival of tradition, religion, and community, given shape by Russell Kirk's The Conservative Mind (1953).",
         members: ["eliot", "voegelin", "weaver", "nisbet", "viereck", "kirk", "ryn"] },
@@ -81,7 +86,7 @@ window.SCHOOLS = [
         members: ["babbitt", "eliot", "ryn"] },
       { id: "christian-america", name: "Christian",
         about: "Thinkers for whom the defense of order rests on Christian faith.",
-        members: ["alaman", "kirk", "schlafly", "cassius-clay", "buckley", "charlie-kirk", "horn", "kuehnelt-leddihn", "getatchew-haile"] },
+        members: ["alaman", "kirk", "schlafly", "cassius-clay", "buckley", "charlie-kirk", "horn", "getatchew-haile"] },
       { id: "statesmen-america", name: "Prudent Statesman",
         about: "Statesmen who governed with practical wisdom and restraint.",
         members: ["madison", "hamilton", "alaman", "roosevelt", "taft", "cassius-clay", "macdonald", "coolidge", "goldwater", "reagan", "gingrich", "kirkpatrick", "moynihan"] },
@@ -156,7 +161,7 @@ window.SCHOOLS = [
         members: ["mishima"] },
       { id: "literary-asia", name: "Literary",
         about: "Writers who carried the conservative imagination.",
-        members: ["mishima", "dostoevsky"] },
+        members: ["mishima"] },
       { id: "national-conservative-israel", name: "National Conservative",
         about: "Yoram Hazony's case, from Jerusalem, for the independent nation-state, scripture, and inherited tradition against liberal universalism and empire.",
         members: ["hazony"] },

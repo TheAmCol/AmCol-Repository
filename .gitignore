@@ -20,3 +20,8 @@ tools/sources/essays/*.docx
 tools/sources/gingrich/*.pdf
 tools/sources/buchanan/*.pdf
 tools/sources/buchanan/*.xml
+
+# Babbitt scans: page images and Tesseract output (tools/sources/babbitt/ocr.sh)
+tools/sources/babbitt/laokoon/
+tools/sources/babbitt/college/
+tools/sources/babbitt/*.log
