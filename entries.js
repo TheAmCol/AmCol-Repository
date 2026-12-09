@@ -1332,6 +1332,66 @@ window.ENTRIES = [
     kind: "Speech",
     note: "Gingrich’s House speech, five days before the Capitol steps signing, reading out the Contract’s ten bills, from the balanced budget amendment and welfare reform to term limits, and calling for a campaign of ideas. Excerpt from the Congressional Record. Full text on this site.",
     onsite: "contract-with-america"
+  },
+  {
+    section: "realizing",
+    title: "A Republic, Not an Empire: Reclaiming America’s Destiny",
+    book: true,
+    author: "Pat Buchanan",
+    date: "1999",
+    year: 1999,
+    kind: "Book",
+    note: "Buchanan’s case for a noninterventionist foreign policy: a history of American statecraft from the Founders’ warnings against entangling alliances, arguing that the United States should defend its own interests rather than police the world.",
+    source: "Internet Archive",
+    url: "https://archive.org/details/republicnotempir00buch"
+  },
+  {
+    section: "realizing",
+    title: "The Death of the West: How Dying Populations and Immigrant Invasions Imperil Our Country and Civilization",
+    book: true,
+    author: "Pat Buchanan",
+    date: "2002",
+    year: 2002,
+    kind: "Book",
+    note: "Buchanan on falling birthrates in the Western nations, mass immigration, and the cultural revolution of the 1960s, and what he sees as the threat they pose to Western civilization.",
+    source: "Internet Archive",
+    url: "https://archive.org/details/deathofwesthowdy00buch"
+  },
+  {
+    section: "realizing",
+    title: "Where the Right Went Wrong: How Neoconservatives Subverted the Reagan Revolution and Hijacked the Bush Presidency",
+    book: true,
+    author: "Pat Buchanan",
+    date: "2004",
+    year: 2004,
+    kind: "Book",
+    note: "A conservative indictment of the Bush years: the Iraq War, free-trade deficits, open borders, and the growth of government, which Buchanan blames on neoconservative influence over the Republican Party.",
+    source: "Internet Archive",
+    url: "https://archive.org/details/whererightwentwr00buch"
+  },
+  {
+    section: "realizing",
+    title: "State of Emergency: The Third World Invasion and Conquest of America",
+    book: true,
+    author: "Pat Buchanan",
+    date: "2006",
+    year: 2006,
+    kind: "Book",
+    note: "Buchanan’s argument for restricting immigration and securing the southern border, on the grounds that mass immigration threatens American national identity and cohesion.",
+    source: "Internet Archive",
+    url: "https://archive.org/details/stateofemergency00buch"
+  },
+  {
+    section: "realizing",
+    title: "Suicide of a Superpower: Will America Survive to 2025?",
+    book: true,
+    author: "Pat Buchanan",
+    date: "2011",
+    year: 2011,
+    kind: "Book",
+    note: "Buchanan on what he sees as America’s decline: the loss of shared faith, culture, and identity, mounting debt, and the breakup of the nation into competing groups.",
+    source: "Internet Archive",
+    url: "https://archive.org/details/suicideofsuperpo0000buch"
   }
 ];
 
