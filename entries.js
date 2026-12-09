@@ -1392,6 +1392,18 @@ window.ENTRIES = [
     note: "Buchanan on what he sees as America’s decline: the loss of shared faith, culture, and identity, mounting debt, and the breakup of the nation into competing groups.",
     source: "Internet Archive",
     url: "https://archive.org/details/suicideofsuperpo0000buch"
+  },
+  {
+    section: "realizing",
+    title: "Conservative Votes, Liberal Victories: Why the Right Has Failed",
+    book: true,
+    author: "Pat Buchanan",
+    date: "1975",
+    year: 1975,
+    kind: "Book",
+    note: "Written after Buchanan left the Nixon White House: why the conservative majority that elected Nixon in a landslide in 1972 saw so few of its policies carried out, and how the Right might turn its votes into victories.",
+    source: "Internet Archive",
+    url: "https://archive.org/details/conservativevote0000buch"
   }
 ];
 
