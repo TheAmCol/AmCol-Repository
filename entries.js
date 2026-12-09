@@ -551,17 +551,6 @@ window.ENTRIES = [
   },
   {
     section: "realizing",
-    title: "I'll Take My Stand: The South and the Agrarian Tradition",
-    book: true,
-    author: "Twelve Southerners (the Southern Agrarians)",
-    date: "November 1930",
-    year: 1930,
-    kind: "Book",
-    source: "Internet Archive",
-    url: "https://archive.org/details/illtakemystandso0000twel/page/n3/mode/2up"
-  },
-  {
-    section: "realizing",
     title: "But—I'm a Conservative!",
     author: "Peter Viereck",
     date: "April 1940",
@@ -623,16 +612,6 @@ window.ENTRIES = [
     kind: "Essay",
     note: "Her case, as the Cold War ended, for an America that puts its own people first, keeps foreign policy under democratic control, and gives up the burdens of a superpower. Full text on this site.",
     onsite: "normal-country"
-  },
-  {
-    section: "realizing",
-    title: "The Sharon Statement",
-    author: "Young Americans for Freedom (about 100 young conservatives)",
-    date: "September 11, 1960",
-    year: 1960,
-    kind: "Document",
-    source: "Young America's Foundation",
-    url: "https://yaf.org/news/the-sharon-statement-a-timeless-declaration-of-conservative-principles/"
   },
   {
     section: "realizing",
@@ -762,17 +741,6 @@ window.ENTRIES = [
   },
   {
     section: "realizing",
-    title: "Society: A Community of Souls",
-    author: "Frank Filocomo",
-    date: "November 27, 2022",
-    year: 2022,
-    kind: "Essay",
-    note: "On Russell Kirk's understanding of society as a community of souls, and why it cannot be reconciled with libertarianism.",
-    source: "The University Bookman (Russell Kirk Center)",
-    url: "https://kirkcenter.org/essays/society-a-community-of-souls/"
-  },
-  {
-    section: "realizing",
     title: "The Menace of the Herd, or Procrustes at Large",
     book: true,
     author: "Erik von Kuehnelt-Leddihn",
@@ -874,16 +842,6 @@ window.ENTRIES = [
   },
   {
     section: "realizing",
-    title: "Reflections on Conservatism",
-    author: "Bradley J. Birzer",
-    date: "December 20, 2020",
-    year: 2020,
-    kind: "Essay",
-    source: "The Imaginative Conservative",
-    url: "https://theimaginativeconservative.org/2020/12/reflections-conservatism-bradley-birzer.html"
-  },
-  {
-    section: "realizing",
     title: "Remembering Michael Oakeshott",
     author: "Daniel McCarthy",
     date: "November 2022",
@@ -966,28 +924,6 @@ window.ENTRIES = [
   },
   {
     section: "realizing",
-    title: "Gorsuch’s Counterfeit Creed",
-    author: "Nicholas Mosvick",
-    date: "June 2, 2026",
-    year: 2026,
-    kind: "Essay",
-    note: "What the justice gets wrong about the founding.",
-    source: "Modern Age",
-    url: "https://modernagejournal.com/neil-gorsuch-counterfeit-creed/255678/"
-  },
-  {
-    section: "realizing",
-    title: "Hegseth’s Love of War Isn’t Conservative",
-    author: "Jack Hunter",
-    date: "October 5, 2026",
-    year: 2026,
-    kind: "Essay",
-    note: "The secretary of defense has too much enthusiasm for something most humans would rather avoid—especially on the historical right.",
-    source: "The American Conservative",
-    url: "https://www.theamericanconservative.com/conservatives-dont-relish-war/"
-  },
-  {
-    section: "realizing",
     title: "Joe Sobran, Recovered From the Ashes",
     author: "Michael Warren Davis",
     date: "February 8, 2018",
@@ -996,16 +932,6 @@ window.ENTRIES = [
     note: "The conservative great tied himself to a stake and lit a match. Davis argues that Sobran's books still repay reading, above all on abortion and limited government.",
     source: "The American Conservative",
     url: "https://www.theamericanconservative.com/joe-sobran-recovered-from-the-ashes/"
-  },
-  {
-    section: "realizing",
-    title: "Why Conservatism Failed",
-    author: "Jon Askonas",
-    date: "October 6, 2026",
-    year: 2026,
-    kind: "Essay",
-    source: "Compact",
-    url: "https://www.compactmag.com/article/why-conservatism-failed/"
   },
   {
     section: "realizing",

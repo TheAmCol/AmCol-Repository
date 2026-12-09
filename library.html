@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Library: The American Collar Conservative Compendium</title>
+  <meta name="description" content="Every writing, speech, and recording in the compendium, with a search.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=17ef9cc5">
+</head>
+<body class="home library-page">
+  <a class="skip" href="#library-search">Skip to the search</a>
+  <header class="sitebar">
+    <a class="wordmark" href="./">AmCol Compendium</a>
+    <nav aria-label="Site">
+      <a href="./">Home</a>
+      <a href="contributors.html">Contributors</a>
+      <a href="library.html" aria-current="page">Library</a>
+      <a href="schools.html">Schools</a>
+      <a href="map.html">Birth Map</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="contrib-intro library-intro" aria-labelledby="library-h">
+      <h1 id="library-h">Library</h1>
+      <p class="contrib-lede">Every writing, speech, and recording in the compendium.</p>
+      <p>Search by title, author, subject, or year. Works with the full text on this site open in the reader; the rest link to their publishers and archives.</p>
+    </section>
+    <section class="library" aria-label="All writings">
+      <form class="library-tools" role="search" onsubmit="return false">
+        <label class="library-label" for="library-search">Search the library</label>
+        <input id="library-search" type="search" autocomplete="off" spellcheck="false"
+               placeholder="Try “Madison”, “Tocqueville”, “1788”, or “speech”">
+        <fieldset class="library-filter">
+          <legend class="library-label">Show</legend>
+          <label><input type="radio" name="where" value="all" checked> Everything</label>
+          <label><input type="radio" name="where" value="here"> Full text here</label>
+          <label><input type="radio" name="where" value="away"> Offsite</label>
+        </fieldset>
+      </form>
+      <p class="library-count" id="library-count" aria-live="polite"></p>
+      <ol class="person-list library-list" id="library-list"></ol>
+      <p class="person-none" id="library-none" hidden>Nothing in the library matches that search.</p>
+    </section>
+  </main>
+  <footer class="colophon">
+    <p>The American Collar Conservative Compendium. Links go to the original publishers and archives.</p>
+  </footer>
+  <script src="entries.js?v=44d3adbd"></script>
+  <script src="contributors.js?v=dab90b1e"></script>
+  <script src="library.js?v=7e28aebd"></script>
+</body>
+</html>

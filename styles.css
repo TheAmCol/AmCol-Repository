@@ -479,7 +479,7 @@ main:focus { outline: none; }
 @media (prefers-reduced-motion: reduce) { .hall-slide { transition: none; transform: none; } .hall-slide.is-on { transform: none; } }
 
 /* Doors to the other pages: framed like an engraving, with the player's diamond and ticks */
-.doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: 2.25rem; }
+.doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 2.25rem; }
 .door {
   position: relative; display: flex; flex-direction: column; gap: .6rem;
   min-height: 12.5rem; padding: 1.6rem 1.7rem 1.35rem;
@@ -977,3 +977,22 @@ body.is-reading-aloud .player-tab-dot { display: inline-block; animation: tabpul
 .p-school-line { display: block; }
 .p-school-line + .p-school-line { margin-top: .25rem; }
 .person-facts dd a { color: var(--drapery); text-underline-offset: .2em; }
+
+/* Library */
+.library-intro { padding-bottom: 2rem; }
+.library { padding-bottom: 4rem; }
+.library-tools { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem 2rem; margin: 0 0 1.5rem; max-width: 46rem; }
+.library-label { display: block; font-family: var(--sans); font-size: .875rem; color: var(--muted); margin: 0 0 .4rem; padding: 0; }
+.library-tools > .library-label { width: 100%; margin-bottom: -.6rem; }
+#library-search { flex: 1 1 22rem; font: inherit; font-size: 1.15rem; padding: .65rem .8rem; color: var(--ink);
+  background: #FBF7EF; border: 1px solid #A8957F; border-radius: 2px; }
+#library-search:focus-visible { outline: 2px solid #7A2416; outline-offset: 2px; }
+.library-filter { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-family: var(--sans); font-size: .95rem; }
+.library-filter legend { float: left; margin-right: .6rem; }
+.library-filter label { display: inline-flex; align-items: center; gap: .35em; cursor: pointer; }
+.library-filter input { accent-color: #7A2416; }
+.library-count { font-family: var(--sans); font-size: .9rem; color: var(--muted); margin: 0 0 .5rem; }
+.library-list { max-width: 50rem; }
+a.library-person { color: inherit; text-underline-offset: .2em; }
+.library-about { display: block; margin-top: .15rem; }
+.library-list li[hidden] { display: none; }

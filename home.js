@@ -27,6 +27,9 @@
   var places = {};
   people.forEach(function (p) { places[p.place] = true; });
   document.getElementById("door-people").textContent = people.length + " contributors";
+  var works = window.ENTRIES || [];
+  var dw = document.getElementById("door-works");
+  if (dw) dw.textContent = works.length + " works, " + works.filter(function (e) { return e.onsite; }).length + " in full here";
   document.getElementById("door-schools").textContent = nSchools + " schools on " + conts + " continents";
   document.getElementById("door-places").textContent = Object.keys(places).length + " birthplaces";
 
