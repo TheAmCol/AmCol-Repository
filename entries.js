@@ -1551,6 +1551,27 @@ window.ENTRIES = [
       "note": "Schlafly’s answer to the women’s liberation movement, written during her campaign against the Equal Rights Amendment: a defense of marriage, motherhood, and the differences between the sexes.",
       "source": "Internet Archive",
       "url": "https://archive.org/details/powerofpositive00schl"
+  },
+  {
+      "section": "realizing",
+      "title": "The Life of Cato the Elder",
+      "author": "Plutarch",
+      "date": "c. A.D. 100",
+      "year": 100,
+      "kind": "Biography",
+      "note": "Plutarch’s life of Cato the Elder from the Parallel Lives, in Bernadotte Perrin’s Loeb translation (1914): the frugal farmer-soldier, the severe censor, and the senator who called for Carthage’s destruction. Full text on this site.",
+      "onsite": "plutarch-cato-the-elder"
+  },
+  {
+      "section": "realizing",
+      "title": "Confucianism: The Conservatism of the East",
+      "author": "Jonathan Chaves",
+      "date": "August 30, 2021",
+      "year": 2021,
+      "kind": "Essay",
+      "note": "Chaves finds in Confucius and his tradition the marks of Kirk’s conservatism: a transcendent moral order, reverence for inherited custom, and social order grounded in personal cultivation. First published in the Intercollegiate Review (2003).",
+      "source": "The Imaginative Conservative",
+      "url": "https://theimaginativeconservative.org/2021/08/confucianism-conservatism-east-jonathan-chaves.html"
   }
 ];
 
