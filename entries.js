@@ -1593,7 +1593,29 @@ window.ENTRIES = [
       "note": "McCarthy on philosophy’s threat to a republic when it turns to endless questioning, with Cato the Elder’s warning against the Greek philosophers and Cato the Younger’s stand against Caesar as Roman touchstones, and Burke’s grounding in history as the remedy.",
       "source": "Modern Age",
       "url": "https://modernagejournal.com/the-danger-of-philosophy/235773/"
-  }
+  },
+{
+    "section": "realizing",
+    "title": "The City of God, Volume I",
+    "book": true,
+    "author": "Saint Augustine of Hippo",
+    "date": "413–426 (translated by Marcus Dods and others, 1871)",
+    "year": 413,
+    "kind": "Book",
+    "note": "Written after the Goths sacked Rome in 410: Augustine answers the pagans who blamed Christianity, reviews Rome's calamities and the worship of its gods, weighs Varro and the Platonists, and begins the history of the two cities with the creation and the fall of the angels. Books I–XIII, full text of Dods's translation on this site.",
+    "onsite": "city-of-god-1"
+},
+{
+    "section": "realizing",
+    "title": "The City of God, Volume II",
+    "book": true,
+    "author": "Saint Augustine of Hippo",
+    "date": "413–426 (translated by Marcus Dods and others, 1871)",
+    "year": 413,
+    "kind": "Book",
+    "note": "The two cities, the earthly founded on love of self and the heavenly on love of God, traced from Cain and Abel through Israel and Rome to their ends: the peace each seeks, the last judgment, hell, and the eternal Sabbath of the saints. Books XIV–XXII, full text of Dods's translation on this site.",
+    "onsite": "city-of-god-2"
+}
 ];
 
 // An entry with  onsite: "analects"  is reprinted on this site and opens in the reader.
