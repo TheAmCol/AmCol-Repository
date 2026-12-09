@@ -394,8 +394,8 @@ window.ENTRIES = [
     date: "1873",
     year: 1873,
     kind: "Book",
-    source: "Online Library of Liberty",
-    url: "https://oll.libertyfund.org/titles/stephen-liberty-equality-fraternity-lf-ed"
+    note: "Stephen's reply to Mill's On Liberty, Utilitarianism, and The Subjection of Women: liberty, equality, and fraternity are not ends in themselves, and coercion, by law and by opinion, is a permanent part of social life. Text of the second edition (1874), full text on this site.",
+    onsite: "liberty-equality-fraternity"
   },
   {
     section: "realizing",
