@@ -1329,6 +1329,16 @@ window.ENTRIES = [
     note: "Written after Buchanan left the Nixon White House: why the conservative majority that elected Nixon in a landslide in 1972 saw so few of its policies carried out, and how the Right might turn its votes into victories.",
     source: "Internet Archive",
     url: "https://archive.org/details/conservativevote0000buch"
+  },
+  {
+    section: "realizing",
+    title: "The Sharon Statement",
+    author: "M. Stanton Evans",
+    date: "September 11, 1960",
+    year: 1960,
+    kind: "Document",
+    note: "The founding creed of Young Americans for Freedom, drafted by M. Stanton Evans and adopted by about one hundred young conservatives at William F. Buckley Jr.’s family home in Sharon, Connecticut: free will, limited constitutional government, the market economy, and victory over Communism. Full text on this site.",
+    onsite: "sharon-statement"
   }
 ];
 
