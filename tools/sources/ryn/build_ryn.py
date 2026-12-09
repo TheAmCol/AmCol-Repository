@@ -133,5 +133,73 @@ def transcendence():
     })
 
 
+# ---------------------------------------------------------------- A Broader, Subtler View of Power
+def power_lines():
+    import html, subprocess
+    xml = os.path.join(HERE, "power.xml")
+    if not os.path.exists(xml):
+        subprocess.run(["pdftohtml", "-xml", "-i", "-q", os.path.join(HERE, "power.pdf"), xml[:-4]], check=True)
+    x = open(xml, encoding="utf-8", errors="ignore").read()
+    lines, foot = [], []
+    for pn, body in re.findall(r'<page number="(\d+)"[^>]*>(.*?)</page>', x, re.S):
+        rows = {}
+        T = [(int(m.group(1)), int(m.group(2)), m.group(5), m.group(6)) for m in
+             re.finditer(r'<text top="(\d+)" left="(\d+)" width="(\d+)" height="(\d+)" font="(\d+)">(.*?)</text>', body, re.S)]
+        col = min(l for t, l, f, _ in T if f == "5")
+        for top, left, font, inner in T:
+            if top >= 980 or font in ("12", "0", "11", "2", "3", "4"): continue     # running heads, margin glosses, title block
+            if pn == "1" and top > 880:
+                foot.append((top, left, inner)); continue
+            if font == "6": inner = "[%s]" % inner.strip()
+            inner = re.sub(r"<i>(.*?)</i>", lambda m: "_" + m.group(1).strip() + "_" + (" " if m.group(1).endswith(" ") else ""), inner)
+            inner = html.unescape(re.sub(r"<[^>]+>", "", inner))
+            key = next((k for k in rows if abs(k - top) <= 3), top)
+            rows.setdefault(key, []).append((left, inner))
+        for top in sorted(rows):
+            parts = sorted(rows[top]); left = parts[0][0]
+            text = "".join(p for _, p in parts)
+            lines.append((left - col > 10, text.strip()))
+    return lines, foot
+
+
+def power():
+    lines, foot = power_lines()
+    paras, cur = [], ""
+    for indent, t in lines:
+        if indent and cur: paras.append(cur); cur = ""
+        if cur.endswith("-") and re.match(r"[a-z]", t):
+            word = re.search(r"(\w+)-$", cur).group(1)
+            cur = cur + t if word.lower() in KEEP_HYPHEN else cur[:-1] + t
+        else:
+            cur = (cur + " " + t).strip()
+    paras.append(cur)
+    text = "\n\n".join(re.sub(r"\s+", " ", p) for p in paras)
+    for a, b in POWER_FIX:
+        assert text.count(a) == 1, a
+        text = text.replace(a, b)
+    text = re.sub(r"_ _", " ", text)
+    paras = text.split("\n\n")
+    notes = [(1, "Paul Gottfried, “Power is Coercion: a Response to Claes Ryn,” _Humanitas_, XIV, no. 1 (2001), 96-99; references to this article hereinafter cited in the text as “PIC.”"),
+             (2, "Claes G. Ryn, “Dimensions of Power: The Transformation of Liberalism and the Limits of ‘Politics,’” _Humanitas_ XIII, no. 2 (2000), 4-27; references to this article hereinafter cited in the text as “DP.”")]
+    write("ryn-broader-subtler-view-of-power", {
+        "title": "A Broader, Subtler View of Power",
+        "author": "Claes G. Ryn",
+        "language": "English",
+        "written": "published in Humanitas, vol. XIV, no. 1 (2001)",
+        "edition": "*Humanitas*, vol. XIV, no. 1 (2001), 100–107",
+        "rights": "© 2001 National Humanities Institute. All rights reserved; republished.",
+        "rightsShort": "© 2001 National Humanities Institute, republished",
+        "headnote": "Ryn’s reply, in a Dialogue on Power, to Paul Gottfried’s “Power is Coercion: A Response to Claes Ryn,” which answered Ryn’s article “Dimensions of Power” in the previous volume. Ryn argues that political power cannot be understood apart from the moral, intellectual, and aesthetic life of a society, and that rulers and ruled are bound by a give-and-take that a theory of power as coercion leaves out.",
+        "source": "https://nhinet.org/ryn14-1.pdf",
+        "sourceName": "National Humanities Institute",
+        "parts": [{"heading": "A Broader, Subtler View of Power", "chapters": [{"label": "", "paras": paras}]},
+                  {"heading": "Notes", "kind": "notes", "chapters": [{"label": "", "note": n, "paras": [t]} for n, t in notes]}],
+    })
+
+
+KEEP_HYPHEN = {"give", "all"}      # line-end hyphens that belong to the word (give-and-take, all-encompassing)
+POWER_FIX = [("w ho think along sim ilar lines", "who think along similar lines")]
+
+
 if __name__ == "__main__":
-    failed(); transcendence()
+    failed(); transcendence(); power()

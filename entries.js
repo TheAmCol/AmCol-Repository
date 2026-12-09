@@ -1391,9 +1391,8 @@ window.ENTRIES = [
     date: "2001",
     year: 2001,
     kind: "Essay",
-    note: "Ryn’s reply to Paul Gottfried in Humanitas, arguing that power is more than government coercion and that culture and ideas shape a society more deeply than political elites do.",
-    source: "National Humanities Institute",
-    url: "https://nhinet.org/ryn14-1.pdf"
+    note: "Ryn’s reply to Paul Gottfried in Humanitas, arguing that power is more than government coercion and that culture and ideas shape a society more deeply than political elites do. Full text on this site.",
+    onsite: "ryn-broader-subtler-view-of-power"
   },
   {
     section: "realizing",
@@ -1421,7 +1420,7 @@ window.ENTRIES = [
   },
   {
     section: "realizing",
-    title: "The Failure of American Conservatism: And the Road Not Taken",
+    title: "The Failure of American Conservatism & the Road Not Taken",
     author: "Claes G. Ryn",
     date: "March 2023",
     year: 2023,
