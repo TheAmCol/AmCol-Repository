@@ -1472,6 +1472,62 @@ window.ENTRIES = [
       "kind": "Book",
       "note": "Babbitt’s political book: a free society depends on leaders and citizens who practice the ‘inner check,’ and without it democracy drifts toward imperialism. Includes his chapter on Burke and the moral imagination. Full text on this site.",
       "onsite": "democracy-and-leadership"
+  },
+  {
+      "section": "realizing",
+      "title": "Two Cheers for Capitalism",
+      "book": true,
+      "author": "Irving Kristol",
+      "date": "1978",
+      "year": 1978,
+      "kind": "Book",
+      "note": "Kristol’s essays on corporate capitalism, the “new class” of intellectuals and bureaucrats hostile to business, and why bourgeois capitalism deserves two cheers but not three.",
+      "source": "Internet Archive",
+      "url": "https://archive.org/details/twocheersforcapi00irvi"
+  },
+  {
+      "section": "realizing",
+      "title": "Neoconservatism: The Autobiography of an Idea",
+      "book": true,
+      "author": "Irving Kristol",
+      "date": "1995",
+      "year": 1995,
+      "kind": "Book",
+      "note": "Kristol’s own selection of his essays, with an autobiographical memoir tracing his path from Trotskyist youth to the “godfather” of neoconservatism.",
+      "source": "Internet Archive",
+      "url": "https://archive.org/details/neoconservatisma00kris"
+  },
+  {
+      "section": "realizing",
+      "title": "The Neoconservative Persuasion: Selected Essays, 1942–2009",
+      "book": true,
+      "author": "Irving Kristol",
+      "date": "2011",
+      "year": 2011,
+      "kind": "Book",
+      "note": "A posthumous collection, introduced by Gertrude Himmelfarb, of essays spanning Kristol’s career, most of them never before gathered in a book.",
+      "source": "Internet Archive",
+      "url": "https://archive.org/details/isbn_9780465022236"
+  },
+  {
+      "section": "realizing",
+      "title": "The Welfare State’s Spiritual Crisis",
+      "author": "Irving Kristol",
+      "date": "February 3, 1997",
+      "year": 1997,
+      "kind": "Essay",
+      "note": "Kristol on the deepest crisis of the welfare state: a spiritual one, in which security replaces self-government and the citizen becomes a subject. Full text on this site.",
+      "onsite": "kristol-welfare-states-spiritual-crisis"
+  },
+  {
+      "section": "realizing",
+      "title": "The Emerging American Imperium",
+      "author": "Irving Kristol",
+      "date": "August 18, 1997",
+      "year": 1997,
+      "kind": "Essay",
+      "note": "Kristol on how the United States slid, almost absent-mindedly, into an “imperium” over Europe, Latin America, and Southeast Asia, and on its thin moral substance. Full text on this site.",
+      "onsite": "kristol-emerging-american-imperium"
   }
 ];
 
