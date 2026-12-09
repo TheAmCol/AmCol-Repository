@@ -1359,9 +1359,8 @@ window.ENTRIES = [
     date: "Winter 1996",
     year: 1996,
     kind: "Essay",
-    note: "From Modern Age: many intellectual conservatives, Ryn argues, have a thinly veiled disdain for philosophy and the arts, and so left the culture that shapes society to their opponents.",
-    source: "National Humanities Institute",
-    url: "https://nhinet.org/failed-mob-new.htm"
+    note: "From Modern Age: many intellectual conservatives, Ryn argues, have a thinly veiled disdain for philosophy and the arts, and so left the culture that shapes society to their opponents. Full text on this site.",
+    onsite: "ryn-conservatives-failed-the-culture"
   },
   {
     section: "realizing",
@@ -1382,9 +1381,8 @@ window.ENTRIES = [
     date: "1999",
     year: 1999,
     kind: "Essay",
-    note: "From Humanitas: Ryn argues that Plato’s political idealism, which measures politics against an unattainable perfection, has fostered a lasting misunderstanding of moral good in politics.",
-    source: "National Humanities Institute",
-    url: "https://nhinet.org/ryn12-2-mob-new.htm"
+    note: "From Humanitas: Ryn argues that Plato’s political idealism, which measures politics against an unattainable perfection, has fostered a lasting misunderstanding of moral good in politics. Full text on this site.",
+    onsite: "ryn-politics-of-transcendence"
   },
   {
     section: "realizing",
