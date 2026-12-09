@@ -253,6 +253,36 @@ window.ENTRIES = [
   },
   {
     section: "realizing",
+    title: "The Federalist Papers No. 47: The Particular Structure of the New Government and the Distribution of Power Among Its Different Parts",
+    author: "James Madison",
+    date: "January 30, 1788",
+    year: 1788,
+    kind: "Essay",
+    note: "Madison on the separation of powers: what Montesquieu meant by the maxim, how far the state constitutions keep it, and why the Constitution does not violate it. Full text on this site.",
+    onsite: "federalist-47"
+  },
+  {
+    section: "realizing",
+    title: "The Federalist Papers No. 48: These Departments Should Not Be So Far Separated as to Have No Constitutional Control Over Each Other",
+    author: "James Madison",
+    date: "February 1, 1788",
+    year: 1788,
+    kind: "Essay",
+    note: "Madison on why “parchment barriers” cannot keep the branches apart, and why in a republic it is the legislature’s ambition the people must guard against most. Full text on this site.",
+    onsite: "federalist-48"
+  },
+  {
+    section: "realizing",
+    title: "The Federalist Papers No. 49: Method of Guarding Against the Encroachments of Any One Department of Government by Appealing to the People Through a Convention",
+    author: "James Madison",
+    date: "February 2, 1788",
+    year: 1788,
+    kind: "Essay",
+    note: "Madison answers Jefferson’s proposal to settle disputes between the branches by calling conventions of the people, warning that frequent appeals would unsettle the veneration a government needs. Full text on this site.",
+    onsite: "federalist-49"
+  },
+  {
+    section: "realizing",
     title: "The Federalist Papers No. 51: The Structure of the Government Must Furnish the Proper Checks and Balances Between the Different Departments",
     author: "James Madison",
     date: "February 6, 1788",
