@@ -1322,6 +1322,16 @@ window.ENTRIES = [
     note: "Hazony argues that Anglo-American conservatism is not classical liberalism but a distinct tradition, traced from English common law through the American Founding, and sets out the principles of national conservatism.",
     source: "Regnery Gateway",
     url: "https://www.simonandschuster.com/books/Conservatism/Yoram-Hazony/9781684511105"
+  },
+  {
+    section: "realizing",
+    title: "Introducing the Contract with America",
+    author: "Newt Gingrich",
+    date: "September 22, 1994",
+    year: 1994,
+    kind: "Speech",
+    note: "Gingrich’s House speech, five days before the Capitol steps signing, reading out the Contract’s ten bills, from the balanced budget amendment and welfare reform to term limits, and calling for a campaign of ideas. Excerpt from the Congressional Record. Full text on this site.",
+    onsite: "contract-with-america"
   }
 ];
 
