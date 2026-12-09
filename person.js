@@ -43,6 +43,16 @@
     $("p-schools-row").hidden = false;
   }
   $("p-map").href = "map.html#" + p.id;
+  // Why this person matters (blurbs.js)
+  var blurb = (window.BLURBS || {})[p.id];
+  if (blurb) {
+    // _Title_ marks a title in italics; built as text nodes, never as HTML
+    blurb.split(/(_[^_]+_)/).forEach(function (part) {
+      if (/^_[^_]+_$/.test(part)) { var em = document.createElement("em"); em.textContent = part.slice(1, -1); $("p-blurb").appendChild(em); }
+      else if (part) $("p-blurb").appendChild(document.createTextNode(part));
+    });
+    $("about-blurb").hidden = false;
+  }
   Array.prototype.forEach.call(document.querySelectorAll(".p-short"), function (n) { n.textContent = p.short || last; });
 
   // Content from them (author), and about them (named in the title or note)
