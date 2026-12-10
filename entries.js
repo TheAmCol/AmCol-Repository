@@ -1635,9 +1635,8 @@ window.ENTRIES = [
     "date": "1961",
     "year": 1961,
     "kind": "Book",
-    "note": "An attack on the city planning and urban renewal of its day: Jacobs shows how sidewalks, mixed uses, short blocks, and old buildings keep a city safe and alive, and how the planners' clean schemes destroyed the order they could not see.",
-    "source": "Internet Archive",
-    "url": "https://archive.org/details/deathlifeofgre00jaco"
+    "note": "An attack on the city planning and urban renewal of its day: Jacobs shows how sidewalks, mixed uses, short blocks, and old buildings keep a city safe and alive, and how the planners' clean schemes destroyed the order they could not see. Full text on this site.",
+    "onsite": "the-death-and-life-of-great-american-cities"
 },
 {
     "section": "realizing",

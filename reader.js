@@ -146,6 +146,10 @@
           } else if (p.type === "table") {
             // kept exactly as printed; not read aloud
             var pre = el("pre", "reader-table", p.text); pre.setAttribute("aria-label", "Table"); c.appendChild(pre);
+          } else if (p.type === "figure") {
+            // a drawing from the book, cut from the scan; not read aloud
+            var fig = el("figure", "reader-figure"), img = document.createElement("img");
+            img.src = p.src; img.alt = p.alt || ""; img.loading = "lazy"; fig.appendChild(img); c.appendChild(fig);
           }
         });
         sec.appendChild(c);

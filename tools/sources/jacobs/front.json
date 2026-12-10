@@ -1,0 +1,63 @@
+[
+ {
+  "heading": "Dedication",
+  "kind": "front",
+  "chapters": [
+   {
+    "label": "",
+    "paras": [
+     {
+      "type": "verse",
+      "lines": [
+       "To New York City",
+       "where I came to seek my fortune",
+       "and found it by finding",
+       "Bob, Jimmy, Ned and Mary",
+       "for whom this book is written too"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "heading": "Acknowledgment",
+  "kind": "front",
+  "chapters": [
+   {
+    "label": "",
+    "paras": [
+     "So many scores of persons helped me with this book, wittingly and unwittingly, that I shall never fully be able to acknowledge the appreciation I owe and feel. In particular I am grateful for information, aid or criticism given by the following persons: Saul Alinsky, Norris C. Andrews, Edmund Bacon, June Blythe, John Decker Butzner, Jr., Henry Churchill, Grady Clay, William C. Crow, Vernon De Mars, Monsignor John J. Egan, Charles Farnsley, Carl Feiss, Robert B. Filley, Mrs. Rosario Folino, Chadbourne Gilpatric, Victor Gruen, Frank Havey, Goldie Hoffman, Frank Hotchkiss, Leticia Kent, William H. Kirk, Mr. and Mrs. George Kostritsky, Jay Landesman, The Rev. Wilbur C. Leach, Glennie M. Lenear, Melvin F. Levine, Edward Logue, Ellen Lurie, Elizabeth Manson, Roger Montgomery, Richard Nelson, Joseph Passonneau, Ellen Perry, Rose Porter, Ansel Robison, James W. Rouse, Samuel A. Spiegel, Stanley B. Tankel, Jack Volkman, Robert C. Weinberg, Erik Wensberg, Henry Whitney, William H. Whyte, Jr., William Wilcox, Mildred Zucker, Beda Zwicker. None of these people is, of course, responsible for what I have written; indeed, some disagree heartily with my point of view but have helped me generously nevertheless.",
+     "I am grateful also to the Rockefeller Foundation for the financial support which made my research and writing possible, to the New School for Social Research for its hospitality, and to Douglas Haskell, the Editor of _Architectural Forum_, for his encouragement and forbearance. Most of all I am grateful to my husband, Robert H. Jacobs, Jr.; by this time I do not know which ideas in this book are mine and which are his.",
+     "Jane Jacobs"
+    ]
+   }
+  ]
+ },
+ {
+  "heading": "Illustrations",
+  "kind": "front",
+  "chapters": [
+   {
+    "label": "",
+    "paras": [
+     "The scenes that illustrate this book are all about us. For illustrations, please look closely at real cities. While you are looking, you might as well also listen, linger and think about what you see."
+    ]
+   }
+  ]
+ },
+ {
+  "heading": "Epigraph",
+  "kind": "front",
+  "chapters": [
+   {
+    "label": "",
+    "paras": [
+     "“Until lately the best thing that I was able to think of in favor of civilization, apart from blind acceptance of the order of the universe, was that it made possible the artist, the poet, the philosopher, and the man of science. But I think that is not the greatest thing. Now I believe that the greatest thing is a matter that comes directly home to us all. When it is said that we are too much occupied with the means of living to live, I answer that the chief worth of civilization is just that it makes the means of living more complex; that it calls for great and combined intellectual efforts, instead of simple, uncoordinated ones, in order that the crowd may be fed and clothed and housed and moved from place to place. Because more complex and intense intellectual efforts mean a fuller and richer life. They mean more life. Life is an end in itself, and the only question as to whether it is worth living is whether you have enough of it.",
+     "“I will add but a word. We are all very near despair. The sheathing that floats us over its waves is compounded of hope, faith in the unexplainable worth and sure issue of effort, and the deep, sub-conscious content which comes from the exercise of our powers.”",
+     "Oliver Wendell Holmes, Jr."
+    ]
+   }
+  ]
+ }
+]

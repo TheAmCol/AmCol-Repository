@@ -10,7 +10,7 @@ Reads texts/<id>.js (and its cover, if it has one) and writes
 Run it again whenever the text or cover changes.
 
 Text conventions (as in texts/*.js): paragraphs are strings, or {"type": "verse",
-"lines": [...]} or {"type": "table", "text": ...}; _underscores_ mark italics; [12]
+"lines": [...]} or {"type": "table", "text": ...} or {"type": "figure", "src": ..., "alt": ...}; _underscores_ mark italics; [12]
 marks note 12, kept in a part with "kind": "notes".
 """
 import json, os, re, subprocess, sys, tempfile
@@ -50,6 +50,7 @@ def txt_block(b, first_note=None):
         return ("[%d] " % first_note if first_note else "") + deitalic(b)
     if b["type"] == "verse":
         return ("[%d]\n" % first_note if first_note else "") + "\n".join("    " + deitalic(l) for l in b["lines"])
+    if b["type"] == "figure": return "[Figure: %s]" % b.get("alt", "")
     return ("[%d]\n" % first_note if first_note else "") + b["text"]
 def build_txt():
     L = [T["title"].upper()]
@@ -84,6 +85,7 @@ def md_inline(s):
 def md_block(b, indent=""):
     if isinstance(b, str): return indent + md_inline(b)
     if b["type"] == "verse": return "\n".join(indent + "| " + md_inline(l) for l in b["lines"])
+    if b["type"] == "figure": return indent + "![%s](%s)" % (md_inline(b.get("alt", "")), os.path.join(SITE, b["src"]))
     return "\n".join(indent + l for l in (["```"] + b["text"].split("\n") + ["```"]))
 def build_epub():
     with tempfile.TemporaryDirectory() as d:
@@ -181,6 +183,12 @@ def build_pdf():
     def flow(b, style=body, vstyle=verse):
         if isinstance(b, str): return Paragraph(rich(b), style)
         if b["type"] == "verse": return Paragraph("<br/>".join(rich(l) for l in b["lines"]), vstyle)
+        if b["type"] == "figure":
+            from reportlab.platypus import Image as RLImage
+            png = os.path.join(__import__("tempfile").gettempdir(), os.path.basename(b["src"]) + ".png")
+            im = Image.open(os.path.join(SITE, b["src"])); im.save(png)
+            w = 3.6 * inch; h = w * im.height / im.width
+            return RLImage(png, width=w, height=h)
         return Preformatted(b["text"], table)
 
     class Part(Paragraph):

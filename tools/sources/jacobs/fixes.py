@@ -1,0 +1,53 @@
+# Corrections to the OCR, checked against the page images. (wrong, right)
+FIX = [
+    ("M.LT.", "M.I.T."),
+    ("curious: thing", "curious thing"), ("the: dead end", "the dead end"),
+    ("surveillance. for child rearing", "surveillance for child rearing"),
+    ("planners’-—have", "planners’—have"), ("Back-~of-the-Yards", "Back-of-the-Yards"),
+    ("know]-", "knowl-"), ("knowl-edge", "knowledge"), ("I¢ave", "leave"), ("al-W0St", "almost"), ("W0St", "most"),
+    ("legit~ imate", "legitimate"), ("legit~imate", "legitimate"), ("insen: sitive", "insensitive"), ("insen:sitive", "insensitive"),
+    ("popu-Jarity", "popularity"), ("Jandlord", "landlord"), ("school’ children", "school children"),
+    ("a’ cabinetmaker", "a cabinetmaker"), ("and‘ potential", "and potential"), ("i7 certain", "in certain"),
+    ("9 or ro o’clock", "9 or 10 o’clock"), ("make a jg,", "make a jog,"), ("down.-", "down."),
+    ("gudranteed", "guaranteed"), ("accemmodate", "accommodate"), ("seers to be Paul", "seems to be Paul"),
+    ("of. vehicles", "of vehicles"), ("teporter", "reporter"), ("puildings Department", "Buildings Department"),
+    ("imberent", "inherent"), ("wnless", "unless"), ("unslims", "unslums"), ("“Gdeally”", "“ideally”"),
+    ("aim—-stores", "aim—stores"), ("——and", "—and"), ("lenders~-", "lenders—"), ("popula-~", "popula-"),
+    ("as much as go percent", "as much as 90 percent"), ("back on ggth Street", "back on 99th Street"),
+    ("T’m not to get", "I’m not to get"), ("Gdeally", "ideally"),
+    ("‘“‘CBD’s”", "“CBD’s”"), ("“‘prome-", "“prome-"), ("“‘highdensityandovercrowding.”", "“highdensityandovercrowding.”"),
+    ("‘“‘city.”", "“city.”"), ("“‘intelli-", "“intelli-"), ("“‘unaverage”", "“unaverage”"), ("‘‘a department", "“a department"),
+    ("‘‘situations", "“situations"), ("honor”’—", "honor”—"),
+    ("ArchitecturalForum", "Architectural Forum"), ("CommunityAppearance", "Community Appearance"),
+    ("Governmnent", "Government"), ("Imageof", "Image of"), ("Jeisured", "leisured"), ("Lowisville", "Louisville"),
+    ("Manahattan", "Manhattan"), ("RetailLocations", "Retail Locations"), ("TheImage", "The Image"),
+    ("aMetropolis", "a Metropolis"), ("_adboc_", "_ad hoc_"), ("_ad boc_", "_ad hoc_"), ("small businesses. -", "small businesses."), ("adboc", "ad hoc"), ("boc purposes", "hoc purposes"), ("“an some dark and foreboding", "“in some dark and foreboding"), ("amongthose", "among those"),
+    ("andPleasures", "and Pleasures"), ("andof", "and of"), ("areable", "are able"), ("asesthetic", "as esthetic"),
+    ("basbeen", "has been"), ("bebaves", "behaves"), ("becauseof", "because of"), ("beimg", "being"),
+    ("billiondollars", "billion dollars"), ("borderirig", "bordering"), ("buman", "human"), ("cannotbe", "cannot be"),
+    ("carryingon", "carrying on"), ("catclysmic", "cataclysmic"), ("changeis", "change is"), ("cifculating", "circulating"),
+    ("closegtained", "close-grained"), ("criminoligist", "criminologist"), ("cught", "ought"),
+    ("denseconcentration", "dense concentration"), ("diverseuses", "diverse uses"), ("exceptionaltreatment", "exceptional treatment"),
+    ("for'example", "for example"), ("forufying", "fortifying"), ("he'said", "he said"), (" hemselves", " themselves"),
+    ("interrelatedinto", "interrelated into"), ("itsinternal", "its internal"), ("late'in", "late in"), ("lossis", "loss is"),
+    ("muxture", "mixture"), ("necessaril ", "necessarily "), ("neighborhcod", "neighborhood"), ("neighborhocd", "neighborhood"),
+    ("nineteeth", "nineteenth"), ("ofCities", "of Cities"), ("ofart", "of art"), ("matter-offactly", "matter-of-factly"),
+    ("ofold", "of old"), ("ofpopulation", "of population"), ("preduminately", "predominately"), ("primaryfunction", "primary function"),
+    ("progesss", "progress"), ("rurned", "turned"), ("schedulesand", "schedules and"), ("smali", "small"),
+    ("streetsand", "streets and"), ("systemof", "system of"), ("takenout", "taken out"), ("thanthey", "than they"),
+    ("thatvary", "that vary"), ("theMotor", "the Motor"), ("theTown", "the Town"), ("theconditions", "the conditions"),
+    ("theirthinking", "their thinking"), ("thepresence", "the presence"), ("tiesof", "ties of"), ("visual'street", "visual street"),
+    ("about the re. . .", "about the fire . . ."), ("statistical methods old the key", "statistical methods hold the key"),
+    ("_imediately_", "_im_mediately"),
+    ("manyfaceted", "many-faceted"), ("onesidedly", "one-sidedly"),
+    ("public understandi Before", "public understanding. Before"), ("value of public understandi", "value of public understanding."), ("difficulty of ' understanding", "difficulty of understanding"),
+    ("for’example", "for example"), ("he’said", "he said"), ("late’in", "late in"), ("visual’street", "visual street"),
+    ("_Jook_", "_look_"), ("«annot", "cannot"), ("socie~ ties", "societies"), ("_[seven_ or", "[_seven_ or"),
+    (" | ", " "), (" |", ""), ("| ", ""), (" ©", ""), (". . « It", ". . . It"),
+]
+import json as _json, os as _os
+# Where each note is linked from (the scan lost most of the book's * and † marks): keyed by the note's first
+# 40 characters; ("after", text) puts the mark right after the text, ("sent", text) at the end of the sentence
+# that begins with it, ("para", text) at the end of the paragraph that contains it.
+ANCHORS = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "anchors.json"), encoding="utf-8"))
+WORDS = {"keep_hyphen": set()}
