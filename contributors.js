@@ -72,6 +72,7 @@ window.CONTRIBUTORS = [
   { id: "kristol",      name: "Irving Kristol",          born: 1920, died: 2009, society: "United States",                                  place: "Brooklyn, New York",             lat: 40.678, lon: -73.944 },
   { id: "nisbet",      name: "Robert Nisbet",           born: 1913, died: 1996, society: "United States",                           place: "Los Angeles, California",             lat: 34.052, lon: -118.244 },
   { id: "viereck",     name: "Peter Viereck",           born: 1916, died: 2006, society: "United States",                           place: "New York City",                       lat: 40.739, lon: -73.990 },
+  { id: "jacobs",      name: "Jane Jacobs",             born: 1916, died: 2006, society: "United States and Canada",                place: "Scranton, Pennsylvania",              lat: 41.409, lon: -75.662 },
   { id: "kirk",        name: "Russell Kirk",            born: 1918, died: 1994, society: "United States (Michigan)",                place: "Plymouth, Michigan",                  lat: 42.371, lon: -83.470 },
   { id: "schlafly",     name: "Phyllis Schlafly",        born: 1924, died: 2016, society: "United States",                                  place: "St. Louis, Missouri",            lat: 38.627, lon: -90.199 },
   { id: "thatcher",     name: "Margaret Thatcher, Baroness Thatcher",       born: 1925, died: 2013, society: "United Kingdom",                                 place: "Grantham, Lincolnshire",         lat: 52.912, lon: -0.642 },
@@ -109,7 +110,7 @@ window.CONTRIBUTORS.sort(function (a, b) { return (a.born == null ? Infinity : a
 
 // Every portrait lives at images/painted/<id>.webp. ASSET_VERSION is set by tools/stamp_versions.py
 // so browsers fetch new portraits after an update instead of reusing old copies.
-window.ASSET_VERSION = "bb094dfe";
+window.ASSET_VERSION = "6de11825";
 window.CONTRIBUTORS.forEach(function (p) { if (!p.image) p.image = "images/painted/" + p.id + ".webp?v=" + window.ASSET_VERSION; });
 
 // Life dates as shown on the site: "1729–1797", "1938–", "106–43 BC", "c. 470–399 BC"
@@ -214,5 +215,6 @@ window.ACTIVE_IN = {
   "will": ["USA"],
   "sobran": ["USA"],
   "ryn": ["SWE", "USA"],                  // Sweden; Catholic University of America, Washington
+  "jacobs": ["USA", "CAN"],               // Greenwich Village, New York, until 1968; Toronto thereafter
   "hazony": ["ISR", "USA"]                // raised in New Jersey; Jerusalem; the National Conservatism conferences
 };

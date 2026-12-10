@@ -1626,6 +1626,65 @@ window.ENTRIES = [
     "kind": "Book",
     "note": "Some three hundred short passages from Burke's speeches, letters, and writings, from taste and the sublime to party, the colonies, India, and the French Revolution, with an introductory essay. Lightly modernized and annotated by William H. Gross; full text on this site.",
     "onsite": "burke-first-principles"
+},
+{
+    "section": "realizing",
+    "title": "The Death and Life of Great American Cities",
+    "book": true,
+    "author": "Jane Jacobs",
+    "date": "1961",
+    "year": 1961,
+    "kind": "Book",
+    "note": "An attack on the city planning and urban renewal of its day: Jacobs shows how sidewalks, mixed uses, short blocks, and old buildings keep a city safe and alive, and how the planners' clean schemes destroyed the order they could not see.",
+    "source": "Internet Archive",
+    "url": "https://archive.org/details/deathlifeofgre00jaco"
+},
+{
+    "section": "realizing",
+    "title": "The Economy of Cities",
+    "book": true,
+    "author": "Jane Jacobs",
+    "date": "1969",
+    "year": 1969,
+    "kind": "Book",
+    "note": "How cities grow by adding new work to old, and why economic life begins in cities rather than in the countryside.",
+    "source": "Internet Archive",
+    "url": "https://archive.org/details/economyofcities00jacorich"
+},
+{
+    "section": "realizing",
+    "title": "Systems of Survival: A Dialogue on the Moral Foundations of Commerce and Politics",
+    "book": true,
+    "author": "Jane Jacobs",
+    "date": "1992",
+    "year": 1992,
+    "kind": "Book",
+    "note": "A dialogue setting out two moral codes, the commercial and the guardian, each sound in its own sphere, and the corruption that follows when either is carried into the other's.",
+    "source": "Internet Archive",
+    "url": "https://archive.org/details/systemsofsurviva0000jaco"
+},
+{
+    "section": "realizing",
+    "title": "Dark Age Ahead",
+    "book": true,
+    "author": "Jane Jacobs",
+    "date": "2004",
+    "year": 2004,
+    "kind": "Book",
+    "note": "Jacobs's last book: five pillars of North American culture, from family and community to higher education and science, are decaying, and a culture that loses them may forget even that they existed.",
+    "source": "Internet Archive",
+    "url": "https://archive.org/details/darkageahead00jaco"
+},
+{
+    "section": "realizing",
+    "title": "Cobblestone Conservative",
+    "author": "Austin Bramwell",
+    "date": "October 5, 2011",
+    "year": 2011,
+    "kind": "Essay",
+    "note": "How Jane Jacobs saved New York City's soul. On the fiftieth anniversary of The Death and Life of Great American Cities, Bramwell, an admirer though not an uncritical one, considers what conservatives can learn from her.",
+    "source": "The American Conservative",
+    "url": "https://www.theamericanconservative.com/cobblestone-conservative/"
 }
 ];
 

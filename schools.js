@@ -56,7 +56,7 @@ window.SCHOOLS = [
     schools: [
       { id: "burkean-america", name: "Burkean",
         about: "North American heirs of Burke's prudence and respect for inherited institutions.",
-        members: ["alaman", "nisbet", "viereck", "kirk", "sowell", "hazony"] },
+        members: ["alaman", "nisbet", "viereck", "kirk", "sowell", "hazony", "jacobs"] },
       { id: "liberal-conservative-america", name: "Liberal Conservative",
         about: "Friends of liberty who found in America both its promise and its danger: that equality and majority rule, without religion, mores, and local self-government, lead to a soft despotism.",
         members: ["tocqueville", "kuehnelt-leddihn"] },
