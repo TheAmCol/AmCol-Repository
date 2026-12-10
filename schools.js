@@ -30,7 +30,7 @@ window.SCHOOLS = [
         members: ["maistre", "dostoevsky", "schmitt", "carlyle", "strauss", "voegelin"] },
       { id: "conservative-revolution", name: "Conservative Revolution",
         about: "German thinkers between the wars who sought a new order beyond both liberalism and the old monarchy.",
-        members: ["schmitt", "junger"] },
+        members: ["schmitt", "junger", "jung-edgar", "heidegger"] },
       { id: "one-nation", name: "One-Nation Toryism",
         about: "British Toryism of national unity and of the duty the governing owe the governed, named from Disraeli's “two nations” of rich and poor.",
         members: ["disraeli", "powell"] },
@@ -39,7 +39,7 @@ window.SCHOOLS = [
         members: ["maistre"] },
       { id: "christian-europe", name: "Christian",
         about: "Thinkers for whom the defense of order rests on Christian faith.",
-        members: ["maistre", "newman", "dostoevsky", "chesterton", "eliot", "lewis", "kuehnelt-leddihn", "augustine"] },
+        members: ["maistre", "newman", "dostoevsky", "chesterton", "eliot", "lewis", "kuehnelt-leddihn", "augustine", "aquinas", "leibniz"] },
       { id: "statesmen-europe", name: "Prudent Statesman",
         about: "Statesmen who governed with practical wisdom and restraint.",
         members: ["cato-elder", "cicero", "cato-younger", "peel", "disraeli", "bismarck", "powell", "thatcher"] },
@@ -48,7 +48,7 @@ window.SCHOOLS = [
         members: ["carlyle", "dostoevsky", "chesterton", "eliot", "lewis", "junger", "disraeli", "newman", "santayana", "frost"] },
       { id: "legal-europe", name: "Legal",
         about: "Judges and legal thinkers.",
-        members: ["stephen", "schmitt", "cicero"] }
+        members: ["stephen", "schmitt", "cicero", "aquinas", "finnis"] }
     ]
   },
   {
@@ -56,7 +56,7 @@ window.SCHOOLS = [
     schools: [
       { id: "burkean-america", name: "Burkean",
         about: "North American heirs of Burke's prudence and respect for inherited institutions.",
-        members: ["alaman", "nisbet", "viereck", "kirk", "sowell", "hazony", "jacobs"] },
+        members: ["alaman", "nisbet", "viereck", "kirk", "sowell", "hazony", "jacobs", "huntington"] },
       { id: "liberal-conservative-america", name: "Liberal Conservative",
         about: "Friends of liberty who found in America both its promise and its danger: that equality and majority rule, without religion, mores, and local self-government, lead to a soft despotism.",
         members: ["tocqueville", "kuehnelt-leddihn"] },
@@ -77,7 +77,7 @@ window.SCHOOLS = [
         members: ["burnham", "francis"] },
       { id: "neoconservative", name: "Neoconservative",
         about: "Former liberals and leftists who turned to conservatism from the 1960s on.",
-        members: ["kristol", "kirkpatrick", "moynihan"] },
+        members: ["kristol", "kirkpatrick", "moynihan", "wilson-james-q"] },
       { id: "straussian", name: "Straussian",
         about: "Leo Strauss, his students, and those he shaped: a return to the classical political philosophers against modern relativism and historicism.",
         members: ["strauss", "kristol"] },
@@ -86,7 +86,7 @@ window.SCHOOLS = [
         members: ["babbitt", "eliot", "ryn"] },
       { id: "christian-america", name: "Christian",
         about: "Thinkers for whom the defense of order rests on Christian faith.",
-        members: ["alaman", "kirk", "schlafly", "cassius-clay", "buckley", "charlie-kirk", "horn", "getatchew-haile"] },
+        members: ["alaman", "kirk", "schlafly", "cassius-clay", "buckley", "charlie-kirk", "horn", "getatchew-haile", "finnis"] },
       { id: "statesmen-america", name: "Prudent Statesman",
         about: "Statesmen who governed with practical wisdom and restraint.",
         members: ["madison", "hamilton", "alaman", "roosevelt", "taft", "cassius-clay", "macdonald", "coolidge", "goldwater", "reagan", "gingrich", "kirkpatrick", "moynihan"] },
@@ -95,7 +95,7 @@ window.SCHOOLS = [
         members: ["santayana", "cather", "frost", "viereck", "kirk"] },
       { id: "legal-america", name: "Legal",
         about: "Framers, judges, and legal thinkers.",
-        members: ["madison", "hamilton", "oconnor", "scalia", "clarence-thomas"] }
+        members: ["madison", "hamilton", "oconnor", "scalia", "clarence-thomas", "finnis"] }
     ]
   },
   {

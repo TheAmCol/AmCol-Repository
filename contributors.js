@@ -28,13 +28,20 @@ window.CONTRIBUTORS = [
   { id: "cicero",       name: "Cicero",                  born: -106, died: -43,  society: "Roman Republic",                               place: "Arpinum, Latium",                     lat: 41.648, lon: 13.611 },
   { id: "cato-younger", name: "Cato the Younger",        born: -95,  died: -46,  society: "Roman Republic",                               place: "Rome",                                lat: 41.893, lon: 12.483, search: "Cato the Younger" },
   { id: "augustine",   name: "Saint Augustine of Hippo", born: 354, died: 430, society: "Roman North Africa and Italy",            place: "Thagaste, Numidia (Souk Ahras, Algeria)", lat: 36.286, lon: 7.951, search: "Augustine", short: "Augustine" },
+  { id: "aquinas",    name: "Saint Thomas Aquinas",    born: 1225, died: 1274, society: "Italy and France",                  place: "Roccasecca, Kingdom of Sicily",       lat: 41.553, lon: 13.667, search: "Aquinas" },
+  { id: "leibniz",    name: "Gottfried Wilhelm Leibniz",born: 1646, died: 1716, society: "Germany",                           place: "Leipzig, Saxony",                     lat: 51.340, lon: 12.375 },
   { id: "burke",       name: "Edmund Burke",            born: 1729, died: 1797, society: "Ireland and Great Britain",               place: "Dublin, Ireland",                     lat: 53.347, lon: -6.260 },
   { id: "cassius-clay", name: "Cassius Marcellus Clay",  born: 1810, died: 1903, society: "United States (Kentucky)",                place: "White Hall, Madison County, Kentucky", lat: 37.795, lon: -84.338, search: "Cassius", short: "Clay" },
   { id: "macdonald",   name: "Sir John A. Macdonald",   born: 1815, died: 1891, society: "Upper Canada and the Dominion of Canada", place: "Glasgow, Scotland",                   lat: 55.861, lon: -4.251 },
   { id: "coolidge",    name: "Calvin Coolidge",         born: 1872, died: 1933, society: "United States (Vermont and Massachusetts)", place: "Plymouth Notch, Vermont",            lat: 43.535, lon: -72.739 },
   { id: "carlyle",     name: "Thomas Carlyle",          born: 1795, died: 1881, society: "Scotland and Victorian Britain",          place: "Ecclefechan, Dumfriesshire, Scotland", lat: 55.059, lon: -3.266 },
   { id: "newman",      name: "Cardinal John Henry Newman",       born: 1801, died: 1890, society: "England (Oxford and Birmingham)",         place: "City of London, England",             lat: 51.515, lon: -0.085 },
+  { id: "heidegger",  name: "Martin Heidegger",        born: 1889, died: 1976, society: "Germany",                           place: "Meßkirch, Baden",                     lat: 47.993, lon: 9.112 },
+  { id: "jung-edgar", name: "Edgar Julius Jung",       born: 1894, died: 1934, society: "Germany",                           place: "Ludwigshafen am Rhein, Bavarian Palatinate",lat: 49.477, lon: 8.445, search: "Edgar Jung" },
   { id: "kuehnelt-leddihn", name: "Erik von Kuehnelt-Leddihn", born: 1909, died: 1999, society: "Austria and the United States",    place: "Tobelbad, Styria, Austria",           lat: 46.996, lon: 15.330, search: "Kuehnelt-Leddihn" },
+  { id: "huntington", name: "Samuel P. Huntington",    born: 1927, died: 2008, society: "United States",                     place: "New York City",                       lat: 40.713, lon: -74.006 },
+  { id: "wilson-james-q",name: "James Q. Wilson",         born: 1931, died: 2012, society: "United States",                     place: "Denver, Colorado",                    lat: 39.739, lon: -104.990, search: "James Q. Wilson" },
+  { id: "finnis",     name: "John Finnis",             born: 1940,             society: "Australia, England, and the United States",place: "Adelaide, South Australia",           lat: -34.929, lon: 138.601 },
   { id: "gingrich",    name: "Newt Gingrich",           born: 1943,             society: "United States",                                  place: "Harrisburg, Pennsylvania",       lat: 40.264, lon: -76.884 },
   { id: "madison",     name: "James Madison",           born: 1751, died: 1836, society: "Virginia and the early United States",    place: "Port Conway, Virginia",               lat: 38.180, lon: -77.180 },
   { id: "hamilton",    name: "Alexander Hamilton",      born: 1755, died: 1804, approx: true, society: "British West Indies and the early United States", place: "Charlestown, Nevis",       lat: 17.138, lon: -62.624 },
@@ -109,7 +116,7 @@ window.CONTRIBUTORS.sort(function (a, b) { return (a.born == null ? Infinity : a
 
 // Every portrait lives at images/painted/<id>.webp. ASSET_VERSION is set by tools/stamp_versions.py
 // so browsers fetch new portraits after an update instead of reusing old copies.
-window.ASSET_VERSION = "1d67533a";
+window.ASSET_VERSION = "8a3d90f9";
 window.CONTRIBUTORS.forEach(function (p) { if (!p.image) p.image = "images/painted/" + p.id + ".webp?v=" + window.ASSET_VERSION; });
 
 // Life dates as shown on the site: "1729–1797", "1938–", "106–43 BC", "c. 470–399 BC"
@@ -214,5 +221,12 @@ window.ACTIVE_IN = {
   "sobran": ["USA"],
   "ryn": ["SWE", "USA"],                  // Sweden; Catholic University of America, Washington
   "jacobs": ["USA", "CAN"],               // Greenwich Village, New York, until 1968; Toronto thereafter
+  "aquinas": ["ITA", "FRA"],   // Naples, Rome, and Orvieto; the University of Paris
+  "leibniz": ["DEU", "FRA"],   // Leipzig, Mainz, Hanover; Paris, 1672–76
+  "heidegger": ["DEU"],
+  "jung-edgar": ["DEU"],
+  "huntington": ["USA"],
+  "wilson-james-q": ["USA"],
+  "finnis": ["AUS", "GBR", "USA"],   // Adelaide; Oxford, from 1962; Notre Dame, from 1995
   "hazony": ["ISR", "USA"]                // raised in New Jersey; Jerusalem; the National Conservatism conferences
 };
