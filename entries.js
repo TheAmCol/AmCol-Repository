@@ -1851,6 +1851,16 @@ window.ENTRIES = [
     "note": "Scruton's personal history of the Church of England: its Prayer Book, King James Bible, hymns, and parish churches as the keepers of English identity, and an elegy for what the national church is losing. Atlantic Books. At the Internet Archive (borrowing).",
     "source": "Internet Archive",
     "url": "https://archive.org/details/ourchurchpersona0000scru"
+},
+{
+    "section": "realizing",
+    "title": "The Meaning of Capitalism",
+    "author": "Russell Kirk",
+    "date": "May 1, 1963",
+    "year": 1963,
+    "kind": "Essay",
+    "note": "A newspaper column: \"capitalism\" is Marx's loaded word; Kirk defends instead a free economy, honest competition under moral principles, and private property, and warns that a people who are only capitalists have become inverted Marxists. Full text on this site.",
+    "onsite": "kirk-meaning-of-capitalism"
 }
 ];
 
