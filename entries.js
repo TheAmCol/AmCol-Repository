@@ -1751,6 +1751,28 @@ window.ENTRIES = [
     "note": "Berlin's essays on Vico, Hamann, and Herder, edited by Henry Hardy: three thinkers who, against the Enlightenment's faith in universal reason, insisted on history, language, faith, and the plurality of cultures. At the Internet Archive (borrowing).",
     "source": "Internet Archive",
     "url": "https://archive.org/details/threecriticsofen0000berl_z2z0"
+},
+{
+    "section": "realizing",
+    "title": "Castlereagh: Enlightened Conservative",
+    "author": "John Bew",
+    "date": "November 2011",
+    "year": 2011,
+    "kind": "Essay",
+    "note": "Bew, Castlereagh's biographer, asks why the statesman who did so much to settle Europe after Napoleon became one of the most hated figures in British and Irish politics, and argues that his mind was at once conservative and a product of the Enlightenment. History Today, vol. 61, no. 11 (subscription).",
+    "source": "History Today",
+    "url": "https://www.historytoday.com/archive/castlereagh-enlightened-conservative"
+},
+{
+    "section": "realizing",
+    "title": "The Man Who Put Europe in Order",
+    "author": "Daniel Larison",
+    "date": "April 12, 2013",
+    "year": 2013,
+    "kind": "Essay",
+    "note": "Larison reviews John Bew's life of Castlereagh and finds, beneath the villain of the Romantic poets, a pragmatic realist who sought a stable European order and shunned ideological crusades.",
+    "source": "The American Conservative",
+    "url": "https://www.theamericanconservative.com/the-man-who-put-europe-in-order/"
 }
 ];
 
