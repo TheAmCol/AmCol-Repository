@@ -107,6 +107,10 @@ window.CONTRIBUTORS = [
   { id: "will",        name: "George F. Will",          born: 1941,             society: "United States",                           place: "Champaign, Illinois",                 lat: 40.116, lon: -88.243, search: "George Will", short: "Will" },
   { id: "sobran",      name: "Joseph Sobran",           born: 1946, died: 2010, society: "United States",                           place: "Ypsilanti, Michigan",                 lat: 42.241, lon: -83.613 },
   { id: "ryn",         name: "Claes G. Ryn",            born: 1943,             society: "Sweden and the United States",            place: "Norrköping, Sweden",                  lat: 58.588, lon: 16.192, search: "Ryn" },
+  { id: "hamann",      name: "Johann Georg Hamann",     born: 1730, died: 1788, society: "Prussia",                                 place: "Königsberg, Prussia",                 lat: 54.710, lon: 20.511 },
+  { id: "herder",      name: "Johann Gottfried Herder", born: 1744, died: 1803, society: "Prussia, Livonia, and Weimar",            place: "Mohrungen, East Prussia",             lat: 53.917, lon: 19.929 },
+  { id: "spengler",    name: "Oswald Spengler",         born: 1880, died: 1936, society: "Germany",                                 place: "Blankenburg, Duchy of Brunswick",     lat: 51.790, lon: 10.955 },
+  { id: "mann",        name: "Thomas Mann",             born: 1875, died: 1955, society: "Germany, Switzerland, and the United States", place: "Lübeck, Germany",              lat: 53.866, lon: 10.686, search: "Thomas Mann" },
   { id: "hazony",      name: "Yoram Hazony",            born: 1964,             society: "Israel and the United States",            place: "Rehovot, Israel",                     lat: 31.894, lon: 34.811 },
 ];
 
@@ -116,7 +120,7 @@ window.CONTRIBUTORS.sort(function (a, b) { return (a.born == null ? Infinity : a
 
 // Every portrait lives at images/painted/<id>.webp. ASSET_VERSION is set by tools/stamp_versions.py
 // so browsers fetch new portraits after an update instead of reusing old copies.
-window.ASSET_VERSION = "8a3d90f9";
+window.ASSET_VERSION = "dd7e8acb";
 window.CONTRIBUTORS.forEach(function (p) { if (!p.image) p.image = "images/painted/" + p.id + ".webp?v=" + window.ASSET_VERSION; });
 
 // Life dates as shown on the site: "1729–1797", "1938–", "106–43 BC", "c. 470–399 BC"
@@ -228,5 +232,9 @@ window.ACTIVE_IN = {
   "huntington": ["USA"],
   "wilson-james-q": ["USA"],
   "finnis": ["AUS", "GBR", "USA"],   // Adelaide; Oxford, from 1962; Notre Dame, from 1995
+  "hamann": ["RUS@Europe", "GBR"],   // Königsberg (now Kaliningrad); London, 1757–58, where his conversion turned his thought
+  "herder": ["DEU", "LVA"],   // Riga, 1764–69 (the Fragments, Critical Forests); Bückeburg and Weimar
+  "spengler": ["DEU"],
+  "mann": ["DEU", "USA"],   // Munich; American exile, 1938–52, lecturing across the country against Hitler
   "hazony": ["ISR", "USA"]                // raised in New Jersey; Jerusalem; the National Conservatism conferences
 };

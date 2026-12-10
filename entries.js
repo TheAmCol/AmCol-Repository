@@ -1739,6 +1739,18 @@ window.ENTRIES = [
     "note": "From 1973: Voegelin read anew. Sandoz, Voegelin's student, on his teacher's recovery of political philosophy against the ideologies of the age; from the Summer 1973 issue of Modern Age.",
     "source": "Modern Age",
     "url": "https://modernagejournal.com/politicial-philosophy-in-the-age-of-ideology-voegelin-read-anew/228206/"
+},
+{
+    "section": "realizing",
+    "title": "Three Critics of the Enlightenment: Vico, Hamann, Herder",
+    "book": true,
+    "author": "Isaiah Berlin",
+    "date": "2000",
+    "year": 2000,
+    "kind": "Book",
+    "note": "Berlin's essays on Vico, Hamann, and Herder, edited by Henry Hardy: three thinkers who, against the Enlightenment's faith in universal reason, insisted on history, language, faith, and the plurality of cultures. At the Internet Archive (borrowing).",
+    "source": "Internet Archive",
+    "url": "https://archive.org/details/threecriticsofen0000berl_z2z0"
 }
 ];
 
