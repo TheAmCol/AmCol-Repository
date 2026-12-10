@@ -12,7 +12,14 @@ rgb = np.array(Image.open(src).convert("RGB")).astype(np.float32)
 ink = (765 - rgb.sum(-1)) / 3                      # 0 on white, higher where there is ink
 soft = np.clip(ink / 22, 0, 1)                     # how "non-white" each pixel is
 figure = ndi.binary_closing(soft > .2, iterations=6)
-figure = ndi.binary_fill_holes(figure)
+# Fill enclosed holes (light collars, cravats), except large ones that are bare white paper,
+# such as the gap between an arm and the body, which are background showing through
+holes = ndi.binary_fill_holes(figure) & ~figure
+hl, hn = ndi.label(holes)
+for i in range(1, hn + 1):
+    m = hl == i
+    if not (m.sum() > 2000 and soft[m].mean() < .03):
+        figure |= m
 lab, n = ndi.label(figure)
 if n > 1:
     sizes = ndi.sum(figure, lab, range(1, n + 1)); figure = lab == (1 + int(np.argmax(sizes)))
