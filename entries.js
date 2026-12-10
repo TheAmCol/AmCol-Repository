@@ -1839,6 +1839,18 @@ window.ENTRIES = [
     "kind": "Book",
     "note": "The first book of the postwar \"new conservatism\": Viereck defines conservatism as proportion, measure, and preservation through reform, and holds up Metternich, the much-maligned \"Professor\" of European union and law, against the nationalists who undid his Europe. Full text on this site.",
     "onsite": "conservatism-revisited"
+},
+{
+    "section": "realizing",
+    "title": "Our Church: A Personal History of the Church of England",
+    "book": true,
+    "author": "Sir Roger Scruton",
+    "date": "2013",
+    "year": 2013,
+    "kind": "Book",
+    "note": "Scruton's personal history of the Church of England: its Prayer Book, King James Bible, hymns, and parish churches as the keepers of English identity, and an elegy for what the national church is losing. Atlantic Books. At the Internet Archive (borrowing).",
+    "source": "Internet Archive",
+    "url": "https://archive.org/details/ourchurchpersona0000scru"
 }
 ];
 
