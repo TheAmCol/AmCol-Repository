@@ -1828,6 +1828,17 @@ window.ENTRIES = [
     "note": "A profile of Peter Viereck, the poet who helped make \"conservative\" a respectable word in postwar America, and of how the movement he named left him behind.",
     "source": "The New Yorker",
     "url": "https://www.newyorker.com/magazine/2005/10/24/the-first-conservative"
+},
+{
+    "section": "realizing",
+    "title": "Conservatism Revisited: The Revolt against Revolt, 1815–1949",
+    "book": true,
+    "author": "Peter Viereck",
+    "date": "1949",
+    "year": 1949,
+    "kind": "Book",
+    "note": "The first book of the postwar \"new conservatism\": Viereck defines conservatism as proportion, measure, and preservation through reform, and holds up Metternich, the much-maligned \"Professor\" of European union and law, against the nationalists who undid his Europe. Full text on this site.",
+    "onsite": "conservatism-revisited"
 }
 ];
 
