@@ -615,7 +615,7 @@ window.ENTRIES = [
   },
   {
     section: "realizing",
-    title: "Peter Viereck lecturing at UCLA",
+    title: "Peter Viereck lecturing at UCLA on Liberalism vs Conservatism",
     author: "Peter Viereck",
     date: "March 15, 1964",
     year: 1964,

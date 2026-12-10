@@ -35,6 +35,9 @@ text = {
     "downloads": True,
     "parts": [{"heading": "Political Confession of Faith", "chapters": [{"label": "", "paras": paras}]}],
 }
+cov = "images/covers/confession-of-faith.webp"
+if os.path.exists(os.path.join(ROOT, cov)):
+    text["cover"] = cov
 out = os.path.join(ROOT, "texts", "confession-of-faith.js")
 with open(out, "w", encoding="utf-8") as f:
     f.write("/* Built by tools/sources/metternich/build_confession.py. Public domain. */\nwindow.TEXT = " + json.dumps(text, ensure_ascii=False) + ";\n")
