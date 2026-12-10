@@ -111,6 +111,7 @@ window.CONTRIBUTORS = [
   { id: "herder",      name: "Johann Gottfried Herder", born: 1744, died: 1803, society: "Prussia, Livonia, and Weimar",            place: "Mohrungen, East Prussia",             lat: 53.917, lon: 19.929 },
   { id: "spengler",    name: "Oswald Spengler",         born: 1880, died: 1936, society: "Germany",                                 place: "Blankenburg, Duchy of Brunswick",     lat: 51.790, lon: 10.955 },
   { id: "mann",        name: "Thomas Mann",             born: 1875, died: 1955, society: "Germany, Switzerland, and the United States", place: "Lübeck, Germany",              lat: 53.866, lon: 10.686, search: "Thomas Mann" },
+  { id: "metternich",  name: "Prince Klemens von Metternich", born: 1773, died: 1859, society: "Austrian Empire",                   place: "Koblenz, Electorate of Trier",        lat: 50.356, lon: 7.594, search: "Metternich" },
   { id: "hazony",      name: "Yoram Hazony",            born: 1964,             society: "Israel and the United States",            place: "Rehovot, Israel",                     lat: 31.894, lon: 34.811 },
 ];
 
@@ -120,7 +121,7 @@ window.CONTRIBUTORS.sort(function (a, b) { return (a.born == null ? Infinity : a
 
 // Every portrait lives at images/painted/<id>.webp. ASSET_VERSION is set by tools/stamp_versions.py
 // so browsers fetch new portraits after an update instead of reusing old copies.
-window.ASSET_VERSION = "dd7e8acb";
+window.ASSET_VERSION = "5766e94f";
 window.CONTRIBUTORS.forEach(function (p) { if (!p.image) p.image = "images/painted/" + p.id + ".webp?v=" + window.ASSET_VERSION; });
 
 // Life dates as shown on the site: "1729–1797", "1938–", "106–43 BC", "c. 470–399 BC"
@@ -236,5 +237,6 @@ window.ACTIVE_IN = {
   "herder": ["DEU", "LVA"],   // Riga, 1764–69 (the Fragments, Critical Forests); Bückeburg and Weimar
   "spengler": ["DEU"],
   "mann": ["DEU", "USA"],   // Munich; American exile, 1938–52, lecturing across the country against Hitler
+  "metternich": ["AUT"],   // Vienna: foreign minister from 1809, chancellor 1821–48; the Congress of Vienna
   "hazony": ["ISR", "USA"]                // raised in New Jersey; Jerusalem; the National Conservatism conferences
 };

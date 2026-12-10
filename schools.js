@@ -42,7 +42,7 @@ window.SCHOOLS = [
         members: ["maistre", "newman", "dostoevsky", "chesterton", "eliot", "lewis", "kuehnelt-leddihn", "augustine", "aquinas", "leibniz", "hamann"] },
       { id: "statesmen-europe", name: "Prudent Statesman",
         about: "Statesmen who governed with practical wisdom and restraint.",
-        members: ["cato-elder", "cicero", "cato-younger", "peel", "disraeli", "bismarck", "powell", "thatcher"] },
+        members: ["cato-elder", "cicero", "cato-younger", "peel", "disraeli", "bismarck", "powell", "thatcher", "metternich"] },
       { id: "literary-europe", name: "Literary",
         about: "Novelists, poets, and essayists who carried the conservative imagination.",
         members: ["carlyle", "dostoevsky", "chesterton", "eliot", "lewis", "junger", "disraeli", "newman", "santayana", "frost", "mann"] },
