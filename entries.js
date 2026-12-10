@@ -546,8 +546,8 @@ window.ENTRIES = [
     date: "1921",
     year: 1921,
     kind: "Story",
-    source: "Project Gutenberg Australia",
-    url: "https://gutenberg.net.au/ebooks09/0900711h.html#ch2"
+    note: "A Gabriel Gale story: a Russian professor who preaches liberty frees a canary from its cage, a goldfish from its bowl, and at last himself from everything, and so destroys himself. Full text on this site.",
+    onsite: "the-yellow-bird"
   },
   {
     section: "realizing",
@@ -1684,6 +1684,61 @@ window.ENTRIES = [
     "note": "How Jane Jacobs saved New York City's soul. On the fiftieth anniversary of The Death and Life of Great American Cities, Bramwell, an admirer though not an uncritical one, considers what conservatives can learn from her.",
     "source": "The American Conservative",
     "url": "https://www.theamericanconservative.com/cobblestone-conservative/"
+},
+{
+    "section": "realizing",
+    "title": "Heretics",
+    "book": true,
+    "author": "G. K. Chesterton",
+    "date": "1905",
+    "year": 1905,
+    "kind": "Book",
+    "note": "Chesterton takes on the leading minds of his day, Kipling, Shaw, Wells, and others, and argues that the modern refusal to hold any settled view of the universe is itself the great heresy. Full text on this site.",
+    "onsite": "heretics"
+},
+{
+    "section": "realizing",
+    "title": "Orthodoxy",
+    "book": true,
+    "author": "G. K. Chesterton",
+    "date": "1908",
+    "year": 1908,
+    "kind": "Book",
+    "note": "The companion to Heretics: Chesterton's account of how he came, by his own road, to the Christian creed, and why he found in it the sanity, romance, and freedom that modern thought lacked. Full text on this site.",
+    "onsite": "orthodoxy"
+},
+{
+    "section": "realizing",
+    "title": "The Everlasting Man",
+    "book": true,
+    "author": "G. K. Chesterton",
+    "date": "1925",
+    "year": 1925,
+    "kind": "Book",
+    "note": "An answer to H. G. Wells's Outline of History: man is no mere animal grown clever, and Christ no mere moral teacher grown into a legend; both stand apart from the evolutionary story told of them. Full text on this site.",
+    "onsite": "the-everlasting-man"
+},
+{
+    "section": "realizing",
+    "title": "The Novels of G.K. Chesterton and C.S. Lewis",
+    "author": "Joseph Pearce",
+    "date": "July 19, 2013",
+    "year": 2013,
+    "kind": "Essay",
+    "note": "Pearce surveys the fiction of the two great apologists and shows how their novels, as much as their arguments, answer nihilism, scientism, and the overreaching state.",
+    "source": "The Imaginative Conservative",
+    "url": "https://theimaginativeconservative.org/2013/07/the-novels-of-g-k-chesterton-and-c-s-lewis.html"
+},
+{
+    "section": "realizing",
+    "title": "Political Philosophy in the Age of Ideology",
+    "author": "Ellis Sandoz",
+    "date": "1973 (republished December 8, 2026)",
+    "year": 1973,
+    "kind": "Essay",
+    "note": "From 1973: Voegelin read anew. Sandoz, Voegelin's student, on his teacher's recovery of political philosophy against the ideologies of the age; from the Summer 1973 issue of Modern Age.",
+    "source": "Modern Age",
+    "url": "https://modernagejournal.com/politicial-philosophy-in-the-age-of-ideology-voegelin-read-anew/228206/"
 }
 ];
 
