@@ -65,7 +65,7 @@ window.SCHOOLS = [
         members: ["eliot", "voegelin", "weaver", "nisbet", "viereck", "kirk", "ryn"] },
       { id: "fusionist", name: "Fusionist",
         about: "Frank Meyer's joining of traditional virtue with individual liberty, the creed of National Review's conservatism.",
-        members: ["burnham", "goldwater", "meyer", "reagan", "buckley", "novak", "will"] },
+        members: ["burnham", "goldwater", "meyer", "reagan", "buckley", "will"] },
       { id: "paleoconservative", name: "Paleoconservative",
         about: "Defenders of nation, region, and inherited culture, wary of foreign intervention and critical of neoconservatism.",
         members: ["taft", "mcdonald", "bradford", "buchanan", "gottfried", "francis", "weaver", "sobran", "ryn"] },

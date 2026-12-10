@@ -97,7 +97,6 @@ window.CONTRIBUTORS = [
   { id: "charlie-kirk", name: "Charlie Kirk",           born: 1993, died: 2025, society: "United States",                           place: "Arlington Heights, Illinois",         lat: 42.088, lon: -87.980, search: "Charlie Kirk", short: "Kirk" },
   { id: "mishima",     name: "Yukio Mishima",           born: 1925, died: 1970, society: "Japan",                                   place: "Yotsuya, Tokyo, Japan",               lat: 35.688, lon: 139.729 },
   { id: "horn",        name: "Trent Horn",              born: 1985,             society: "United States",                           place: "San Diego, California",               lat: 32.716, lon: -117.161, search: "Trent Horn", short: "Horn" },
-  { id: "novak",       name: "Robert Novak",            born: 1931, died: 2009, society: "United States",                           place: "Joliet, Illinois",                    lat: 41.525, lon: -88.082 },
   { id: "will",        name: "George F. Will",          born: 1941,             society: "United States",                           place: "Champaign, Illinois",                 lat: 40.116, lon: -88.243, search: "George Will", short: "Will" },
   { id: "sobran",      name: "Joseph Sobran",           born: 1946, died: 2010, society: "United States",                           place: "Ypsilanti, Michigan",                 lat: 42.241, lon: -83.613 },
   { id: "ryn",         name: "Claes G. Ryn",            born: 1943,             society: "Sweden and the United States",            place: "Norrköping, Sweden",                  lat: 58.588, lon: 16.192, search: "Ryn" },
@@ -110,7 +109,7 @@ window.CONTRIBUTORS.sort(function (a, b) { return (a.born == null ? Infinity : a
 
 // Every portrait lives at images/painted/<id>.webp. ASSET_VERSION is set by tools/stamp_versions.py
 // so browsers fetch new portraits after an update instead of reusing old copies.
-window.ASSET_VERSION = "d96c689c";
+window.ASSET_VERSION = "1d67533a";
 window.CONTRIBUTORS.forEach(function (p) { if (!p.image) p.image = "images/painted/" + p.id + ".webp?v=" + window.ASSET_VERSION; });
 
 // Life dates as shown on the site: "1729–1797", "1938–", "106–43 BC", "c. 470–399 BC"
@@ -211,7 +210,6 @@ window.ACTIVE_IN = {
   "clarence-thomas": ["USA"],
   "horn": ["USA"],
   "charlie-kirk": ["USA"],
-  "novak": ["USA"],
   "will": ["USA"],
   "sobran": ["USA"],
   "ryn": ["SWE", "USA"],                  // Sweden; Catholic University of America, Washington
