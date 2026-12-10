@@ -112,6 +112,7 @@ window.CONTRIBUTORS = [
   { id: "spengler",    name: "Oswald Spengler",         born: 1880, died: 1936, society: "Germany",                                 place: "Blankenburg, Duchy of Brunswick",     lat: 51.790, lon: 10.955 },
   { id: "mann",        name: "Thomas Mann",             born: 1875, died: 1955, society: "Germany, Switzerland, and the United States", place: "Lübeck, Germany",              lat: 53.866, lon: 10.686, search: "Thomas Mann" },
   { id: "metternich",  name: "Prince Klemens von Metternich", born: 1773, died: 1859, society: "Austrian Empire",                   place: "Koblenz, Electorate of Trier",        lat: 50.356, lon: 7.594, search: "Metternich" },
+  { id: "castlereagh", name: "Viscount Castlereagh",    born: 1769, died: 1822, society: "Ireland and Great Britain",               place: "Dublin, Ireland",                     lat: 53.353, lon: -6.264, search: "Castlereagh" },
   { id: "hazony",      name: "Yoram Hazony",            born: 1964,             society: "Israel and the United States",            place: "Rehovot, Israel",                     lat: 31.894, lon: 34.811 },
 ];
 
@@ -121,7 +122,7 @@ window.CONTRIBUTORS.sort(function (a, b) { return (a.born == null ? Infinity : a
 
 // Every portrait lives at images/painted/<id>.webp. ASSET_VERSION is set by tools/stamp_versions.py
 // so browsers fetch new portraits after an update instead of reusing old copies.
-window.ASSET_VERSION = "5766e94f";
+window.ASSET_VERSION = "27e16a0e";
 window.CONTRIBUTORS.forEach(function (p) { if (!p.image) p.image = "images/painted/" + p.id + ".webp?v=" + window.ASSET_VERSION; });
 
 // Life dates as shown on the site: "1729–1797", "1938–", "106–43 BC", "c. 470–399 BC"
@@ -238,5 +239,6 @@ window.ACTIVE_IN = {
   "spengler": ["DEU"],
   "mann": ["DEU", "USA"],   // Munich; American exile, 1938–52, lecturing across the country against Hitler
   "metternich": ["AUT"],   // Vienna: foreign minister from 1809, chancellor 1821–48; the Congress of Vienna
+  "castlereagh": ["GBR", "IRL", "AUT"],   // Chief Secretary for Ireland and the Act of Union, 1798–1801; Foreign Secretary, 1812–22; the Congress of Vienna
   "hazony": ["ISR", "USA"]                // raised in New Jersey; Jerusalem; the National Conservatism conferences
 };
