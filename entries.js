@@ -556,9 +556,8 @@ window.ENTRIES = [
     date: "April 1940",
     year: 1940,
     kind: "Essay",
-    note: "“Our job is to prove right here in America that democracy means, not destructive wrangling, but effective cooperation in solving our spiritual and economic problems. Can this be too much to hope from American youth?”",
-    source: "The Atlantic",
-    url: "https://www.theatlantic.com/magazine/archive/1940/04/but-im-a-conservative/304434/"
+    note: "Viereck's manifesto at twenty-three, written after the Hitler-Stalin pact: a conservatism of Law, absolute standards, and civil liberties, set against both the fellow travelers and the Liberty Leaguers, and open to economic reform. Full text on this site.",
+    onsite: "but-im-a-conservative"
   },
   {
     section: "realizing",
