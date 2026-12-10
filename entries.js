@@ -1773,6 +1773,27 @@ window.ENTRIES = [
     "note": "Larison reviews John Bew's life of Castlereagh and finds, beneath the villain of the Romantic poets, a pragmatic realist who sought a stable European order and shunned ideological crusades.",
     "source": "The American Conservative",
     "url": "https://www.theamericanconservative.com/the-man-who-put-europe-in-order/"
+},
+{
+    "section": "realizing",
+    "title": "Political Confession of Faith",
+    "author": "Prince Klemens von Metternich",
+    "date": "December 1820",
+    "year": 1820,
+    "kind": "Memorandum",
+    "note": "Metternich's secret memorandum for Tsar Alexander I, written at the Congress of Troppau: the revolutionary spirit springs from presumption, the pride of minds advancing faster than wisdom, and the monarchs must answer it by standing together for stable institutions, religion, and the laws in force. Excerpts, full text on this site.",
+    "onsite": "confession-of-faith"
+},
+{
+    "section": "realizing",
+    "title": "Solid Strategy, Limited Vision",
+    "author": "Srdja Trifkovic",
+    "date": "August 2020",
+    "year": 2020,
+    "kind": "Essay",
+    "note": "Trifkovic reviews Wolfram Siemann's Metternich: Strategist and Visionary, granting Metternich his mastery of Austria's defensive grand strategy but doubting that he was the visionary Siemann claims.",
+    "source": "Chronicles",
+    "url": "https://chroniclesmagazine.org/reviews/solid-strategy-limited-vision/"
 }
 ];
 
