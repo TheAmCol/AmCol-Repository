@@ -92,7 +92,7 @@ window.SCHOOLS = [
         members: ["madison", "hamilton", "alaman", "roosevelt", "taft", "cassius-clay", "macdonald", "coolidge", "goldwater", "reagan", "gingrich", "kirkpatrick", "moynihan"] },
       { id: "literary-america", name: "Literary",
         about: "Poets, novelists, and essayists who carried the conservative imagination.",
-        members: ["santayana", "cather", "frost", "viereck", "kirk"] },
+        members: ["santayana", "cather", "frost", "viereck", "kirk", "kerouac"] },
       { id: "legal-america", name: "Legal",
         about: "Framers, judges, and legal thinkers.",
         members: ["madison", "hamilton", "oconnor", "scalia", "clarence-thomas", "finnis"] }
