@@ -1794,6 +1794,41 @@ window.ENTRIES = [
     "note": "Trifkovic reviews Wolfram Siemann's Metternich: Strategist and Visionary, granting Metternich his mastery of Austria's defensive grand strategy but doubting that he was the visionary Siemann claims.",
     "source": "Chronicles",
     "url": "https://chroniclesmagazine.org/reviews/solid-strategy-limited-vision/"
+},
+{
+    "section": "realizing",
+    "title": "Terror and Decorum: Poems 1940–1948",
+    "book": true,
+    "author": "Peter Viereck",
+    "date": "1948",
+    "year": 1948,
+    "kind": "Book",
+    "note": "Viereck's first book of poems, published by Scribner, which won the Pulitzer Prize for Poetry in 1949. At the Internet Archive.",
+    "source": "Internet Archive",
+    "url": "https://archive.org/details/bwb_S0-BTN-566"
+},
+{
+    "section": "realizing",
+    "title": "Shame and Glory of the Intellectuals",
+    "book": true,
+    "author": "Peter Viereck",
+    "date": "1953",
+    "year": 1953,
+    "kind": "Book",
+    "note": "Viereck credits the intellectuals with their early stand against Nazism and charges them with their long blindness to Stalinism, and sets against both a conservatism of universal values; with satirical dialogues against \"Babbitt, Jr.\" Beacon Press. At the Internet Archive.",
+    "source": "Internet Archive",
+    "url": "https://archive.org/details/shamegloryofinte0000vier"
+},
+{
+    "section": "realizing",
+    "title": "The First Conservative",
+    "author": "Tom Reiss",
+    "date": "October 24, 2005",
+    "year": 2005,
+    "kind": "Essay",
+    "note": "A profile of Peter Viereck, the poet who helped make \"conservative\" a respectable word in postwar America, and of how the movement he named left him behind.",
+    "source": "The New Yorker",
+    "url": "https://www.newyorker.com/magazine/2005/10/24/the-first-conservative"
 }
 ];
 
