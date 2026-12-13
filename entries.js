@@ -1915,6 +1915,17 @@ window.ENTRIES = [
     "note": "Mason argues from Romans 13 and the Old Testament that Augustine was too one-sided in holding that law exists chiefly to keep public order rather than to do justice. The page gives no date.",
     "source": "The Reformed Conservative",
     "url": "https://thereformedconservative.org/augustine-common-law-conservative/"
+},
+{
+    "section": "realizing",
+    "title": "Summa contra Gentiles (Of God and His Creatures)",
+    "book": true,
+    "author": "Saint Thomas Aquinas",
+    "date": "c. 1259–1265",
+    "year": 1264,
+    "kind": "Book",
+    "note": "Aquinas's summa of what reason can show and faith adds concerning God, creation, man's end in the vision of God, and the truths known only by revelation. Joseph Rickaby's abridged and annotated translation of 1905, with his notes. Full text on this site.",
+    "onsite": "summa-contra-gentiles"
 }
 ];
 
