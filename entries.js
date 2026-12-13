@@ -1926,6 +1926,38 @@ window.ENTRIES = [
     "kind": "Book",
     "note": "Aquinas's summa of what reason can show and faith adds concerning God, creation, man's end in the vision of God, and the truths known only by revelation. Joseph Rickaby's abridged and annotated translation of 1905, with his notes. Full text on this site.",
     "onsite": "summa-contra-gentiles"
+},
+{
+    "section": "realizing",
+    "title": "Authority",
+    "author": "Paul Gottfried",
+    "date": "2006",
+    "year": 2006,
+    "kind": "Essay",
+    "note": "Gottfried's encyclopedia entry follows authority from Aristotle's linking of rule with honor, through Christian theology and Aquinas on the good king, to early modern political thought, and argues that bureaucracy and celebrity have since emptied it of political meaning. From American Conservatism: An Encyclopedia; republished by Modern Age.",
+    "source": "Modern Age",
+    "url": "https://modernagejournal.com/authority/256339/"
+},
+{
+    "section": "realizing",
+    "title": "The Moral Meaning of Flannery O'Connor",
+    "author": "Henry McDonald",
+    "date": "Summer 1980",
+    "year": 1980,
+    "kind": "Essay",
+    "note": "McDonald reads Flannery O'Connor as an uncompromisingly religious critic of secular modernity, nearer to Aquinas than to Augustine in her regard for the body and the senses: the soul as the form of the body, knowledge through sense, God known from creation.",
+    "source": "Modern Age",
+    "url": "https://modernagejournal.com/the-moral-meaning-of-flannery-oconnor-2/228808/"
+},
+{
+    "section": "realizing",
+    "title": "De Regno (On Kingship, to the King of Cyprus)",
+    "author": "Saint Thomas Aquinas",
+    "date": "c. 1267",
+    "year": 1267,
+    "kind": "Book",
+    "note": "Aquinas's unfinished treatise for a king of Cyprus: why rule by one is best and tyranny worst, how a people may guard against a king becoming a tyrant, and what a king owes his subjects and God. Phelan's translation, revised by Eschmann, with his notes. Full text on this site.",
+    "onsite": "de-regno"
 }
 ];
 

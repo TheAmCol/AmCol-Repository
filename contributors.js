@@ -89,7 +89,7 @@ window.CONTRIBUTORS = [
   { id: "getatchew-haile", name: "Getatchew Haile",     born: 1931, died: 2021, society: "Ethiopia and the United States",          place: "Tute, Shenkora, Shewa, Ethiopia",     lat: 9.000, lon: 39.400, search: "Getatchew", short: "Getatchew" },
   { id: "lee-kuan-yew", name: "Lee Kuan Yew",            born: 1923, died: 2015, society: "Singapore",                                      place: "Singapore, Straits Settlements", lat: 1.290, lon: 103.852, search: "Lee Kuan Yew" },
   { id: "mcdonald",    name: "Forrest McDonald",        born: 1927, died: 2016, society: "United States (Texas and Alabama)",       place: "Orange, Texas",                       lat: 30.093, lon: -93.736 },
-  { id: "oconnor",      name: "Sandra Day O’Connor",   born: 1930, died: 2023, society: "United States",                                  place: "El Paso, Texas",                 lat: 31.759, lon: -106.487, search: "O'Connor" },
+  { id: "oconnor",      name: "Sandra Day O’Connor",   born: 1930, died: 2023, society: "United States",                                  place: "El Paso, Texas",                 lat: 31.759, lon: -106.487, search: "Sandra Day O'Connor" },
   { id: "sowell",       name: "Thomas Sowell",           born: 1930,             society: "United States",                                  place: "Gastonia, North Carolina",       lat: 35.262, lon: -81.187, search: "Sowell" },
   { id: "bradford",    name: "M. E. Bradford",          born: 1934, died: 1993, society: "United States (Texas)",                   place: "Fort Worth, Texas",                   lat: 32.755, lon: -97.331 },
   { id: "scalia",       name: "Antonin Scalia",          born: 1936, died: 2016, society: "United States",                                  place: "Trenton, New Jersey",            lat: 40.217, lon: -74.743 },
@@ -114,6 +114,7 @@ window.CONTRIBUTORS = [
   { id: "metternich",  name: "Prince Klemens von Metternich", born: 1773, died: 1859, society: "Austrian Empire",                   place: "Koblenz, Electorate of Trier",        lat: 50.356, lon: 7.594, search: "Metternich" },
   { id: "castlereagh", name: "Viscount Castlereagh",    born: 1769, died: 1822, society: "Ireland and Great Britain",               place: "Dublin, Ireland",                     lat: 53.353, lon: -6.264, search: "Castlereagh" },
   { id: "kerouac",     name: "Jack Kerouac",            born: 1922, died: 1969, society: "United States",                           place: "Lowell, Massachusetts",               lat: 42.633, lon: -71.316, search: "Kerouac" },
+  { id: "oconnor-flannery", name: "Flannery O’Connor",       born: 1925, died: 1964, society: "United States (Georgia)",                 place: "Savannah, Georgia",                   lat: 32.076, lon: -81.088, search: "Flannery", short: "O’Connor" },
   { id: "hazony",      name: "Yoram Hazony",            born: 1964,             society: "Israel and the United States",            place: "Rehovot, Israel",                     lat: 31.894, lon: 34.811 },
 ];
 
@@ -123,7 +124,7 @@ window.CONTRIBUTORS.sort(function (a, b) { return (a.born == null ? Infinity : a
 
 // Every portrait lives at images/painted/<id>.webp. ASSET_VERSION is set by tools/stamp_versions.py
 // so browsers fetch new portraits after an update instead of reusing old copies.
-window.ASSET_VERSION = "bb42fbf6";
+window.ASSET_VERSION = "4cd41b85";
 window.CONTRIBUTORS.forEach(function (p) { if (!p.image) p.image = "images/painted/" + p.id + ".webp?v=" + window.ASSET_VERSION; });
 
 // Life dates as shown on the site: "1729–1797", "1938–", "106–43 BC", "c. 470–399 BC"
@@ -242,5 +243,6 @@ window.ACTIVE_IN = {
   "metternich": ["AUT"],   // Vienna: foreign minister from 1809, chancellor 1821–48; the Congress of Vienna
   "castlereagh": ["GBR", "IRL", "AUT"],   // Chief Secretary for Ireland and the Act of Union, 1798–1801; Foreign Secretary, 1812–22; the Congress of Vienna
   "kerouac": ["USA"],
+  "oconnor-flannery": ["USA"],   // Savannah; Milledgeville (Andalusia), where she wrote nearly all her work
   "hazony": ["ISR", "USA"]                // raised in New Jersey; Jerusalem; the National Conservatism conferences
 };
