@@ -1861,6 +1861,16 @@ window.ENTRIES = [
     "kind": "Essay",
     "note": "A newspaper column: \"capitalism\" is Marx's loaded word; Kirk defends instead a free economy, honest competition under moral principles, and private property, and warns that a people who are only capitalists have become inverted Marxists. Full text on this site.",
     "onsite": "kirk-meaning-of-capitalism"
+},
+{
+    "section": "realizing",
+    "title": "The Mind of Mencius (review)",
+    "author": "Nature (unsigned review)",
+    "date": "December 1, 1881",
+    "year": 1881,
+    "kind": "Essay",
+    "note": "Nature's notice of Ernst Faber's digest of Mencius: Confucius and Mencius as the bulwarks of Chinese conservatism, and a political order that had held together for three thousand years. Full text on this site.",
+    "onsite": "nature-mind-of-mencius"
 }
 ];
 
