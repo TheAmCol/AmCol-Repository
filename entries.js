@@ -1871,6 +1871,50 @@ window.ENTRIES = [
     "kind": "Essay",
     "note": "Nature's notice of Ernst Faber's digest of Mencius: Confucius and Mencius as the bulwarks of Chinese conservatism, and a political order that had held together for three thousand years. Full text on this site.",
     "onsite": "nature-mind-of-mencius"
+},
+{
+    "section": "realizing",
+    "title": "The Political Relevance of St. Augustine",
+    "author": "John P. East",
+    "date": "Spring 1972",
+    "year": 1972,
+    "kind": "Essay",
+    "note": "East, later a senator from North Carolina, sets Augustine's realism about sin, the limits of earthly rule, and the need for inner moral authority against modern utopianism, and finds it a sharper critic of secular liberalism than the Thomism liberal Catholics prefer. First published in Modern Age; republished by The Imaginative Conservative.",
+    "source": "The Imaginative Conservative",
+    "url": "https://theimaginativeconservative.org/2022/02/political-relevance-st-augustine-john-p-east.html"
+},
+{
+    "section": "realizing",
+    "title": "St. Augustine, Modernity, & the Recovery of True Education",
+    "author": "Bradley Green",
+    "date": "April 2013",
+    "year": 2013,
+    "kind": "Essay",
+    "note": "Green draws on Augustine to rejoin faith and the life of the mind: learning shaped by the cross, by love, and by its end in the vision of God.",
+    "source": "The Imaginative Conservative",
+    "url": "https://theimaginativeconservative.org/2026/08/st-augustine-modernity-recovery-true-education-bradley-green.html"
+},
+{
+    "section": "realizing",
+    "title": "From Augustine to Identity Politics: Why Conservatism Must Recover the Politics of the Common Good",
+    "author": "Jonathan Price",
+    "date": "October 8, 2025",
+    "year": 2025,
+    "kind": "Essay",
+    "note": "Price traces identity politics back through Rousseau to Augustine's discovery of the inner self, and uses Augustine's distinction between a society at peace and a people bound by shared loves to argue that conservatives must ground politics in the common good.",
+    "source": "Hungarian Conservative",
+    "url": "https://www.hungarianconservative.com/articles/culture_society/identity-politics-conservatism-common-good/"
+},
+{
+    "section": "realizing",
+    "title": "Augustine as Common-Law Conservative",
+    "author": "Daniel Mason",
+    "date": "n.d.",
+    "year": 2026,
+    "kind": "Essay",
+    "note": "Mason argues from Romans 13 and the Old Testament that Augustine was too one-sided in holding that law exists chiefly to keep public order rather than to do justice. The page gives no date.",
+    "source": "The Reformed Conservative",
+    "url": "https://thereformedconservative.org/augustine-common-law-conservative/"
 }
 ];
 
